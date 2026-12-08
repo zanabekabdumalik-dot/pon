@@ -348,6 +348,23 @@ details.howto li::marker{color:var(--gold)}
 .back-btn{flex:none;width:44px;height:44px;border-radius:14px;padding:0 0 3px;font-size:30px;line-height:1;font-weight:800;
   border:1px solid #5fb38c;background:linear-gradient(180deg,#36906a,#1c5640);box-shadow:0 3px 0 #0a2a1e,inset 0 1px 0 rgba(255,255,255,.3)}
 .note{margin:0;color:#b9d8c8;font-size:14px}
+/* the music volume slider in the settings: a gold track filled up to the thumb (--p) */
+.vol{display:flex;flex-direction:column;gap:4px;padding:9px 14px 6px;border:1px solid #7fd6ff;border-radius:12px;
+  background:linear-gradient(180deg,#2f79aa,#1a4d74);box-shadow:0 3px 0 #0b2a44,inset 0 1px 0 rgba(255,255,255,.22)}
+.vol.off{opacity:.55}
+.vol label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;font-size:15px;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.vol label b{color:var(--gold);font-variant-numeric:tabular-nums}
+.vol input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+.vol input:focus{outline:none}
+.vol input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.vol input::-webkit-slider-runnable-track{height:10px;border-radius:999px;box-shadow:inset 0 1px 3px rgba(0,0,0,.55);
+  background:linear-gradient(90deg,#ffc23e,#ffe68f var(--p,50%),rgba(4,20,34,.6) var(--p,50%))}
+.vol input::-moz-range-track{height:10px;border-radius:999px;box-shadow:inset 0 1px 3px rgba(0,0,0,.55);background:rgba(4,20,34,.6)}
+.vol input::-moz-range-progress{height:10px;border-radius:999px;background:linear-gradient(90deg,#ffc23e,#ffe68f)}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;
+  border:2px solid #fff3c4;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc23e 55%,#d97a10);box-shadow:0 2px 5px rgba(0,0,0,.55)}
+.vol input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:2px solid #fff3c4;
+  background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc23e 55%,#d97a10);box-shadow:0 2px 5px rgba(0,0,0,.55)}
 .lvl .rec{grid-column:1;font-size:13px;font-weight:800;color:#e2ccff}
 .lvl .best{position:relative;z-index:1;grid-row:1/4;grid-column:2;text-align:center;font-weight:800;font-size:12px;color:#e2ccff;line-height:1.1}
 .lvl .best b{display:block;font-family:var(--font-display);font-size:30px;color:#fff;text-shadow:0 0 12px rgba(200,150,255,.8)}
@@ -526,6 +543,10 @@ details.howto li::marker{color:var(--gold)}
       <div class="col">
         <button class="ghost sky" id="setSoundBtn">Звук: вкл</button>
         <button class="ghost sky" id="setMusicBtn">Музыка: вкл</button>
+        <div class="vol" id="musVolBox">
+          <label for="musVol"><span>Громкость музыки</span><b id="musVolVal">100%</b></label>
+          <input type="range" id="musVol" min="0" max="200" step="5" value="100">
+        </div>
         <button class="ghost sky" id="setGfxBtn">Графика: авто</button>
       </div>
       <p class="note">В режиме «авто» игра сама снижает качество, если телефон не успевает рисовать бой плавно.</p>
@@ -4119,13 +4140,15 @@ document.addEventListener('pointerdown', () => Snd.init(), { capture: true });
 // Three pieces, each with its own place. The theme — a lilting 6/8 hook in D minor that fits the words
 // «О-бо-ро-на Силь-ве-но-ра» — plays on the title and on the kingdom map (with a clip-clop while the wagon drives),
 // with horns, a choir and war drums. The town has a quiet lullaby in 3/4: a music box over a harp, then a cello
-// takes the tune. Battles have a fast epic song in D minor: a piano ostinato, galloping strings and a pumping bass
-// under war drums with cinematic booms, an elven verse in D Dorian on strings and piano, an anthem of a chorus on the
-// piano in octaves and full chords, an elven choir and harp glissandi. Between waves only the groove runs, quietly;
-// a boss brings a low choir and pounding octaves in the bass. When a boss falls the drums
+// takes the tune. Battles have a fast epic song in D minor at 160 beats a minute, driven by a 3-3-2 pulse of the
+// kick, the bass and low strings chugging in sixteenths: a riff on the piano and spiccato strings, an elven verse in
+// D Dorian, a build-up into an anthem of a chorus on the piano in octaves and full chords, the riff again with the
+// elves climbing over it, a break and the last chorus a step higher. Every wave starts with a bar of hits from the
+// whole orchestra and carries the song on from where the last wave left it; between waves a quieter build-up runs
+// on the same beat. A boss brings a low choir and pounding octaves in the bass. When a boss falls the drums
 // strike; when the battle is won the music breaks at once into D major and the theme's hook rings out on the piano.
 // Everything is synthesised with WebAudio, no audio files.
-const MUS_VOL = 0.25;
+const MUS_VOL = 0.22;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 const PITCH = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
 const midi = s => { const m = /^([A-G][#b]?)(\d)$/.exec(s); return PITCH[m[1]] + 12 * (+m[2] + 1); };
@@ -4190,14 +4213,16 @@ const PART = {
     const t = c.above(c.lo + (hi ? 24 : 12), 3), acc = [0, 3, 6, 8, 11, 14];
     for (let k = 0; k < len; k++) put(tr, s + k, l, t[[0, 2, 1, 2][k % 4]], 1.6, g * (acc.includes(k) ? 1 : 0.6));
   },
-  // strings galloping in staccato, eighth and two sixteenths, the octave doubled on the strong beats
-  gallop: (l, g) => (tr, s, c, len) => {
-    for (const k of [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15]) if (k < len) put(tr, s + k, l, k % 8 ? c.lo + 12 : [c.lo + 12, c.lo + 24], 1, g * (k % 8 ? k % 4 ? 0.6 : 0.8 : 1));
+  // low strings chugging sixteenths on one note, the 3-3-2 accents doubled an octave up: the drive under the song
+  spic: (l, g) => (tr, s, c, len) => {
+    for (let k = 0; k < len; k++) { const a = [0, 3, 6, 8, 11, 14].includes(k); put(tr, s + k, l, a ? [c.lo + 12, c.lo + 24] : c.lo + 12, 1, g * (a ? 1 : 0.45)); }
   },
-  // the bass pumping eighths with an octave jump
-  pump: (l, g) => (tr, s, c, len) => {
-    for (let k = 0; k * 2 < len; k++) put(tr, s + k * 2, l, c.lo + [0, 0, 12, 0, 0, 12, 0, 12][k % 8], 1.6, g * (k ? 0.75 : 1));
+  // the bass on the same 3-3-2, jumping an octave on the short notes
+  drive: (l, g) => (tr, s, c, len) => {
+    for (const [k, d, o] of [[0, 3, 0], [3, 3, 0], [6, 2, 12], [8, 3, 0], [11, 3, 0], [14, 2, 12]]) if (k < len) put(tr, s + k, l, c.lo + o, d, g * (k % 8 ? 0.8 : 1));
   },
+  // the whole orchestra striking the chord on the given steps
+  hits: (l, g, ks) => (tr, s, c) => { for (const k of ks) put(tr, s + k, l, [c.lo, c.lo + 12, ...c.above(c.lo + 19, 3)], 2, g); },
   // a harp glissando up the chord into the next bar line, on every other bar (`all` on every bar)
   gliss: (l, g, all) => (tr, s, c, len) => {
     if (len < 16 || (!all && Math.floor(s / tr.bar) % 2 === 0)) return;
@@ -4211,14 +4236,15 @@ const PART = {
   pbass: (l, g) => (tr, s, c, len) => { for (let k = 0; k < len; k += 4) put(tr, s + k, l, [c.lo - 12, c.lo], 4, g * (k ? 0.7 : 1)); },
 };
 // full chords for the right hand under the long notes of a tune that fall on a beat: the two chord tones just below
-function chordsUnder(tr, s0, l, str, chords, g = 1) {
+// (`sh` moves the tune, as in notes())
+function chordsUnder(tr, s0, l, str, chords, g = 1, sh = 0) {
   const bars = chords.split(' ').map(b => b.split('/').map(chordOf));
   let s = s0;
   for (const tok of str.split(/\s+/)) {
     if (!tok || tok === '|') continue;
     const [nm, dd] = tok.split(':'), d = dd ? +dd : 1, k = s - s0;
     if (nm !== '-' && k % 4 === 0 && d >= 2) {
-      const bar = bars[Math.floor(k / tr.bar)], c = bar[Math.floor((k % tr.bar) / (tr.bar / bar.length))], m = midi(nm);
+      const bar = bars[Math.floor(k / tr.bar)], c = bar[Math.floor((k % tr.bar) / (tr.bar / bar.length))], m = midi(nm) + sh;
       put(tr, s, l, c.above(m - 10, 4, true).filter(x => x < m && x % 12 !== m % 12).slice(-2), d, g);
     }
     s += d;
@@ -4237,19 +4263,26 @@ const TROT = [['block', 0, 0.55], ['block2', 1, 0.4], ['block', 3, 0.5], ['block
 // the town's lullaby in F major, eighths in 3/4; the minor iv near the end gives it a sigh
 const CH_TOWN = 'Fmaj7 Fmaj7 Bbmaj7 Bbmaj7 Gm7 Gm7 C7sus4 C Fmaj7 Fmaj7 Dm7 Dm7 Bbmaj7 Bbmaj7 Bbm6 F';
 const LULLABY = 'A4:4 G4:2 | A4:2 C5:4 | D5:6 | C5:2 Bb4:2 A4:2 | Bb4:4 A4:2 | G4:2 F4:2 G4:2 | F4:6 | E4:6 | A4:4 G4:2 | A4:2 C5:2 F5:2 | E5:4 D5:2 | C5:2 A4:4 | D5:4 C5:2 | Bb4:2 A4:2 G4:2 | Db5:4 C5:2 | F4:6';
-// the battle song, sixteenths in 4/4 at 140 beats a minute. A verse of short punchy phrases on horns, a chorus that
-// climbs down the Andalusian steps D minor – C – Bb – A in arpeggios and soars back up, a bridge that builds.
-const CH_VERSE = 'Dm Dm G G Bb Bb A A', CH_CHORUS = 'Dm C Bb A Dm C Bb A';
+// the battle song, sixteenths in 4/4 at 160 beats a minute, driven all through by a 3-3-2 pulse: the kick, the bass
+// and low strings chugging in sixteenths. A riff on the piano and spiccato strings over D minor – Bb – C – A, an
+// elven verse in D Dorian, a build-up into an anthem of a chorus on the piano, the riff again with the elves singing
+// a rising line over it, a break, and the last chorus a step higher, in E minor.
+const CH_RIFF = 'Dm Bb C A Dm Bb C A', CH_VERSE = 'Dm Dm G G Bb Bb A A', CH_CHORUS = 'Dm C Bb A Dm C Bb A', CH_CHORUS2 = 'Em D C B Em D C B';
+const RIFF = 'D5:3 D5:3 A5:2 G5:2 F5:2 E5:2 F5:2 | D5:3 D5:3 F5:2 Bb5:4 A5:2 F5:2 | E5:3 E5:3 G5:2 C6:4 Bb5:2 G5:2 | C#5:3 C#5:3 E5:2 A5:4 G5:2 E5:2 | D5:3 D5:3 A5:2 G5:2 F5:2 E5:2 F5:2 | D5:3 D5:3 F5:2 Bb5:4 A5:2 F5:2 | E5:3 E5:3 G5:2 C6:4 Bb5:2 G5:2 | A5:3 G5:3 F5:2 E5:4 C#5:4';
 // the verse is elven: D Dorian, its raised sixth B ringing over the G-major chord
 const VERSE = 'D5:6 E5:2 F5:4 E5:4 | D5:6 A4:2 C5:4 A4:4 | B4:6 C5:2 D5:4 G5:4 | D5:12 B4:4 | F5:6 G5:2 F5:4 D5:4 | D5:6 C5:2 Bb4:4 D5:4 | C#5:6 D5:2 E5:4 A5:4 | G5:4 F5:4 E5:4 C#5:4';
 const CHORUS = 'D5:4 F5:4 A5:6 G5:2 | G5:6 E5:2 C5:4 E5:4 | F5:6 D5:2 Bb4:4 D5:4 | E5:8 C#5:4 A4:4 | D5:4 F5:4 A5:6 Bb5:2 | C6:6 Bb5:2 G5:4 E5:4 | D6:6 C6:2 Bb5:4 F5:4 | A5:8 C#6:4 E6:4';
-const ELF_SONG = 'F5:8 D5:8 | F5:6 G5:2 F5:8 | E5:8 G5:8 | E5:8 F5:4 G5:4';
+// the build-up's long notes, and the line the elves climb over the second riff
+const PRE = 'D5:16 | D5:8 E5:8 | F5:16 | E5:16', ELVES = 'A4:16 | Bb4:16 | C5:16 | C#5:16 | D5:16 | D5:16 | E5:16 | E5:8 C#5:8';
 const HATS = [0, 2, 4, 6, 8, 10, 12, 14].map(k => ['shaker', k, k % 4 ? 0.16 : 0.26]);
-const GROOVE = [['taiko', 0, 1], ['taiko', 3, 0.45], ['snare', 4, 0.7], ['taiko', 7, 0.4], ['taiko', 8, 0.85], ['taiko', 10, 0.5], ['snare', 12, 0.75], ['tom', 14, 0.35], ['tom', 15, 0.45]];
-const FILL = [['taiko', 0, 1], ['snare', 4, 0.7], ['taiko', 8, 0.8], ['tom', 10, 0.5], ['tom', 11, 0.55], ['tom', 12, 0.6], ['tom', 13, 0.65], ['snare', 14, 0.75], ['snare', 15, 0.85]];
-const POWER = [['taiko', 0, 1], ['tom', 2, 0.5], ['snare', 4, 0.9], ['taiko', 6, 0.75], ['taiko', 7, 0.5], ['taiko', 8, 1], ['tom', 10, 0.55], ['snare', 12, 0.95], ['taiko', 14, 0.75], ['tom', 15, 0.6]];
 const HATS16 = Array.from({ length: 16 }, (_, k) => ['shaker', k, k % 4 ? k % 2 ? 0.11 : 0.18 : 0.28]);
-const BOSS_DRUMS = [['taiko', 2, 0.5], ['taiko', 6, 0.55], ['taiko', 10, 0.5], ['tom', 11, 0.4], ['taiko', 14, 0.6]];
+// the kick on the 3-3-2, the snare on two and four; its fill rolls on the snare and the toms into the next bar
+const DRIVE = [['kick', 0, 1], ['taiko', 0, 0.6], ['kick', 3, 0.7], ['snare', 4, 0.85], ['kick', 6, 0.75], ['kick', 8, 0.9], ['taiko', 8, 0.45], ['kick', 11, 0.7], ['snare', 12, 0.9], ['kick', 14, 0.75]];
+const DRIVE_FILL = [['kick', 0, 1], ['taiko', 0, 0.6], ['kick', 3, 0.7], ['snare', 4, 0.85], ['kick', 6, 0.75], ['kick', 8, 0.9], ['tom', 8, 0.55], ['snare', 10, 0.5], ['snare', 11, 0.55], ['tom', 12, 0.65], ['snare', 13, 0.65], ['tom', 14, 0.75], ['snare', 15, 0.85]];
+// the chorus: the kick on every eighth, taikos on the half notes, the snare hard
+const ANTHEM = [...[0, 2, 4, 6, 8, 10, 12, 14].map(k => ['kick', k, k % 4 ? 0.65 : 1]), ['taiko', 0, 0.85], ['taiko', 8, 0.65], ['snare', 4, 1], ['snare', 12, 1], ['tom', 14, 0.45], ['tom', 15, 0.55]];
+const ANTHEM_FILL = [['kick', 0, 1], ['taiko', 0, 0.85], ['kick', 2, 0.65], ['snare', 4, 1], ['kick', 6, 0.65], ['kick', 8, 1], ...[8, 9, 10, 11, 12, 13, 14, 15].map(k => [k % 2 ? 'tom' : 'snare', k, 0.5 + (k - 8) * 0.06])];
+const BOSS_DRUMS = [['taiko', 2, 0.55], ['taiko', 5, 0.4], ['taiko', 10, 0.55], ['tom', 13, 0.45], ['tom', 15, 0.5]];
 const TRACKS = {};
 // title and map: intro, hook, bridge, the hook an octave up with an inner line, a two-bar turn back
 TRACKS.theme = (() => {
@@ -4283,57 +4316,85 @@ TRACKS.town = (() => {
   tr.loop = 0; tr.vol = 0.75;
   return tr;
 })();
-// battle: a fast song in the manner of an epic trailer, with elves in it. Between waves only its groove runs,
-// quietly, with a heartbeat on the drums, a harp and a hint of the verse on a cello; when a wave comes the song
-// itself starts. Both run on the same beat and a bar is 1.7 s, so the music moves between them at the next bar
-// line. The low choir, the boss drums and the bass octaves wait for a boss: the demons sing low, the elves high.
+// battle: a fast song in the manner of an epic trailer, with elves in it. Between waves a quieter build-up runs on
+// the same beat, with a heartbeat on the kick and a cello hinting at the riff; a wave starts the song itself with
+// a bar of hits from the whole orchestra. Both run at 160 beats a minute and a bar is 1.5 s, so the music moves
+// between them at the next bar line, and every wave picks the song up at the next section after where the last wave
+// left it. The low choir, the boss drums and the bass octaves wait for a boss: the demons sing low, the elves high.
 TRACKS.prep = (() => {
-  const tr = mtr(0.107, 16);
-  sect(tr, 'Dm Dm G G Dm Dm Bb A', [PART.ost('ost', 1), PART.pump('bass', 1), PART.chord('pad', 1, 50), PART.gliss('gliss', 1), PART.twinkle('twinkle', 1)]);
-  beat(tr, 0, 8, 'heart', [['taiko', 0, 1], ['taiko', 3, 0.5], ['taiko', 8, 0.7]]);
+  const tr = mtr(0.094, 16);
+  sect(tr, 'Dm Dm Bb C Dm Bb C A', [PART.ost('ost', 1), PART.drive('bass', 1), PART.chord('pad', 1, 50), PART.gliss('gliss', 1), PART.twinkle('twinkle', 1)]);
+  beat(tr, 0, 8, 'heart', [['kick', 0, 1], ['kick', 3, 0.5], ['kick', 8, 0.75], ['taiko', 0, 0.5]]);
   beat(tr, 0, 8, 'hat', HATS);
-  notes(tr, 64, 'call', 'D5:6 E5:2 F5:4 E5:4 | D5:6 A4:2 C5:4 A4:4');
+  notes(tr, 64, 'call', 'D4:3 D4:3 A4:2 G4:2 F4:2 E4:2 F4:2 | D4:3 D4:3 F4:2 Bb4:4 A4:2 F4:2 | E4:16 | C#4:16');
   tr.loop = 0; tr.group = 'battle'; tr.vol = 0.85;
   return tr;
 })();
 TRACKS.war = (() => {
-  const tr = mtr(0.107, 16), boss = [PART.chord('choir', 1, 57), PART.pbass('pbass', 1)], low = [PART.ost('ost', 1), PART.pump('bass', 1), ...boss];
-  // intro: the elves sing over the piano and a harp; the drums come in and gather into a roll
-  let s = sect(tr, 'Dm Dm Bb C', [low[0], ...boss, PART.chord('elf', 1, 69), PART.gliss('gliss', 1, true), PART.twinkle('twinkle', 1)]);
-  for (let i = 2; i < 4; i++) for (const p of [PART.pump('bass', 1), PART.gallop('stac', 0.8)]) p(tr, s + i * 16, chordOf(['Bb', 'C'][i - 2]), 16);
-  put(tr, s, 'drum', 'boom', 1, 0.8); put(tr, s, 'drum', 'cym', 1, 0.4);
-  beat(tr, s + 32, 1, 'drum', [['taiko', 0, 1], ['taiko', 8, 0.7], ['tom', 14, 0.45]]); beat(tr, s + 32, 2, 'hat', HATS);
-  put(tr, s + 48, 'drum', 'taiko', 1, 1);
-  for (let k = 8; k < 16; k++) put(tr, s + 48 + k, 'drum', 'snare', 1, 0.35 + (k - 8) * 0.08);
-  put(tr, s + 33, 'drum', 'rise', 1, 0.6);
+  const tr = mtr(0.094, 16), marks = [];
+  const boss = [PART.chord('choir', 1, 57), PART.pbass('pbass', 1)], drive = [PART.spic('spic', 1), PART.drive('bass', 1), ...boss];
+  // each section starts on a boom and a cymbal (`hit` its strength) and is a place where a wave may pick the song up
+  const start = (s, hit = 1, mark = true) => { if (mark) marks.push(s); put(tr, s, 'drum', 'boom', 1, 0.8 * hit); put(tr, s, 'drum', 'cym', 1, 0.6 * hit); };
+  // a riser ending on the next downbeat (it lasts 1.6 s)
+  const rise = (end, g) => put(tr, end - Math.round(1.6 / tr.step), 'drum', 'rise', 1, g);
+  // the drop: the whole orchestra strikes the 3-3-2 on D minor, the drums roll into the riff
+  let s = sect(tr, 'Dm', [PART.hits('hit', 1, [0, 3, 6, 8, 11]), PART.hits('hitLo', 1, [0, 3, 6, 8, 11]), PART.chord('pad', 1, 50), ...boss]);
+  for (const k of [0, 3, 6, 8, 11]) put(tr, s + k, 'drum', 'kick', 1, 1);
+  put(tr, s, 'drum', 'boom', 1, 1); put(tr, s, 'drum', 'cym', 1, 0.8); put(tr, s, 'drum', 'taiko', 1, 1);
+  for (let k = 12; k < 16; k++) put(tr, s + k, 'drum', k % 2 ? 'tom' : 'snare', 1, 0.6 + (k - 12) * 0.1);
   tr.loop = tr.len;
-  // verse: the elven tune on strings with the piano, a harp glissando into every other bar
-  s = sect(tr, CH_VERSE, [...low, PART.gallop('stac', 1), PART.chord('pad', 0.6, 50), PART.gliss('gliss', 1)]);
-  notes(tr, s, 'vmel', VERSE); notes(tr, s, 'vpno', VERSE);
-  beat(tr, s, 8, 'drum', GROOVE, FILL); beat(tr, s, 8, 'hat', HATS); put(tr, s, 'drum', 'boom', 1, 0.7); put(tr, s, 'drum', 'cym', 1, 0.5);
-  put(tr, s + 113, 'drum', 'rise', 1, 0.7);
-  // chorus: the tune on the piano in octaves with full chords under its long notes, the left hand in octaves on every
-  // beat, strings, the elven choir, harp glissandi and the heaviest drums, a boom and a cymbal at its start and halfway
-  const chorus = extra => {
-    const s = sect(tr, CH_CHORUS, [low[0], low[1], ...boss, PART.octs('lhOct', 1), PART.gallop('stac', 1), PART.chord('pad', 1, 50), PART.chord('elf', 1, 69), PART.gliss('gliss', 1), ...extra]);
-    notes(tr, s, 'mel', CHORUS); notes(tr, s, 'oct', CHORUS, -12); notes(tr, s, 'leadS', CHORUS); chordsUnder(tr, s, 'rhc', CHORUS, CH_CHORUS);
-    beat(tr, s, 8, 'drum', POWER, FILL); beat(tr, s, 8, 'hat', HATS16);
-    for (const k of [0, 64]) { put(tr, s + k, 'drum', 'boom', 1, k ? 0.8 : 1); put(tr, s + k, 'drum', 'cym', 1, k ? 0.6 : 0.85); }
+  // the riff on the piano in octaves, spiccato strings doubling it
+  const riff = (drums, fill, extra) => {
+    const s = sect(tr, CH_RIFF, [...drive, PART.chord('pad', 0.7, 50), ...extra]);
+    notes(tr, s, 'riff', RIFF); notes(tr, s, 'riffLo', RIFF, -12); notes(tr, s, 'riffS', RIFF, -12);
+    beat(tr, s, 8, 'drum', drums, fill); beat(tr, s, 8, 'hat', HATS16);
+    return s;
   };
-  chorus([]);
-  // bridge: the drums fall back and the elven choir sings alone over the harp; then a roll into the last chorus
-  s = sect(tr, 'Bb Bb C C', [...low, PART.chord('pad', 0.8, 50), PART.gliss('gliss', 1, true), PART.twinkle('twinkle', 1)]);
-  for (const [i, m] of ['Bb4', 'Bb4', 'C5', 'C5'].entries()) put(tr, s + i * 16, 'elfLo', midi(m), 16, 1);
-  notes(tr, s, 'elfMel', ELF_SONG); notes(tr, s, 'swell', ELF_SONG, -12);
-  beat(tr, s, 2, 'drum', [['taiko', 0, 0.8], ['taiko', 8, 0.5]]);
-  for (let k = 0; k < 16; k += 2) put(tr, s + 32 + k, 'drum', 'snare', 1, 0.3 + k * 0.025);
-  put(tr, s + 48, 'drum', 'taiko', 1, 1);
-  for (let k = 0; k < 16; k++) put(tr, s + 48 + k, 'drum', k < 12 ? 'snare' : 'tom', 1, 0.35 + k * 0.04);
-  put(tr, s + 49, 'drum', 'rise', 1, 0.8);
-  // the last chorus: the low choir joins the elves
-  chorus([PART.chord('choirB', 1, 50)]);
+  start(riff(DRIVE, DRIVE_FILL, []));
+  // verse: the elven tune on a cello with the piano, the piano's ostinato under it, a harp glissando every other bar
+  s = sect(tr, CH_VERSE, [...drive, PART.ost('ost', 1), PART.chord('pad', 0.6, 50), PART.gliss('gliss', 1)]);
+  notes(tr, s, 'vmel', VERSE); notes(tr, s, 'vpno', VERSE);
+  beat(tr, s, 8, 'drum', DRIVE, DRIVE_FILL); beat(tr, s, 8, 'hat', HATS); start(s, 0.8);
+  // the build-up: the elves on long notes, the snare doubling its speed every bar, a riser into the chorus
+  s = sect(tr, 'Gm Gm Bb A', [...drive, PART.ost('ost', 1), PART.chord('pad', 1, 50), PART.chord('elf', 1, 69), PART.gliss('gliss', 1, true)]);
+  notes(tr, s, 'elfMel', PRE); notes(tr, s, 'swell', PRE, -12); start(s, 0.6);
+  beat(tr, s, 2, 'drum', DRIVE);
+  beat(tr, s + 32, 1, 'drum', [0, 2, 4, 6, 8, 10, 12, 14].map(k => ['snare', k, 0.35 + k * 0.03]).concat([['kick', 0, 1], ['kick', 4, 0.8], ['kick', 8, 0.9], ['kick', 12, 0.8]]));
+  beat(tr, s + 48, 1, 'drum', Array.from({ length: 16 }, (_, k) => [k < 12 ? 'snare' : 'tom', k, 0.45 + k * 0.035]).concat([0, 2, 4, 6, 8, 10, 12, 14].map(k => ['kick', k, 0.9])));
+  beat(tr, s, 4, 'hat', HATS16); rise(s + 64, 0.8);
+  // the chorus: the tune on the piano in octaves with full chords under its long notes, the left hand in octaves on
+  // every beat, a cello, the elven choir, harp glissandi and the heaviest drums
+  const chorus = (chords, sh, extra) => {
+    const s = sect(tr, chords, [...drive, PART.octs('lhOct', 1), PART.chord('pad', 1, 50), PART.chord('elf', 1, 69), PART.gliss('gliss', 1), ...extra]);
+    notes(tr, s, 'mel', CHORUS, sh); notes(tr, s, 'oct', CHORUS, sh - 12); notes(tr, s, 'leadS', CHORUS, sh); chordsUnder(tr, s, 'rhc', CHORUS, chords, 1, sh);
+    beat(tr, s, 8, 'drum', ANTHEM, ANTHEM_FILL); beat(tr, s, 8, 'hat', HATS16);
+    start(s, 1.25); put(tr, s + 64, 'drum', 'boom', 1, 0.8); put(tr, s + 64, 'drum', 'cym', 1, 0.6);
+    return s;
+  };
+  chorus(CH_CHORUS, 0, []);
+  // the riff again, harder, the elves climbing over it
+  s = riff(ANTHEM, ANTHEM_FILL, [PART.gliss('gliss', 1), PART.twinkle('twinkle', 1)]);
+  notes(tr, s, 'elfMel', ELVES); notes(tr, s, 'swell', ELVES, -12); start(s);
+  // the break: everything stops but the riff's call on the piano over the elves; then the strings and the snare
+  // swell into the last chorus
+  s = sect(tr, 'Bb A', [PART.chord('pad', 1, 50), PART.chord('elf', 1, 69), ...boss]);
+  start(s, 0.9, false); put(tr, s, 'hitLo', [chordOf('Bb').lo, chordOf('Bb').lo + 12], 16, 1);
+  notes(tr, s, 'riff', 'D5:3 D5:3 F5:2 Bb5:4 A5:2 F5:2'); notes(tr, s, 'riffLo', 'D5:3 D5:3 F5:2 Bb5:4 A5:2 F5:2', -12);
+  for (let k = 0; k < 16; k++) {
+    put(tr, s + 16 + k, 'spic', k % 4 ? 45 : [45, 57], 1, 0.3 + k * 0.045);
+    put(tr, s + 16 + k, 'drum', k < 12 ? 'snare' : 'tom', 1, 0.3 + k * 0.045);
+  }
+  for (const k of [0, 4, 8, 12]) put(tr, s + 16 + k, 'drum', 'kick', 1, 0.7 + k * 0.02);
+  rise(s + 32, 0.9);
+  // the last chorus a step higher, the low choir joining the elves
+  chorus(CH_CHORUS2, 2, [PART.chord('choirB', 1, 50)]);
+  // a bar of hits on A, back to the riff in D minor
+  s = sect(tr, 'A', [PART.hits('hit', 1, [0, 3, 6]), PART.hits('hitLo', 1, [0, 3, 6]), PART.chord('pad', 1, 50), ...boss]);
+  for (const k of [0, 3, 6]) put(tr, s + k, 'drum', 'kick', 1, 1);
+  put(tr, s, 'drum', 'taiko', 1, 1); put(tr, s, 'drum', 'cym', 1, 0.5);
+  for (let k = 8; k < 16; k++) put(tr, s + k, 'drum', k % 2 ? 'snare' : 'tom', 1, 0.5 + (k - 8) * 0.06);
   beat(tr, 0, tr.len / 16, 'boss', BOSS_DRUMS);
-  tr.group = 'battle'; tr.vol = 0.8;
+  tr.marks = marks; tr.group = 'battle'; tr.vol = 0.72;
   return tr;
 })();
 // the endings, in the battle's own sound. A victory breaks the minor: a blow with a D-major chord over low
@@ -4375,7 +4436,7 @@ const MIX = {
   epic: { hook: ['horn', 0.9], bridge: ['flute', 0.85], hookHi: ['flute', 0.7], hookLo: ['horn', 0.75], counter: ['horn', 0.35], harp: ['harp', 0.6], bass: ['bass', 0.9], pad: ['pad', 0.7], choir: ['choir', 0.75], drum: ['drum', 1] },
   town: { bell: ['bell', 0.7], cello: ['cello', 0.6], harp: ['harp', 0.8], pad: ['warm', 0.4], bass: ['warm', 0.35], spark: ['bell', 0.3] },
   prep: { ost: ['piano', 0.5], bass: ['bass', 0.5], pad: ['pad', 0.3], heart: ['drum', 0.6], hat: ['drum', 2], call: ['cello', 0.5], gliss: ['harp', 0.8], twinkle: ['bell', 0.4] },
-  war: { ost: ['piano', 0.55], bass: ['bass', 0.8], stac: ['stac', 1.3], pad: ['pad', 0.5], vmel: ['cello', 0.8], vpno: ['piano', 0.7], mel: ['piano', 1.5], oct: ['piano', 0.9], rhc: ['piano', 0.45], lhOct: ['piano', 0.4], leadS: ['cello', 0.4], elf: ['elf', 0.75], elfMel: ['elf', 0.8], elfLo: ['elf', 0.4], swell: ['cello', 0.55], choirB: ['choir', 0.5], gliss: ['harp', 1.1], twinkle: ['bell', 0.5], drum: ['drum', 1.1], hat: ['drum', 2.2] },
+  war: { riff: ['piano', 1.3], riffLo: ['piano', 0.8], riffS: ['stac', 1.8], spic: ['stac', 1.6], bass: ['bass', 1], hit: ['stac', 2.4], hitLo: ['piano', 0.5], ost: ['piano', 0.45], pad: ['pad', 0.5], vmel: ['cello', 0.8], vpno: ['piano', 0.7], mel: ['piano', 1.5], oct: ['piano', 0.9], rhc: ['piano', 0.45], lhOct: ['piano', 0.4], leadS: ['cello', 0.4], elf: ['elf', 0.75], elfMel: ['elf', 0.8], swell: ['cello', 0.55], choirB: ['choir', 0.5], gliss: ['harp', 1.1], twinkle: ['bell', 0.5], drum: ['drum', 1.35], hat: ['drum', 3] },
   coda: { mel: ['piano', 1.15], oct: ['piano', 0.65], lh: ['piano', 0.45], low: ['piano', 0.6], chord: ['piano', 0.6], pad: ['pad', 0.9], choir: ['choir', 0.8], strum: ['strum', 0.9], drum: ['drum', 0.95] },
   lament: { call: ['piano', 1], callLo: ['piano', 0.55], lh: ['piano', 0.35], low: ['piano', 0.6], pad: ['pad', 0.7], drum: ['drum', 0.8] },
 };
@@ -4600,6 +4661,8 @@ function drumKit(ac) {
   };
   const low = (st, a) => (st.lp += (Math.random() * 2 - 1 - st.lp) * a), high = (st, a) => { const r = Math.random() * 2 - 1; st.lp += (r - st.lp) * a; return r - st.lp; };
   return {
+    // a punchy kick: a quick fall from 150 Hz with the click of the beater; its second harmonic carries on small speakers
+    kick: mk(0.32, (t, st) => { st.ph += TAU * (52 + 120 * Math.exp(-t * 28)) / sr; return Math.sin(st.ph) * Math.exp(-t * 9) + Math.sin(st.ph * 2) * 0.35 * Math.exp(-t * 16) + high(st, 0.5) * Math.exp(-t * 300) * 0.6; }),
     taiko: mk(0.7, (t, st) => { st.ph += TAU * (48 + 90 * Math.exp(-t * 16)) / sr; return Math.sin(st.ph) * Math.exp(-t * 6) + Math.sin(st.ph * 2.3) * 0.15 * Math.exp(-t * 14) + low(st, 0.08) * Math.exp(-t * 40) * 1.4; }),
     tom: mk(0.4, (t, st) => { st.ph += TAU * (92 + 70 * Math.exp(-t * 22)) / sr; return Math.sin(st.ph) * Math.exp(-t * 11) + low(st, 0.25) * Math.exp(-t * 45) * 0.6; }),
     snare: mk(0.3, (t, st) => high(st, 0.3) * Math.exp(-t * 15) * 0.8 + Math.sin(TAU * 190 * t) * Math.exp(-t * 26) * 0.5),
@@ -4613,14 +4676,17 @@ function drumKit(ac) {
     rise: mk(1.6, (t, st) => high(st, 0.45) * Math.pow(t / 1.6, 2.6)),
   };
 }
-// the music's own mix: a bus per instrument, a small hall, a muffle filter for the pause screen and a gentle limiter
+// the music's own mix: a bus per instrument, a small hall, a muffle filter for the pause screen, a gentle compressor
+// and a limiter after it, so the music turned up past its own level in the settings still never clips
 function musGraph(ac) {
   const sr = ac.sampleRate, G = { ac, ks: new Map(), held: new Map(), bus: {}, drums: drumKit(ac) };
   G.out = ac.createGain(); G.out.gain.value = 0;
   G.muff = ac.createBiquadFilter(); G.muff.type = 'lowpass'; G.muff.frequency.value = 16000; G.muff.Q.value = 0.4;
   const comp = ac.createDynamicsCompressor();
   comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 3; comp.attack.value = 0.008; comp.release.value = 0.3;
-  G.out.connect(G.muff); G.muff.connect(comp); comp.connect(ac.destination);
+  const lim = ac.createDynamicsCompressor();
+  lim.threshold.value = -2.5; lim.knee.value = 1; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.12;
+  G.out.connect(G.muff); G.muff.connect(comp); comp.connect(lim); lim.connect(ac.destination);
   const n = Math.floor(sr * 1.8), ir = ac.createBuffer(2, n, sr);
   for (let c = 0; c < 2; c++) {
     const y = ir.getChannelData(c); let lp = 0;
@@ -4652,16 +4718,16 @@ function musCut(G, t) {
   if (G.ac.constructor !== OfflineAudioContext) setTimeout(() => { for (const k in old) old[k].disconnect(); }, 2000);
 }
 // on the economy graphics level (a slow phone) the choirs and the strings doubling the battle's tune rest
-const MUS_LITE = { choir: 1, choirB: 1, elf: 1, elfMel: 1, elfLo: 1, leadS: 1 };
+const MUS_LITE = { choir: 1, choirB: 1, elf: 1, elfMel: 1, leadS: 1, riffS: 1 };
 function musStep(G, tr, pos, t, mix) {
   const mx = MIX[mix], lite = QL === 0 && G.ac.constructor !== OfflineAudioContext;
   for (const e of tr.at[pos]) { const v = mx[e.l]; if (v && !(lite && MUS_LITE[e.l])) VOICE[v[0]](G, t, e.n, e.d * tr.step, e.g * v[1]); }
 }
 // picks what should be playing from the game's state, schedules ~0.3 s ahead on the audio clock
 const Mus = {
-  on: store.get('silvenor.music', true), G: null, cur: null, vol: -1, muff: -1, restUntil: 0,
+  on: store.get('silvenor.music', true), level: clamp(+store.get('silvenor.musVol', 1) || 0, 0, 2), G: null, cur: null, vol: -1, muff: -1, restUntil: 0, mark: 0, markOf: null,
   want() {
-    if (!Snd.on || !this.on) return null;
+    if (!Snd.on || !this.on || !this.level) return null;
     if (this.cur && this.cur.jingle) return this.cur;
     if (UI.intro) return { key: 'theme', mix: 'epic' };
     if (S && !S.over) {
@@ -4677,7 +4743,7 @@ const Mus = {
     if (!this.G) musWarm(this.G = musGraph(ac));
     const G = this.G, now = ac.currentTime, w = this.want();
     // silent when off; each piece at its own level; softer and muffled behind the pause screen
-    const paused = !!(S && !S.over) && UI.paused, vol = w ? MUS_VOL * (TRACKS[w.key].vol || 1) * (paused ? 0.6 : 1) : 0, muff = paused ? 700 : 16000;
+    const paused = !!(S && !S.over) && UI.paused, vol = w ? MUS_VOL * this.level * (TRACKS[w.key].vol || 1) * (paused ? 0.6 : 1) : 0, muff = paused ? 700 : 16000;
     if (vol !== this.vol) { G.out.gain.setTargetAtTime(vol, now, vol ? 0.08 : 0.25); this.vol = vol; }
     if (muff !== this.muff) { G.muff.frequency.setTargetAtTime(muff, now, 0.15); this.muff = muff; }
     if (!w) { this.cur = null; return; }
@@ -4686,14 +4752,20 @@ const Mus = {
       // another piece (the town and the map): the old one fades for a moment before the new one starts
       if (c && !c.jingle) { G.out.gain.cancelScheduledValues(now); G.out.gain.setTargetAtTime(0, now, 0.06); G.out.gain.setTargetAtTime(vol, now + 0.45, 0.05); }
       // after an ending its last chord rings out before the next piece begins
-      c = this.cur = { key: w.key, tr: TRACKS[w.key], pos: 0, t: Math.max(now + (c && !c.jingle ? 0.5 : 0.1), this.restUntil) };
+      c = this.cur = { key: w.key, tr: TRACKS[w.key], pos: 0, of: S, t: Math.max(now + (c && !c.jingle ? 0.5 : 0.1), this.restUntil) };
     }
     if (c.t < now - 0.25) c.t = now + 0.05;   // timers slept: skip what was missed rather than play it all at once
     while (c.t < now + 0.3) {
       // the battle moves between the build-up and the fight at a bar line, on the same beat
-      if (c.key !== w.key && c.pos % c.tr.bar === 0) { c.key = w.key; c.tr = TRACKS[w.key]; c.pos = 0; }
+      if (c.key !== w.key && c.pos % c.tr.bar === 0) {
+        // the next wave of the same battle picks the song up, after the drop's bar of hits, at the section after the
+        // one this wave left
+        if (c.tr.marks) { this.mark = c.tr.marks.find(m => m > c.pos) || 0; this.markOf = c.of; }
+        c.key = w.key; c.tr = TRACKS[w.key]; c.pos = 0; c.of = S; c.jump = c.tr.marks && this.markOf === S ? this.mark : 0;
+      }
       try { musStep(G, c.tr, c.pos, c.t, c.jingle ? c.tr.mix : w.mix); } catch (e) { /* audio is optional */ }
       c.t += c.tr.step; c.pos++;
+      if (c.jump && c.pos === c.tr.loop) { c.pos = c.jump; c.jump = 0; }
       if (c.pos >= c.tr.len) { if (c.tr.loop == null) { if (c.jingle) this.restUntil = c.t + 2.6; this.cur = null; return; } c.pos = c.tr.loop; }
     }
   },
@@ -4701,7 +4773,7 @@ const Mus = {
   // (false when music is off, so the plain sound plays)
   jingle(name) {
     const ac = Snd.ac;
-    if (!this.on || !Snd.on || !ac || ac.state !== 'running') return false;
+    if (!this.on || !Snd.on || !this.level || !ac || ac.state !== 'running') return false;
     if (!this.G) musWarm(this.G = musGraph(ac));
     const t = ac.currentTime + 0.05;
     musCut(this.G, t);
@@ -4724,11 +4796,12 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (ac.state === 'running') ac.suspend().catch(() => {}); } else if (ac.state === 'suspended') ac.resume().catch(() => {});
 });
 if (window.SilvenorAndroid) Snd.init();
-// renders a run of tracks offline (tests and the soundtrack file): [[track, arrangement, rounds], …]. Notes are fed
-// a quarter second ahead, as in the game, so the render also shows what the music costs the audio thread.
-function musicRender(plan, sec, sr = 44100) {
+// renders a run of tracks offline (tests and the soundtrack file): [[track, arrangement, rounds], …] at a gain on
+// the music's output, as the game sets it. Notes are fed a quarter second ahead, as in the game, so the render also
+// shows what the music costs the audio thread.
+function musicRender(plan, sec, sr = 44100, gain = MUS_VOL) {
   const oac = new OfflineAudioContext(2, Math.ceil(sr * sec), sr), G = musGraph(oac), steps = [];
-  G.out.gain.value = MUS_VOL;
+  G.out.gain.value = gain;
   let t = 0.05, i = 0;
   for (const [key, mix, reps = 1] of plan) {
     const tr = TRACKS[key];
@@ -6066,9 +6139,22 @@ function refreshSettings() {
   $('setSoundBtn').textContent = el.soundBtn.textContent = soundLabel();
   $('setMusicBtn').textContent = $('musicBtn').textContent = musicLabel();
   $('setGfxBtn').textContent = el.gfxBtn.textContent = gfxLabel();
+  refreshMusVol();
 }
 function toggleSound() { Snd.on = !Snd.on; store.set('silvenor.sound', Snd.on); refreshSettings(); Snd.play('tap'); }
 function toggleMusic() { Mus.on = !Mus.on; store.set('silvenor.music', Mus.on); refreshSettings(); Snd.play('tap'); Mus.tick(); }
+// the music's loudness, 0…200 % (100 % is the level the music was mixed at); the slider shows it as a filled track
+function refreshMusVol() {
+  const r = $('musVol'), p = Math.round(Mus.level * 100);
+  r.value = p; r.style.setProperty('--p', (p / 2) + '%');
+  $('musVolVal').textContent = p + '%';
+  $('musVolBox').classList.toggle('off', !Mus.on || !Snd.on);
+}
+function setMusVol() {
+  Mus.level = clamp(+$('musVol').value / 100, 0, 2);
+  store.set('silvenor.musVol', Mus.level);
+  refreshMusVol(); Mus.tick();
+}
 // auto → high → medium → economy → auto (choosing auto again retries high quality)
 function cycleGfx() {
   GFX.mode = GFX.mode === 'auto' ? 2 : GFX.mode === 0 ? 'auto' : GFX.mode - 1;
@@ -6867,6 +6953,7 @@ el.soundBtn.addEventListener('click', toggleSound);
 $('setGfxBtn').addEventListener('click', cycleGfx);
 $('setSoundBtn').addEventListener('click', toggleSound);
 $('setMusicBtn').addEventListener('click', toggleMusic);
+$('musVol').addEventListener('input', setMusVol);
 $('musicBtn').addEventListener('click', toggleMusic);
 $('settingsBtn').addEventListener('click', () => { showScreen('settings'); Snd.play('tap'); });
 $('storyBtn').addEventListener('click', () => { showScreen('story'); Snd.play('tap'); });
