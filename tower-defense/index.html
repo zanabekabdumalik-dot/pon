@@ -246,6 +246,38 @@ details.howto li::marker{color:var(--gold)}
 .loadout #loGo:disabled{filter:grayscale(.6) drop-shadow(0 -4px 14px rgba(0,0,0,.6))}
 
 /* Town: the home screen, a living elven town with buildings to raise */
+/* Kingdom map */
+.screen.map{padding:0;overflow:hidden;background:#13281c}
+#mapCv{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none}
+.map-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:10px;padding:9px 10px 14px;
+  background:linear-gradient(180deg,rgba(6,16,11,.88),rgba(6,16,11,.55) 70%,rgba(6,16,11,0));pointer-events:none}
+.map-top>*{pointer-events:auto}
+.map-top h2{flex:1;min-width:0;font-size:27px;font-size:clamp(22px,6.6vw,32px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-stars{flex:none;padding:4px 10px;border-radius:999px;font-weight:800;font-size:15px;color:#ffd166;background:rgba(10,8,4,.75);border:1px solid rgba(255,209,102,.5);white-space:nowrap}
+.map-help-btn{flex:none;width:40px;height:40px;border-radius:13px;padding:0;font-size:21px;font-weight:800;color:#fff;
+  border:1px solid #5fb38c;background:linear-gradient(180deg,#36906a,#1c5640);box-shadow:0 3px 0 #0a2a1e,inset 0 1px 0 rgba(255,255,255,.3)}
+.map-card{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;width:min(440px,calc(100% - 20px));padding:11px 14px 12px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(36,92,70,.96),rgba(14,40,30,.96));border:1.5px solid var(--line-gold);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:5px}
+.map-card.siege{background:linear-gradient(180deg,rgba(96,30,26,.96),rgba(36,10,10,.96));border-color:#ff9a7a}
+.map-card.side{left:auto;right:10px;top:66px;bottom:auto;transform:none;width:316px;max-height:calc(100% - 76px);overflow-y:auto}
+.map-card .eyebrow{font-size:11.5px}
+.mc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mc-head h3{margin:0;font-family:var(--font-display);font-size:28px;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.mc-stars{flex:none;font-size:21px;letter-spacing:2px;color:var(--gold);text-shadow:0 0 10px rgba(255,200,80,.7)}
+.mc-stars .off{color:rgba(255,255,255,.22);text-shadow:none}
+.mc-sub{margin:0;font-size:14px;line-height:1.35;color:#e6f3ec}
+.mc-btns{display:flex;gap:8px;margin-top:4px}
+.mc-btns .primary{flex:1.2;font-size:19px;padding:11px 12px}
+.mc-btns .ghost{flex:1;min-width:0;padding:6px 10px;line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.map-help{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,10,7,.6)}
+.map-help[hidden]{display:none}
+.mh-box{width:min(440px,100%);max-height:100%;overflow-y:auto;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(30,78,60,.98),rgba(12,34,26,.98));border:1.5px solid var(--line-gold);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.mh-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mh-head b{font-family:var(--font-display);font-size:28px;color:#ffe1a8}
+.mh-lead{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:#fff2d0}
+.mh-box ul{margin:8px 0 2px;padding-left:18px;font-size:14px;line-height:1.4;color:#d4ecdf;display:flex;flex-direction:column;gap:6px}
+@media (max-width:360px){ .map-top h2{font-size:21px} .map-stars{font-size:13px;padding:3px 8px} .mc-head h3{font-size:24px} }
 .screen.town{padding:0;overflow:hidden;background:#13281c}
 #townCv{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:manipulation}
 .town-top{position:absolute;top:0;left:0;right:64px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 10px}
@@ -424,7 +456,7 @@ details.howto li::marker{color:var(--gold)}
     <div class="town-bottom" id="townBottom">
       <button class="mode story" id="storyBtn">
         <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9l2-1V5h2v2l2-1V4h2v2h2V4h2v2l2 1V5h2v3l2 1v12h-7v-5a2 2 0 0 0-4 0v5z"/></svg></span>
-        <span class="mode-txt"><b>Сюжет</b><span id="storySub">Десять городов</span></span>
+        <span class="mode-txt"><b>Карта</b><span id="storySub">Десять городов</span></span>
       </button>
       <button class="mode endless" id="endlessBtn">
         <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 8.2c-2.1 0-3.8 1.7-3.8 3.8s1.7 3.8 3.8 3.8c3 0 4.8-3.8 5.4-3.8s2.4 3.8 5.4 3.8c2.1 0 3.8-1.7 3.8-3.8s-1.7-3.8-3.8-3.8c-3 0-4.8 3.8-5.4 3.8S9.6 8.2 6.6 8.2zm0 2.2c1.5 0 2.8 1.6 3.7 1.6-.9 0-2.2 1.6-3.7 1.6a1.6 1.6 0 0 1 0-3.2zm10.8 0a1.6 1.6 0 0 1 0 3.2c-1.5 0-2.8-1.6-3.7-1.6.9 0 2.2-1.6 3.7-1.6z"/></svg></span>
@@ -447,13 +479,24 @@ details.howto li::marker{color:var(--gold)}
     </div>
   </section>
 
-  <section id="story" class="screen" hidden>
-    <div class="screen-inner">
-      <div class="scr-head"><button class="back-btn" data-back aria-label="Назад">‹</button><h2>Сюжет</h2></div>
-      <p class="lead">Десять городов — от пограничной заставы до Престола Бездны. В конце каждого приходит босс.</p>
-      <div class="levels" id="levels"></div>
-      <details class="howto">
-        <summary>Как играть</summary>
+  <section id="story" class="screen map" hidden aria-label="Карта королевства">
+    <canvas id="mapCv"></canvas>
+    <div class="map-top">
+      <button class="back-btn" data-back aria-label="В город">‹</button>
+      <h2>Карта</h2>
+      <span class="map-stars" id="mapStars"></span>
+      <button class="map-help-btn" id="mapHelpBtn" aria-label="Как играть">?</button>
+    </div>
+    <div class="map-card" id="mapCard">
+      <p class="eyebrow" id="mcEyebrow"></p>
+      <div class="mc-head"><h3 id="mcName"></h3><span class="mc-stars" id="mcStars"></span></div>
+      <p class="mc-sub" id="mcSub"></p>
+      <div class="mc-btns"><button class="primary" id="mcGo"></button><button class="ghost" id="mcNext" hidden></button></div>
+    </div>
+    <div class="map-help" id="mapHelp" hidden role="dialog" aria-labelledby="mhTitle">
+      <div class="mh-box">
+        <div class="mh-head"><b id="mhTitle">Как играть</b><button class="x" id="mhClose" aria-label="Закрыть">✕</button></div>
+        <p class="mh-lead">Повозка защитников едет по дороге от города к городу. Нажмите на город, чтобы поехать туда, и спасите его от демонов. После победы открывается дорога к следующему.</p>
         <ul>
           <li>Нажмите на каменную площадку и выберите защитника. Второе нажатие на ту же карточку сразу строит.</li>
           <li>Охотники выходят на дорогу и держат демонов, пока их не убьют. Через несколько секунд из дома выходят новые. Точку сбора можно перенести.</li>
@@ -465,7 +508,7 @@ details.howto li::marker{color:var(--gold)}
           <li>Демон, дошедший до ворот, бьёт по стенам столько, сколько у него осталось здоровья: недобитый великан опаснее десятка бесов. Осадный бегемот бьёт вдвое сильнее.</li>
           <li>В конце каждого города приходит босс, и каждый следующий сильнее предыдущего. Если босс дойдёт до ворот, город падёт сразу.</li>
         </ul>
-      </details>
+      </div>
     </div>
   </section>
 
@@ -508,7 +551,7 @@ details.howto li::marker{color:var(--gold)}
         <button class="ghost" id="restartBtn">Начать город заново</button>
         <button class="ghost sky" id="soundBtn">Звук: вкл</button>
         <button class="ghost sky" id="gfxBtn">Графика: авто</button>
-        <button class="ghost" id="menuBtn">К выбору города</button>
+        <button class="ghost" id="menuBtn">На карту королевства</button>
       </div>
     </div>
   </section>
@@ -521,9 +564,9 @@ details.howto li::marker{color:var(--gold)}
       <p class="end-text" id="endText"></p>
       <p class="end-reward" id="endReward" hidden></p>
       <div class="col">
-        <button class="primary wide" id="nextBtn">Следующий город</button>
+        <button class="primary wide" id="nextBtn">В путь, к следующему городу</button>
         <button class="ghost" id="retryBtn">Ещё раз</button>
-        <button class="ghost" id="endMenuBtn">К выбору города</button>
+        <button class="ghost" id="endMenuBtn">На карту королевства</button>
       </div>
     </div>
   </section>
@@ -1173,7 +1216,7 @@ function shadeSprite(c) {
 function softenLayer(c, blurPx, alpha) {
   const g = c.getContext('2d'), w = c.width, h = c.height;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  if (SOFT_FILTER) { g.globalAlpha = alpha; g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(c, 0, 0); g.filter = 'none'; g.globalAlpha = 1; }
+  if (SOFT_FILTER && alpha > 0) { g.globalAlpha = alpha; g.filter = `blur(${blurPx.toFixed(1)}px)`; g.drawImage(c, 0, 0); g.filter = 'none'; g.globalAlpha = 1; }
   g.globalCompositeOperation = 'soft-light';
   const lg = g.createRadialGradient(w * 0.28, h * 0.12, 0, w * 0.28, h * 0.12, Math.hypot(w, h) * 0.95);
   lg.addColorStop(0, 'rgba(255,236,190,.46)'); lg.addColorStop(0.5, 'rgba(128,128,128,0)'); lg.addColorStop(1, 'rgba(20,30,60,.22)');
@@ -5033,7 +5076,7 @@ const el = {
   buildSheet: $('buildSheet'), towerSheet: $('towerSheet'), cards: $('cards'), buildDesc: $('buildDesc'), buildBtn: $('buildBtn'),
   tIcon: $('tIcon'), tName: $('tName'), tLvl: $('tLvl'), tStats: $('tStats'), upBtn: $('upBtn'), rallyBtn: $('rallyBtn'), sellBtn: $('sellBtn'),
   nextLbl: $('nextLbl'), foes: $('foes'), waveBtn: $('waveBtn'), rallyCancel: $('rallyCancel'),
-  menu: $('menu'), levels: $('levels'), pause: $('pause'), end: $('end'), soundBtn: $('soundBtn'), gfxBtn: $('gfxBtn'),
+  menu: $('menu'), pause: $('pause'), end: $('end'), soundBtn: $('soundBtn'), gfxBtn: $('gfxBtn'),
   bossBar: $('bossBar'), bossName: $('bossName'), bossFill: $('bossFill'),
 };
 let toastTimer = 0, bannerTimer = 0;
@@ -5264,16 +5307,6 @@ const CITY_UI = {
   coast: '--t1:#2a8ab0;--t2:#0f3a50;--tb:#8fe0ff;--tg:rgba(255,240,190,.4)',
   void: '--t1:#4a1a6a;--t2:#12061c;--tb:#d07aff;--tg:rgba(200,90,255,.42)',
 };
-function renderLevels() {
-  el.levels.innerHTML = LEVELS.map((L, i) => {
-    const locked = i >= progress.unlocked, st = progress.stars[i] || 0;
-    const stars = `<span>${'★'.repeat(st)}</span><span class="off">${'★'.repeat(3 - st)}</span>`;
-    const sub = locked ? `Откроется после победы в городе «${LEVELS[i - 1].name}»` : `${L.sub} · ${L.waves.length} волн`;
-    const boss = L.waves[L.waves.length - 1].find(([type]) => DEMONS[type].boss);
-    return `<button class="lvl" data-li="${i}" style="${CITY_UI[L.theme]}" ${locked ? 'disabled' : ''}><span class="nm">${L.name}</span><span class="sub">${sub}</span><span class="boss">Босс: ${DEMONS[boss[0]].name}</span><span class="stars" aria-label="Звёзд: ${st} из 3">${stars}</span></button>`;
-  }).join('');
-  el.levels.querySelectorAll('.lvl').forEach(b => b.addEventListener('click', () => { openLoadout(+b.dataset.li, 'story'); Snd.play('tap'); }));
-}
 function showMenu(screen = 'menu') {
   S = null; UI.paused = false; closeSheets(); cancelRally(); clearResume();
   menuLi = Math.max(0, Math.min(progress.unlocked - 1, LEVELS.length - 1));
@@ -5285,6 +5318,7 @@ function showMenu(screen = 'menu') {
 }
 function startLevel(li, mode = 'story', loadout = null) {
   S = newState(li, mode); amb.length = 0; UI.lo = null;
+  if (mode === 'story') store.set('silvenor.mapAt', li);
   S.town = townBonus();
   S.maxLives = S.lives = Math.round(S.maxLives * S.town.lives);
   S.gold += S.town.startGold;
@@ -5321,6 +5355,7 @@ function finish(win) {
     progress.stars[li] = Math.max(progress.stars[li] || 0, stars);
     progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, li + 2));
     store.set('silvenor.progress', progress);
+    if (!prevStars) UI.mapWin = li;
   }
   const snap = { win, li, stars, kills: S.kills, lives: S.lives, max: S.maxLives, wave: S.wave, total: S.L.waves.length, name: S.L.name, bossIn: S.bossIn, endless: !!S.L.endless, best, record };
   // the battle pays into the town
@@ -5331,7 +5366,7 @@ function finish(win) {
 function showEnd(r) {
   if (!S || S.li !== r.li) return;
   $('endStars').hidden = r.endless;
-  $('endMenuBtn').textContent = r.endless ? 'К выбору карты' : 'К выбору города';
+  $('endMenuBtn').textContent = r.endless ? 'К выбору карты' : 'На карту королевства';
   const rw = $('endReward');
   rw.hidden = !r.reward || !(r.reward.gold || r.reward.gems);
   if (!rw.hidden) rw.innerHTML = `В казну города:<span>${GOLD}+${r.reward.gold}</span>${r.reward.gems ? `<span>${GEM}+${r.reward.gems}</span>` : ''}`;
@@ -5361,15 +5396,15 @@ function showEnd(r) {
 const MENU_SCREENS = ['menu', 'story', 'endless', 'settings', 'loadout'];
 function showScreen(id) {
   for (const s of MENU_SCREENS) $(s).hidden = s !== id;
-  UI.screen = id;
+  UI.screen = id; M.open = false;
   if (id === 'menu') renderHome();
-  else if (id === 'story') renderLevels();
+  else if (id === 'story') openMap();
   else if (id === 'endless') renderEndless();
   else if (id === 'loadout') renderLoadout();
   else refreshSettings();
   const sc = $(id); if (sc) sc.scrollTop = 0;
 }
-function hideScreens() { for (const s of MENU_SCREENS) $(s).hidden = true; UI.screen = null; }
+function hideScreens() { for (const s of MENU_SCREENS) $(s).hidden = true; UI.screen = null; M.open = false; }
 function renderHome() {
   const stars = progress.stars.reduce((a, b) => a + (b || 0), 0);
   $('storySub').textContent = `★ ${stars} из ${LEVELS.length * 3}`;
@@ -6179,7 +6214,7 @@ function setPaused(p) {
   UI.paused = p; el.pause.hidden = !p;
   refreshSettings();
   $('restartBtn').textContent = S.L.endless ? 'Начать заново' : 'Начать город заново';
-  $('menuBtn').textContent = S.L.endless ? 'К выбору карты' : 'К выбору города';
+  $('menuBtn').textContent = S.L.endless ? 'К выбору карты' : 'На карту королевства';
 }
 el.pauseBtn.addEventListener('click', () => setPaused(!UI.paused));
 $('resumeBtn').addEventListener('click', () => setPaused(false));
@@ -6193,7 +6228,7 @@ $('settingsBtn').addEventListener('click', () => { showScreen('settings'); Snd.p
 $('storyBtn').addEventListener('click', () => { showScreen('story'); Snd.play('tap'); });
 $('endlessBtn').addEventListener('click', () => { showScreen('endless'); Snd.play('tap'); });
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { showScreen('menu'); Snd.play('tap'); }));
-$('nextBtn').addEventListener('click', () => { if (S) openLoadout(Math.min(S.li + 1, LEVELS.length - 1), 'story'); });
+$('nextBtn').addEventListener('click', () => { if (!S) return; UI.mapGo = Math.min(S.li + 1, LEVELS.length - 1); showMenu('story'); Snd.play('tap'); });
 $('retryBtn').addEventListener('click', () => { if (S) startLevel(S.li, S.mode, S.loadout); });
 $('endMenuBtn').addEventListener('click', () => showMenu(S && S.L.endless ? 'endless' : 'story'));
 // Phones with little memory often close a game in the background (or the WebView renderer is killed):
@@ -6216,9 +6251,673 @@ function syncAwake() {
 }
 document.addEventListener('keydown', e => {
   if (UI.intro) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeIntro(); } return; }
-  if (e.key === 'Escape') { if (UI.rally != null) cancelRally(); else if (UI.sel) closeSheets(); else if (S && !S.over) setPaused(!UI.paused); else if (!S && UI.screen === 'loadout') closeLoadout(); else if (!S && TUI.sel) closeBuilding(); else if (!S && UI.screen && UI.screen !== 'menu') showScreen('menu'); }
+  if (e.key === 'Escape') { if (UI.rally != null) cancelRally(); else if (UI.sel) closeSheets(); else if (S && !S.over) setPaused(!UI.paused); else if (!S && UI.screen === 'loadout') closeLoadout(); else if (!S && UI.screen === 'story' && !$('mapHelp').hidden) closeMapHelp(); else if (!S && TUI.sel) closeBuilding(); else if (!S && UI.screen && UI.screen !== 'menu') showScreen('menu'); }
   if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body && S && !S.waveActive && !UI.paused) { e.preventDefault(); startWave(); }
 });
+
+/* ================= the kingdom map: the wagon road through the ten cities ================= */
+// The story screen is a painted map of the elven kingdom. A road winds from the forest gate in the south up to the
+// Throne of the Abyss, and the defenders' wagon drives along it from city to city. Saved cities fly elven banners,
+// a city still in the demons' hands burns and has demons at its gate, and the lands beyond lie under the demons'
+// murk until the road there is won. Map units: the map is 100 wide and MAP_H tall, y grows to the south.
+const MAP_W = 100, MAP_H = 206, MAP_T = 5;           // MAP_T map units = one battle tile (for trees, stones, grass)
+const MAP_START = [50, 201];
+const MAP_NODES = [[27, 183], [70, 165], [33, 146], [68, 126], [30, 107], [67, 88], [32, 69], [70, 51], [35, 32], [63, 14]];
+const MAP_RIVER = 192, MAP_RIFT = 97, CITY_S = 1.3;
+// the road: a smooth curve through the start, a bend between each pair of cities, and the cities themselves
+const ROAD = (() => {
+  const P = [MAP_START], nodeAt = [];
+  let prev = MAP_START;
+  MAP_NODES.forEach((n, i) => {
+    const mx = (prev[0] + n[0]) / 2, my = (prev[1] + n[1]) / 2, dx = n[0] - prev[0], dy = n[1] - prev[1], l = Math.hypot(dx, dy), o = (i % 2 ? -1 : 1) * 4.5;
+    P.push([mx - dy / l * o, my + dx / l * o]);
+    nodeAt.push(P.length); P.push(n); prev = n;
+  });
+  const pts = [], N = 14;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    for (let j = 0; j < N; j++) {
+      const t = j / N, t2 = t * t, t3 = t2 * t, f = (a, b, c, d) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+      pts.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  pts.push(P[P.length - 1]);
+  const d = [0];
+  for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { pts, d, len: d[d.length - 1], node: nodeAt.map(p => d[p * N]) };
+})();
+function roadAtD(dd) {
+  const { pts, d } = ROAD;
+  dd = clamp(dd, 0, ROAD.len);
+  let lo = 0, hi = d.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (d[m] <= dd) lo = m; else hi = m; }
+  const a = pts[lo], b = pts[hi], l = d[hi] - d[lo] || 1, t = (dd - d[lo]) / l;
+  return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, dx: (b[0] - a[0]) / l, dy: (b[1] - a[1]) / l };
+}
+// the region of the map around a height: the theme of the nearest city by y
+function mapTheme(y) {
+  let best = 0, bd = Infinity;
+  MAP_NODES.forEach((n, i) => { const d = Math.abs(n[1] - y); if (d < bd) { bd = d; best = i; } });
+  return LEVELS[best].theme;
+}
+function nearRoad(x, y, r) {
+  const r2 = r * r;
+  for (let i = 0; i < ROAD.pts.length; i += 2) { const p = ROAD.pts[i]; if ((p[0] - x) ** 2 + (p[1] - y) ** 2 < r2) return true; }
+  return false;
+}
+const nearCity = (x, y, rx, ry) => MAP_NODES.some(n => Math.abs(n[0] - x) < rx * 1.25 && y > n[1] - ry * 1.25 && y < n[1] + 7);
+// where the road crosses a line across the map (the river, the rift): x and the road's direction there
+function roadCross(yf) {
+  const { pts } = ROAD;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], fa = a[1] - yf(a[0]), fb = b[1] - yf(b[0]);
+    if (fa * fb <= 0 && fa !== fb) { const t = fa / (fa - fb), l = Math.hypot(b[0] - a[0], b[1] - a[1]); return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, dx: (b[0] - a[0]) / l, dy: (b[1] - a[1]) / l }; }
+  }
+  return null;
+}
+const riverY = x => MAP_RIVER + Math.sin(x * 0.11) * 2.2 + Math.sin(x * 0.05 + 1) * 1.4;
+const riftY = x => MAP_RIFT + Math.sin(x * 0.17 + 2) * 1.6 + Math.sin(x * 0.43) * 0.7;
+
+// each city as it looks on the map: wall and roof colours and its landmark
+const MAP_CITY = [
+  { wall: '#8a6a44', wall2: '#6a4e30', roof: '#3f8a5a', roof2: '#2c6844', feat: 'ford', palisade: true },
+  { wall: '#dcd8cc', wall2: '#aaa598', roof: '#4a6ab8', roof2: '#344f8e', feat: 'moon' },
+  { wall: '#e8dfc4', wall2: '#b8ad90', roof: '#3f8a5a', roof2: '#2c6844', feat: 'tree' },
+  { wall: '#8a7656', wall2: '#64553e', roof: '#4a8a6a', roof2: '#33664e', feat: 'stilts', palisade: true },
+  { wall: '#c6ced8', wall2: '#949eac', roof: '#4a6e9a', roof2: '#344f72', feat: 'snow' },
+  { wall: '#5e4e4c', wall2: '#40332f', roof: '#8a3a2a', roof2: '#62281c', feat: 'rift' },
+  { wall: '#dcc6a0', wall2: '#aa9472', roof: '#c4622a', roof2: '#94461e', feat: 'autumn' },
+  { wall: '#6e6890', wall2: '#4e4a6c', roof: '#7a5ac4', roof2: '#563c98', feat: 'crystal' },
+  { wall: '#f4efe4', wall2: '#c6bfae', roof: '#3a8cc4', roof2: '#286a98', feat: 'coast' },
+  { wall: '#3c2c4e', wall2: '#261a34', roof: '#5e2a80', roof2: '#3e1a5a', feat: 'void' },
+];
+// buildings behind the wall: [x, base y, half width, height, kind]
+const CITY_HOUSES = [[-4.6, -1.9, 1.5, 2.6, 'house'], [4.5, -1.8, 1.4, 2.4, 'house'], [-1.7, -2.6, 1.0, 5.0, 'tower'], [2.0, -2.3, 1.05, 3.9, 'tower'], [0.2, -1.5, 1.3, 2.4, 'house']];
+function mapHouse(g, C, x, y, w, h, kind, snow) {
+  const roofH = kind === 'tower' ? w * 2.1 : w * 1.2;
+  g.fillStyle = C.wall2; g.fillRect(x - w, y - h, w * 2, h);
+  g.fillStyle = C.wall; g.fillRect(x - w, y - h, w * 1.25, h);
+  if (kind === 'tower') {
+    poly(g, [x - w * 1.18, y - h, x, y - h - roofH, x + w * 1.18, y - h], C.roof2);
+    poly(g, [x - w * 1.18, y - h, x, y - h - roofH, x + w * 0.1, y - h], C.roof);
+    if (snow) poly(g, [x - w * 0.45, y - h - roofH * 0.62, x, y - h - roofH, x + w * 0.45, y - h - roofH * 0.62, x, y - h - roofH * 0.7], '#f4f8fc');
+  } else {
+    poly(g, [x - w * 1.25, y - h + 0.1, x - w * 0.6, y - h - roofH, x + w * 0.6, y - h - roofH, x + w * 1.25, y - h + 0.1], C.roof2);
+    poly(g, [x - w * 1.25, y - h + 0.1, x - w * 0.6, y - h - roofH, x + w * 0.1, y - h - roofH, x - w * 0.2, y - h + 0.1], C.roof);
+    if (snow) poly(g, [x - w * 0.85, y - h - roofH * 0.55, x - w * 0.6, y - h - roofH, x + w * 0.6, y - h - roofH, x + w * 0.85, y - h - roofH * 0.55], '#f4f8fc');
+  }
+  // dark windows; the lit ones are drawn live on top
+  g.fillStyle = 'rgba(30,20,14,.75)';
+  if (kind === 'tower') g.fillRect(x - w * 0.18, y - h * 0.7, w * 0.36, h * 0.22);
+  else { g.fillRect(x - w * 0.55, y - h * 0.62, w * 0.36, w * 0.4); g.fillRect(x + w * 0.2, y - h * 0.62, w * 0.36, w * 0.4); }
+}
+function mapWall(g, C) {
+  // the curved city wall in front, with a gate on the road
+  const pts = [], n = 18;
+  for (let i = 0; i <= n; i++) { const a = Math.PI * (0.06 + 0.88 * i / n); pts.push([-Math.cos(a) * 7.4, 0.3 + Math.sin(a) * 1.4]); }
+  for (const [x, y] of pts) {
+    if (C.palisade) { poly(g, [x - 0.36, y, x - 0.36, y - 1.7, x, y - 2.2, x + 0.36, y - 1.7, x + 0.36, y], x < 0 ? C.wall : C.wall2); continue; }
+    g.fillStyle = x < 0 ? C.wall : C.wall2; g.fillRect(x - 0.45, y - 1.7, 0.92, 1.75);
+  }
+  if (!C.palisade) for (let i = 0; i <= n; i += 2) { const [x, y] = pts[i]; g.fillStyle = x < 0 ? C.wall : C.wall2; g.fillRect(x - 0.3, y - 2.15, 0.6, 0.5); }
+  // corner towers
+  for (const s of [-1, 1]) {
+    const x = s * 7.1, y = 0.75;
+    g.fillStyle = s < 0 ? C.wall : C.wall2; g.fillRect(x - 0.85, y - 3.4, 1.7, 3.4);
+    poly(g, [x - 1.05, y - 3.4, x, y - 5.3, x + 1.05, y - 3.4], C.roof2); poly(g, [x - 1.05, y - 3.4, x, y - 5.3, x + 0.05, y - 3.4], C.roof);
+    if (C.feat === 'snow') poly(g, [x - 0.42, y - 4.55, x, y - 5.3, x + 0.42, y - 4.55], '#f4f8fc');
+  }
+  // gate
+  g.fillStyle = C.wall2; g.fillRect(-1.25, -1.0, 2.5, 2.6);
+  plankDoor(g, 0, 1.6, -0.5, 0.75, '#5a3a20', '#2a1a10');
+  poly(g, [-1.45, -1.0, 0, -2.4, 1.45, -1.0], C.roof2);
+}
+// the still part of a city (cached as a sprite)
+function mapCityStill(g, i) {
+  const C = MAP_CITY[i], f = C.feat;
+  shadow(g, 0.5, 1.2, 9.6, 3, 0.45);
+  if (f === 'stilts') {
+    ell(g, 0, 0.6, 9.4, 3.2, '#1d4a44'); ell(g, -1, 0.2, 7.2, 2.2, 'rgba(120,200,180,.18)');
+    for (const x of [-6.5, -4.6, -2.6, 2.4, 4.4, 6.4]) line(g, x, -1.2, x, 1.0, 0.35, '#3a2a1a');
+    g.fillStyle = '#6a4e30'; g.fillRect(-7.4, -1.6, 14.8, 0.6);
+  } else ell(g, 0, 0.6, 9.2, 3, i === 9 ? '#120a1a' : i === 5 ? '#1c1010' : 'rgba(20,14,8,.35)');
+  if (f === 'tree') {
+    // the Tree of Life over the capital
+    line(g, 0, -2, 0, -9.5, 1.5, '#5a3a22'); line(g, 0, -6, -2.4, -9, 0.6, '#5a3a22'); line(g, 0, -7, 2.4, -9.8, 0.6, '#5a3a22');
+    for (const [x, y, r] of [[-3.4, -10, 2.8], [3.4, -10.4, 2.7], [0, -12.4, 3.2], [-1.4, -9.4, 2.4], [1.6, -9.2, 2.4]]) orb(g, x, y, r, r, '#3f9a5c');
+    for (const [x, y] of [[-3.8, -11], [2.6, -12], [0.4, -13.6], [3.8, -9.6], [-2, -8.8]]) circ(g, x, y, 0.32, '#ffe08a');
+  }
+  if (f === 'snow') {
+    poly(g, [-9, -0.5, -3.5, -12.5, 1.5, -5, 4.5, -10, 9.5, -0.5], '#8a96a6');
+    poly(g, [-9, -0.5, -3.5, -12.5, -2.6, -3, 1.5, -5, 4.5, -10, 3.6, -1], '#a8b4c2');
+    poly(g, [-5.1, -9, -3.5, -12.5, -1.8, -9.6, -3, -10, -3.6, -9.2], '#f4f8fc'); poly(g, [3.3, -7.6, 4.5, -10, 5.8, -7.8, 4.6, -8.4], '#f4f8fc');
+  }
+  if (f === 'crystal') {
+    poly(g, [-9.4, 0.4, -6, -7, -1, -9.5, 4.5, -8, 9.4, 0.4], '#3a3456');
+    poly(g, [-9.4, 0.4, -6, -7, -1, -9.5, -0.5, 0.4], '#4a4470');
+    g.fillStyle = '#0c0a16'; g.beginPath(); g.arc(-4.8, -1.2, 1.6, Math.PI, 0); g.lineTo(-3.2, 0.4); g.lineTo(-6.4, 0.4); g.fill();
+    for (const [x, y, s] of [[-7, -0.6, 22], [6.6, -0.8, 26], [2.4, -7.4, 20], [-2.8, -8.2, 16]]) crystalCluster(g, x, y, s);
+  }
+  if (f === 'rift') { for (const [x, y] of [[-8, -1], [8, -1.4]]) poly(g, [x - 1, y + 1, x - 0.2, y - 5, x + 1, y + 1], '#241818'); }
+  if (f === 'coast') {
+    // lighthouse on the left
+    g.fillStyle = '#f4efe4'; poly(g, [-9.6, 0.6, -9.1, -9.5, -7.9, -9.5, -7.4, 0.6], '#f4efe4');
+    for (const y of [-2.5, -6]) { g.fillStyle = '#c84a3a'; g.fillRect(-9.35, y, 1.7, 1.2); }
+    g.fillStyle = '#3a4a5a'; g.fillRect(-9.3, -11, 1.6, 1.5); poly(g, [-9.6, -11, -8.5, -12.6, -7.4, -11], '#c84a3a');
+  }
+  if (f === 'void') {
+    for (const [x, h, w] of [[-5.5, 11, 1.2], [5.6, 12, 1.2], [0, 16, 1.8], [-2.6, 9, 0.9], [2.8, 9.5, 0.9]]) {
+      poly(g, [x - w, -1, x - w * 0.6, -h * 0.75, x, -h, x + w * 0.6, -h * 0.75, x + w, -1], '#1c1228');
+      poly(g, [x - w, -1, x - w * 0.6, -h * 0.75, x, -h, x, -1], '#2e1e40');
+    }
+    // the throne
+    g.fillStyle = '#140c1c'; g.fillRect(-1.6, -6.5, 3.2, 4.5); poly(g, [-2, -6.5, -1.4, -9, 0, -7.4, 1.4, -9, 2, -6.5], '#140c1c');
+  }
+  // the houses (fewer at the border outpost, none in the abyss)
+  const houses = f === 'ford' ? [CITY_HOUSES[0], CITY_HOUSES[3], CITY_HOUSES[4]] : f === 'void' ? [] : CITY_HOUSES;
+  for (const [x, y, w, h, kind] of houses) mapHouse(g, C, x, y, w, h, kind, f === 'snow');
+  if (f === 'moon') { g.fillStyle = C.wall; g.fillRect(-0.55, -9.5, 1.1, 7.5); poly(g, [-0.85, -9.5, 0, -12, 0.85, -9.5], C.roof); }
+  if (f === 'autumn') for (const [x, y, h] of [[-8.6, 0.8, 0.3], [8.6, 0.9, 0.7]]) { g.save(); g.scale(MAP_T, MAP_T); TREE_HUE = THEMES.autumn.treeHue; drawTree(g, x / MAP_T, y / MAP_T, 0.42, 'round', h); g.restore(); }
+  if (f === 'ford') for (const [x, y] of [[-8.6, 0.8], [8.8, 1]]) { g.save(); g.scale(MAP_T, MAP_T); drawTree(g, x / MAP_T, y / MAP_T, 0.4, 'willow', 0.3); g.restore(); }
+  mapWall(g, C);
+}
+// the tallest point of each city, where its banner flies
+const CITY_TOP = i => MAP_CITY[i].feat === 'void' ? [0, -16] : MAP_CITY[i].feat === 'moon' ? [0, -12] : MAP_CITY[i].feat === 'tree' ? [-1.7, -9.6] : [-1.7, -9.6];
+function mapBanner(g, x, y, t, demon) {
+  line(g, x, y + 0.3, x, y - 3.2, 0.18, '#3a2a1c');
+  const w = Math.sin(t * 4 + x) * 0.35, col = demon ? '#3a0c10' : '#2f8a52', col2 = demon ? '#8a1a1a' : '#ffd166';
+  g.beginPath(); g.moveTo(x, y - 3.2); g.quadraticCurveTo(x + 1.2, y - 3.4 + w, x + 2.5, y - 3 + w * 1.6); g.lineTo(x + 2.2, y - 2.1 + w * 1.4); g.quadraticCurveTo(x + 1.1, y - 2.2 + w, x, y - 1.8); g.closePath();
+  g.fillStyle = col; g.fill();
+  if (demon) { poly(g, [x + 0.7, y - 2.4, x + 0.9, y - 3.1, x + 1.15, y - 2.5, x + 1.4, y - 3.15, x + 1.6, y - 2.4], col2); }
+  else circ(g, x + 1.1, y - 2.6 + w * 0.6, 0.3, col2);
+}
+// the live part of a city: banners, windows, fire and smoke while demons hold it, gold glow once it is saved
+function mapCityLive(g, i, x, y, t, st, k) {
+  const [tx, ty] = CITY_TOP(i);
+  if (st === 2) {
+    glow(g, x, y - 3, 9, 'rgba(255,214,120,.14)');
+    for (const [hx, hy, w, h, kind] of CITY_HOUSES) if (MAP_CITY[i].feat !== 'void' && (hx * 7 + i) % 3 > 0.5) { glow(g, x + hx, y + hy - h * 0.6, 0.9, 'rgba(255,210,120,.55)'); }
+    mapBanner(g, x + tx, y + ty, t, false);
+  } else if (st === 1) {
+    glow(g, x, y - 2, 11, `rgba(255,70,30,${0.16 + 0.05 * Math.sin(t * 3 + i)})`);
+    mapBanner(g, x + tx, y + ty, t, true);
+    for (const [fx, fy, s] of [[-4.6, -4.4, 0.8], [4.5, -4.1, 0.7], [2.0, -6.3, 0.6]]) flame(g, x + fx, y + fy, s, t + fx);
+    // smoke rising from the fires
+    if (QL) for (let j = 0; j < 5; j++) {
+      const p = (t * 0.22 + j / 5) % 1, sx = x + (j % 2 ? 4.5 : -4.6) + Math.sin(p * 5 + j) * 1.2 + p * 2.5, sy = y - 5 - p * 10;
+      glow(g, sx, sy, 1.4 + p * 2.6, `rgba(40,30,34,${0.42 * (1 - p)})`);
+    }
+  }
+}
+// the elven wagon: a white horse, a covered cart, the driver with the reins. Faces f (1 = right); od turns the wheels
+function drawWagon(g, x, y, f, t, mv, od) {
+  const bob = mv ? Math.abs(Math.sin(t * 8)) * 0.28 : 0;
+  shadow(g, x + f * 2, y + 0.3, 7.4, 1.5, 0.42);
+  g.save(); g.translate(x, y); g.scale(f, 1);
+  const legs = (lx, ph) => { const a = mv ? Math.sin(t * 9 + ph) * 0.45 : 0; line(g, lx, -2.3, lx + Math.sin(a) * 1.9, -0.1 - (1 - Math.cos(a)) * 0.3, 0.38, '#d8cfc0'); };
+  // far legs, then the body
+  legs(5.0, 1.6); legs(2.7, 0);
+  const hy = -bob * 0.6;
+  g.lineCap = 'round';
+  g.beginPath(); g.moveTo(2.0, -3.1 + hy); g.quadraticCurveTo(0.8, -3.0 + hy, 0.9, -1.4 + hy + Math.sin(t * 6) * 0.2); g.lineWidth = 0.55; g.strokeStyle = '#d8c8a8'; g.stroke();
+  orb(g, 3.8, -2.9 + hy, 2.1, 1.05, '#f2ede4');
+  poly(g, [4.9, -3.4 + hy, 5.6, -5.3 + hy, 6.6, -5.6 + hy, 6.3, -4.4 + hy, 5.9, -2.8 + hy], '#ebe5da');
+  g.save(); g.translate(6.9, -5.3 + hy); g.rotate(0.5); orb(g, 0, 0, 0.95, 0.48, '#f2ede4'); g.restore();
+  poly(g, [6.0, -5.9 + hy, 6.15, -6.7 + hy, 6.45, -5.8 + hy], '#e2dacd');
+  circ(g, 7.0, -5.6 + hy, 0.11, '#2a1e18');
+  g.beginPath(); g.moveTo(5.0, -3.4 + hy); g.quadraticCurveTo(5.4, -5.4 + hy, 6.2, -6.0 + hy); g.lineWidth = 0.42; g.strokeStyle = '#e8c878'; g.stroke();
+  legs(5.4, 0); legs(3.1, 1.6);
+  // shafts and reins
+  line(g, 0.6, -1.9, 3.6, -2.7 + hy, 0.2, '#6a4a2a');
+  g.beginPath(); g.moveTo(1.4, -3.7 - bob); g.quadraticCurveTo(4, -3.4, 6.6, -5.0 + hy); g.lineWidth = 0.08; g.strokeStyle = '#3a2a1a'; g.stroke();
+  // the cart
+  g.save(); g.translate(0, -bob);
+  orb(g, -1.5, -1.95, 2.4, 0.85, '#8a5a32');
+  g.fillStyle = '#8a5a32'; g.fillRect(-3.8, -2.7, 4.6, 1.4);
+  for (const px of [-2.6, -1.4, -0.2]) line(g, px, -2.7, px, -1.3, 0.07, 'rgba(40,24,10,.45)');
+  g.beginPath(); g.moveTo(-3.7, -2.7); g.bezierCurveTo(-3.9, -6.0, 0.7, -6.0, 0.5, -2.7); g.closePath();
+  g.fillStyle = '#efe6cc'; g.fill();
+  g.beginPath(); g.moveTo(-1.7, -2.7); g.bezierCurveTo(-1.5, -5.4, 0.7, -5.6, 0.5, -2.7); g.closePath(); g.fillStyle = '#d8ccae'; g.fill();
+  for (const rx of [-2.6, -1.3]) { g.beginPath(); g.moveTo(rx, -2.7); g.quadraticCurveTo(rx + 0.2, -5.2, rx + 0.6, -5.4); g.lineWidth = 0.1; g.strokeStyle = 'rgba(120,100,70,.5)'; g.stroke(); }
+  // green leaf on the cover
+  g.save(); g.translate(-1.9, -4.1); g.rotate(-0.5); ell(g, 0, 0, 0.75, 0.38, '#3f8a5a'); line(g, -0.7, 0, 0.7, 0, 0.06, '#ffd166'); g.restore();
+  // lantern
+  line(g, 0.5, -3.4, 0.9, -3.6, 0.08, '#3a2a1a');
+  glow(g, 1.0, -3.0, 1.4, `rgba(255,210,120,${0.4 + 0.1 * Math.sin(t * 5)})`); circ(g, 1.0, -3.1, 0.24, '#ffe2a0');
+  // the driver: a green hood, a face, a pointed ear
+  orb(g, 1.0, -3.45, 0.6, 0.8, '#2f6a46');
+  circ(g, 1.15, -4.5, 0.45, '#f2d2b0');
+  poly(g, [0.55, -4.4, 0.9, -5.4, 1.5, -5.0, 1.0, -4.6], '#2f6a46');
+  poly(g, [0.85, -4.5, 0.45, -4.85, 0.95, -4.75], '#e8c0a0');
+  circ(g, 1.42, -4.55, 0.07, '#2a1e18');
+  g.restore();
+  // the wheels, turning as the wagon rolls
+  for (const wx of [-2.9, -0.2]) {
+    const wy = -0.95, r = 0.95;
+    circ(g, wx, wy, r, '#3a2614'); circ(g, wx, wy, r * 0.78, '#7a5a3a');
+    const a0 = (od || 0) / r * 0.82;
+    for (let s = 0; s < 4; s++) { const a = a0 + s * Math.PI / 4; line(g, wx - Math.cos(a) * r * 0.75, wy - Math.sin(a) * r * 0.75, wx + Math.cos(a) * r * 0.75, wy + Math.sin(a) * r * 0.75, 0.12, '#3a2614'); }
+    circ(g, wx, wy, 0.2, '#c8a060');
+  }
+  g.lineCap = 'butt';
+  g.restore();
+}
+// ---------- the map screen ----------
+const mapEl = $('story'), mapCv = $('mapCv'), mctx = mapCv.getContext('2d'), mapBg = document.createElement('canvas'), MSPR = new Map();
+const MAPFONT = "'Cormorant SC','Cormorant Garamond',Georgia,serif";
+// view: css px per map unit (kc), map x = 0 at css ox, the map row `cam` at the top of the visible strip
+const MV = { w: 0, h: 0, d: 1, kc: 1, ox: 0, top: 62, side: false, cam: 0, ya: 0, yb: 0, cs: 1, key: '', bgKey: '', drag: null, user: 0, last: 0 };
+// the wagon and the chosen city
+const M = { at: -1, d: 0, face: 1, od: 0, trip: null, sel: 0, cele: null, fog: 0, fogTo: 0, fx: [], texts: [], open: false };
+const cityState = i => i >= progress.unlocked ? 0 : (progress.stars[i] || 0) > 0 ? 2 : 1;
+const fogLine = u => u >= LEVELS.length ? -60 : MAP_NODES[u][1] + 9;
+const parkD = (i, side) => i < 0 ? 0 : clamp(ROAD.node[i] + (i === LEVELS.length - 1 ? -1 : side) * 12.5, 0, ROAD.len);
+// the side of each city away from the road it is reached by: its name plate leans that way
+const MAP_FREE = MAP_NODES.map(([x], i) => roadAtD(ROAD.node[i] - 4).x > x ? -1 : 1);
+// the city the story is waiting on: the first open one not yet saved
+const storyTarget = () => { for (let i = 0; i < progress.unlocked; i++) if (!(progress.stars[i] > 0)) return i; return Math.min(progress.unlocked, LEVELS.length) - 1; };
+function layoutMap() {
+  const w = mapEl.clientWidth, h = mapEl.clientHeight, d = Math.min(window.devicePixelRatio || 1, DPR_CAP[QL]);
+  if (!w || !h) return false;
+  const key = w + 'x' + h + '@' + d;
+  if (key === MV.key) return true;
+  MV.key = key; Object.assign(MV, { w, h, d });
+  MV.side = w > h && w >= 640;
+  $('mapCard').classList.toggle('side', MV.side);
+  mapCv.width = Math.round(w * d); mapCv.height = Math.round(h * d);
+  // the card takes the bottom (or the right side in landscape); the scale is set from a fixed reserve so that
+  // a longer card text never re-scales the map
+  const availW = MV.side ? w - 336 : w, availH = h - MV.top - (MV.side ? 8 : 196);
+  MV.kc = clamp(Math.min(availW / MAP_W, availH / 112), 2.2, 12);
+  MV.ox = (availW - MAP_W * MV.kc) / 2;
+  MV.ya = -10 - MV.top / MV.kc; MV.yb = MAP_H + 8 + h * 0.45 / MV.kc;
+  // the painted map is kept at no more than 2 px per css px and about 3 megapixels
+  MV.cs = Math.min(1, 2 / d, Math.sqrt(3e6 / (w * d * (MV.yb - MV.ya) * MV.kc * d)));
+  MSPR.clear();
+  return true;
+}
+// the strip of map rows between the header and the card
+function mapVisible() {
+  const card = $('mapCard'), bot = MV.side ? 0 : card.offsetHeight + 14;
+  return Math.max(20, (MV.h - MV.top - bot) / MV.kc);
+}
+function clampCam(c) {
+  const vis = mapVisible(), lo = -7, hi = MAP_H + 4 - vis;
+  return hi < lo ? (lo + hi) / 2 : clamp(c, lo, hi);
+}
+const camOn = y => clampCam(y - mapVisible() * 0.58);
+function renderMapBg() {
+  MV.bgKey = MV.key + '/' + QL;
+  const dd = MV.d * MV.cs, k = MV.kc * dd, W = Math.ceil(MV.w * dd), H = Math.ceil((MV.yb - MV.ya) * k);
+  mapBg.width = W; mapBg.height = H;
+  const g = mapBg.getContext('2d'), rng = mulberry32(9090), ox = MV.ox * dd, oy = -MV.ya * k;
+  const ex0 = -ox / k - 2, ex1 = (W - ox) / k + 2, ey0 = MV.ya, ey1 = MV.yb, area = (ex1 - ex0) * (ey1 - ey0);
+  const T = (s = 1) => g.setTransform(k * s, 0, 0, k * s, ox, oy);
+  T();
+  // the ground of every region, blending into the next
+  const base = g.createLinearGradient(0, ey0, 0, ey1), stop = (y, col) => base.addColorStop(clamp((y - ey0) / (ey1 - ey0), 0, 1), col);
+  stop(ey0, '#0c0614'); stop(-2, THEMES.void.base[0]);
+  MAP_NODES.forEach((n, i) => stop(n[1], THEMES[LEVELS[i].theme].base[1]));
+  stop(MAP_H, THEMES.forest.base[2]); stop(ey1, THEMES.forest.base[2]);
+  g.fillStyle = base; g.fillRect(ex0, ey0, ex1 - ex0, ey1 - ey0);
+  for (let i = 0; i < area * 0.016; i++) { const x = ex0 + rng() * (ex1 - ex0), y = ey0 + rng() * (ey1 - ey0), P = THEMES[mapTheme(y)].patches; glow(g, x, y, 4 + rng() * 8, P[Math.floor(rng() * P.length)]); }
+  // the sea by the white harbour, on the left
+  const seaX = y => y < 16 || y > 48 ? -99 : 3 + 15 * Math.sin((y - 16) / 32 * Math.PI) + Math.sin(y * 0.7) * 0.8;
+  g.beginPath(); g.moveTo(ex0, 12);
+  for (let y = 12; y <= 52; y += 1) g.lineTo(Math.max(ex0, seaX(y)), y);
+  g.lineTo(ex0, 52); g.closePath();
+  const sea = g.createLinearGradient(ex0, 0, 20, 0); sea.addColorStop(0, '#1d5a7a'); sea.addColorStop(1, '#4aa8c0');
+  g.fillStyle = sea; g.fill();
+  g.lineWidth = 1.2; g.strokeStyle = 'rgba(240,220,170,.75)'; g.stroke();
+  g.lineWidth = 0.35; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
+  for (let i = 0; i < 40; i++) { const y = 18 + rng() * 28, x = ex0 + rng() * (seaX(y) - ex0 - 3); if (x < seaX(y) - 2) line(g, x, y, x + 1.6, y, 0.22, 'rgba(255,255,255,.35)'); }
+  // the river at Willow Ford
+  for (const [w, col] of [[5.2, 'rgba(30,40,20,.45)'], [4.2, '#2a6a7a'], [2.6, '#3a8a98'], [0.8, 'rgba(200,240,255,.35)']]) {
+    g.beginPath(); for (let x = ex0; x <= ex1; x += 1) { const y = riverY(x); if (x === ex0) g.moveTo(x, y); else g.lineTo(x, y); }
+    g.lineWidth = w; g.strokeStyle = col; g.lineCap = 'round'; g.stroke();
+  }
+  // swamp pools
+  for (let i = 0; i < 26; i++) {
+    const x = ex0 + rng() * (ex1 - ex0), y = 116 + rng() * 22;
+    if (nearRoad(x, y, 6) || nearCity(x, y, 11, 14)) continue;
+    const rx = 2 + rng() * 3; ell(g, x, y, rx + 0.4, rx * 0.45 + 0.3, 'rgba(10,30,26,.6)'); ell(g, x, y, rx, rx * 0.45, '#1e4a46'); ell(g, x - rx * 0.3, y - rx * 0.1, rx * 0.4, rx * 0.12, 'rgba(160,230,210,.22)');
+    if (rng() < 0.6) ell(g, x + rx * 0.3, y + 0.1, 0.5, 0.25, '#4a8a4a');
+  }
+  // the rift across the land, glowing from below
+  const rp = [];
+  for (let x = ex0; x <= ex1; x += 1.1) rp.push(x, riftY(x) + (rng() - 0.5) * 1.6);
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const [w, col] of [[4.6, 'rgba(255,80,20,.12)'], [2.2, 'rgba(255,110,40,.38)'], [1.0, 'rgba(255,170,80,.8)'], [0.32, 'rgba(255,240,200,.9)']]) {
+    g.beginPath(); g.moveTo(rp[0], rp[1]); for (let i = 2; i < rp.length; i += 2) g.lineTo(rp[i], rp[i + 1]); g.lineWidth = w; g.strokeStyle = col; g.stroke();
+  }
+  for (let j = 0; j < 14; j++) { const x = ex0 + rng() * (ex1 - ex0); g.save(); g.scale(MAP_T, MAP_T); crack(g, rng, x / MAP_T, riftY(x) / MAP_T, -Math.PI / 2 + (rng() - 0.5) * 2, 4, 0.4); g.restore(); }
+  // scenery, sorted top to bottom: mountains, trees, rocks
+  const items = [];
+  for (const [y0, y1, kind] of [[99, 120, 'snow'], [41, 61, 'crystal'], [-12, 20, 'void'], [80, 96, 'rift']]) {
+    for (let x = ex0 - 4; x < ex1 + 4; x += 8 + rng() * 5) {
+      const y = y0 + rng() * (y1 - y0), wd = (kind === 'rift' ? 7 : 11) + rng() * 8;
+      if (nearRoad(x, y - wd * 0.3, wd * 0.62 + 3) || nearCity(x, y, wd * 0.5 + 9, 16) || (kind === 'void' && Math.abs(x - 63) < 18 && y < 8)) continue;
+      items.push({ k: 'mt', x, y, wd, kind });
+    }
+  }
+  const step = QL === 2 ? 4.0 : QL ? 4.4 : 5.2;
+  for (let y = ey0 + 2; y < ey1; y += step * 0.85) for (let x = ex0; x < ex1; x += step) {
+    const tx = x + rng() * step, ty = y + rng() * step * 0.8, th = mapTheme(ty), TH = THEMES[th];
+    if (ty < -6 && rng() < 0.5) continue;
+    if (nearRoad(tx, ty, 4.2) || nearCity(tx, ty, 10.5, 14) || Math.abs(ty - riverY(tx)) < 3.4 || Math.abs(ty - riftY(tx)) < 2.6 || tx < seaX(ty) + 1.5) continue;
+    if (items.some(o => o.k === 'mt' && Math.abs(o.x - tx) < o.wd * 0.5 && ty < o.y + 1 && ty > o.y - o.wd * 0.7)) continue;
+    const r = rng();
+    if (r < TH.treeChance * 0.95) items.push({ k: 'tree', x: tx, y: ty, s: 0.42 + rng() * 0.18, kind: TH.tree, hue: rng(), th });
+    else if (r < TH.treeChance + 0.12) items.push({ k: 'rock', x: tx, y: ty, s: 0.5 + rng() * 0.6, th });
+    else if (r < TH.treeChance + 0.3) items.push({ k: 'tuft', x: tx, y: ty, th });
+  }
+  // the road: dark shoulder, packed earth in each region's colours, stones and wheel ruts
+  const runs = [];
+  let cur = null;
+  ROAD.pts.forEach((p, i) => {
+    const th = mapTheme(p[1]);
+    if (!cur || cur.th !== th) { if (cur) cur.pts.push(p); cur = { th, pts: cur ? [cur.pts[cur.pts.length - 2], p] : [p] }; runs.push(cur); }
+    else cur.pts.push(p);
+  });
+  const strokeRun = (pts, w, col) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const q of pts) g.lineTo(q[0], q[1]); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+  for (const [w, a] of [[7.6, 0.08], [6.6, 0.1], [5.7, 0.14]]) strokeRun(ROAD.pts, w, `rgba(0,0,0,${a})`);
+  for (const [wi, w] of [[0, 4.8], [1, 4.1], [2, 2.9]]) for (const r of runs) strokeRun(r.pts, w, THEMES[r.th].road[wi]);
+  for (const r of runs) strokeRun(r.pts, 1.1, THEMES[r.th].road[3]);
+  T(MAP_T);
+  for (let dd2 = 1; dd2 < ROAD.len; dd2 += 0.9) {
+    const q = roadAtD(dd2), o = (rng() - 0.5) * 3.2, th = THEMES[mapTheme(q.y)];
+    if (rng() < 0.55) stone(g, (q.x - q.dy * o) / MAP_T, (q.y + q.dx * o) / MAP_T, 0.04 + rng() * 0.05, th.stone[Math.floor(rng() * th.stone.length)], rng() * 6);
+  }
+  T();
+  // the ford over the river and the bridge over the rift
+  const ford = roadCross(riverY), bridge = roadCross(riftY);
+  if (ford) for (let s = -2; s <= 2; s++) { const x = ford.x + ford.dx * s * 1.2, y = ford.y + ford.dy * s * 1.2; ell(g, x - 0.9, y, 0.7, 0.45, '#8a9a9a'); ell(g, x + 0.9, y + 0.2, 0.6, 0.4, '#7a8a8a'); ell(g, x - 1.0, y - 0.15, 0.35, 0.18, 'rgba(255,255,255,.3)'); }
+  if (bridge) {
+    g.save(); g.translate(bridge.x, bridge.y); g.rotate(Math.atan2(bridge.dy, bridge.dx));
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-4.6, -2.2, 9.2, 5);
+    for (let s = -4; s <= 4; s += 0.9) { g.fillStyle = (s * 10 | 0) % 2 ? '#6a4a2e' : '#7a5836'; g.fillRect(s - 0.4, -2.3, 0.82, 4.6); }
+    for (const sy of [-2.5, 2.3]) { g.fillStyle = '#4a3220'; g.fillRect(-4.8, sy, 9.6, 0.45); }
+    g.restore();
+  }
+  // the camp at the forest gate, where the journey starts
+  const [sx, sy] = MAP_START;
+  line(g, sx - 6, sy - 0.2, sx - 6, sy - 4.6, 0.4, '#5a3a22');
+  poly(g, [sx - 6.2, sy - 4.4, sx - 2.8, sy - 4.6, sx - 2.2, sy - 3.9, sx - 2.8, sy - 3.2, sx - 6.2, sy - 3.4], '#8a6440');
+  poly(g, [sx - 5.8, sy - 2.9, sx - 9.2, sy - 3.1, sx - 9.8, sy - 2.4, sx - 9.2, sy - 1.7, sx - 5.8, sy - 1.9], '#7a5836');
+  for (const [lx, ly, a] of [[sx + 5.2, sy + 0.4, 0.4], [sx + 6.8, sy + 0.5, -0.4]]) { g.save(); g.translate(lx, ly); g.rotate(a); g.fillStyle = '#5a3a22'; g.fillRect(-1.1, -0.2, 2.2, 0.4); g.restore(); }
+  items.sort((a, b) => a.y - b.y);
+  for (const it of items) {
+    if (it.k === 'mt') mapMountain(g, it.x, it.y, it.wd, it.kind, rng);
+    else if (it.k === 'tree') { TREE_HUE = THEMES[it.th].treeHue || [122, 30, 46, 0]; T(MAP_T); drawTree(g, it.x / MAP_T, it.y / MAP_T, it.s, it.kind, it.hue); T(); }
+    else if (it.k === 'rock') { const st = THEMES[it.th].stone; shadow(g, it.x + 0.3, it.y + 0.3, 1.4 * it.s, 0.5 * it.s, 0.3); orb(g, it.x, it.y, 1.2 * it.s, 0.8 * it.s, st[0]); }
+    else { const [h0, hr, s0, sr, l0, lr, ba] = THEMES[it.th].blade, hue = h0 + rng() * hr, sat = s0 + rng() * sr, lit = l0 + rng() * lr; T(MAP_T); tuft(g, it.x / MAP_T, it.y / MAP_T, 0.16, `hsla(${hue},${sat}%,${lit}%,${ba})`, `hsla(${hue - 6},${sat + 8}%,${Math.min(96, lit + 12)}%,${ba})`); T(); }
+  }
+  TREE_HUE = [122, 30, 46, 0];
+  // darker edges beyond the drawn kingdom
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (ox > 4) for (const [x0, x1] of [[0, ox], [W, ox + MAP_W * k]]) {
+    const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, 'rgba(6,10,8,.55)'); gr.addColorStop(1, 'rgba(6,10,8,0)');
+    g.fillStyle = gr; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H);
+  }
+  softenLayer(mapBg, 0, 0);
+}
+function mapMountain(g, x, y, wd, kind, rng) {
+  const h = wd * (kind === 'void' ? 1.0 : kind === 'rift' ? 0.7 : 0.78), px = x + (rng() - 0.5) * wd * 0.2;
+  const C = { snow: ['#6e7a8c', '#97a3b2', '#f2f6fa'], crystal: ['#2e2a48', '#443e66', null], void: ['#140c1e', '#24183a', null], rift: ['#1e1414', '#2e2020', null] }[kind];
+  shadow(g, x + wd * 0.1, y + 0.4, wd * 0.62, wd * 0.16, 0.35);
+  poly(g, [x - wd / 2, y, px, y - h, x + wd / 2, y], C[0]);
+  poly(g, [x - wd / 2, y, px, y - h, px + wd * 0.06, y - h * 0.55, x + wd * 0.05, y], C[1]);
+  if (C[2]) poly(g, [px - wd * 0.17, y - h * 0.66, px, y - h, px + wd * 0.16, y - h * 0.68, px + wd * 0.05, y - h * 0.6, px - wd * 0.05, y - h * 0.7], C[2]);
+  if (kind === 'crystal') { g.save(); g.scale(MAP_T, MAP_T); crystalCluster(g, (x - wd * 0.15) / MAP_T, (y - h * 0.25) / MAP_T, 3.2); g.restore(); }
+  if (kind === 'void') line(g, px, y - h, px + wd * 0.06, y - h * 0.55, 0.25, 'rgba(200,90,255,.7)');
+  if (kind === 'rift') line(g, px - wd * 0.1, y - h * 0.3, px, y - h * 0.8, 0.2, 'rgba(255,120,40,.6)');
+}
+// a city's still part as a sprite; dark = still in the demons' murk
+function mapSprite(i, dark) {
+  const id = i + (dark ? 'd' : '');
+  let c = MSPR.get(id);
+  if (!c) {
+    const k = MV.kc * MV.d * CITY_S, x0 = -11, y0 = -17.5, x1 = 11, y1 = 4.5;
+    c = document.createElement('canvas'); c.width = Math.ceil((x1 - x0) * k); c.height = Math.ceil((y1 - y0) * k);
+    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+    mapCityStill(g, i);
+    shadeSprite(c);
+    if (dark) { const s = c.getContext('2d'); s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'source-atop'; s.fillStyle = 'rgba(16,8,26,.5)'; s.fillRect(0, 0, c.width, c.height); s.globalCompositeOperation = 'source-over'; }
+    c.ox = x0; c.oy = y0;
+    MSPR.set(id, c);
+  }
+  return c;
+}
+// demons in front of a city they hold: two of the kinds that will come
+function siegeDemons(i) {
+  const L = LEVELS[i], types = [];
+  for (const w of L.waves) for (const [t] of w) if (!types.includes(t) && !DEMONS[t].flying && !DEMONS[t].boss && !DEMONS[t].ghost) types.push(t);
+  types.sort((a, b) => (DEMONS[b].bar || 0) - (DEMONS[a].bar || 0));
+  return types.length > 1 ? types.slice(0, 2) : [types[0], types[0]];
+}
+// a city's name plate (with its stars once saved, crossed swords while demons hold it), in screen pixels
+function mapLabel(g, i, px, py, st, kc, t, side) {
+  const name = LEVELS[i].name, fs = clamp(kc * 3.3, 13, 18), n = progress.stars[i] || 0;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `700 ${fs}px ${MAPFONT}`;
+  const nw = g.measureText(name).width, sw = st === 2 ? fs * 2.75 : 0, tw = nw + sw + 18, ph = fs + 8, x0 = clamp(px - tw / 2, 6 + (st === 1 && side < 0 ? ph : 0), MV.w - tw - 6 - (st === 1 && side > 0 ? ph : 0));
+  g.globalAlpha = st === 0 ? 0.72 : 1;
+  g.fillStyle = st === 1 ? 'rgba(76,12,10,.9)' : 'rgba(12,22,16,.84)';
+  g.beginPath(); g.moveTo(x0 + ph / 2, py - ph / 2); g.arcTo(x0 + tw, py - ph / 2, x0 + tw, py + ph / 2, ph / 2); g.arcTo(x0 + tw, py + ph / 2, x0, py + ph / 2, ph / 2); g.arcTo(x0, py + ph / 2, x0, py - ph / 2, ph / 2); g.arcTo(x0, py - ph / 2, x0 + tw, py - ph / 2, ph / 2); g.fill();
+  g.lineWidth = 1.2; g.strokeStyle = st === 1 ? 'rgba(255,120,90,.85)' : st === 2 ? 'rgba(255,209,102,.7)' : 'rgba(180,170,200,.4)'; g.stroke();
+  g.fillStyle = st === 0 ? '#bdb4c8' : st === 1 ? '#ffd2c0' : '#ffe9b0'; g.fillText(name, x0 + 9 + nw / 2, py + 1);
+  if (st === 2) {
+    g.font = `800 ${Math.round(fs * 0.8)}px ${UIFONT}`;
+    for (let s = 0; s < 3; s++) { g.fillStyle = s < n ? '#ffd166' : 'rgba(255,255,255,.25)'; g.fillText('★', x0 + 9 + nw + fs * 0.75 + s * fs * 0.72, py + 1); }
+  }
+  g.globalAlpha = 1;
+  if (st === 1) {
+    // crossed swords: this city waits for its defenders
+    const bx = side > 0 ? x0 + tw + 4 : x0 - 4, by = py + Math.sin(t * 3) * 1.5, r = ph * 0.62;
+    circ(g, bx, by, r + 2, 'rgba(40,4,4,.9)'); circ(g, bx, by, r, '#c8402c');
+    g.lineCap = 'round';
+    const q = r * 0.52;
+    for (const s of [-1, 1]) { line(g, bx - s * q, by + q, bx + s * q, by - q, 2.2, '#f4eee2'); line(g, bx - s * q * 0.7, by + q * 0.2, bx - s * q * 0.2, by + q * 0.7, 2, '#ffd166'); }
+    g.lineCap = 'butt';
+  }
+}
+function mapFrame(now) {
+  if (!layoutMap()) return;
+  const t = now / 1000, dt = Math.min(0.1, Math.max(0, (now - (MV.last || now)) / 1000)); MV.last = now;
+  if (MV.bgKey !== MV.key + '/' + QL) renderMapBg();
+  if (MV.cam == null) MV.cam = camOn(M.at >= 0 ? MAP_NODES[M.sel][1] : MAP_START[1] - 10);
+  // the wagon on its way
+  if (M.trip) {
+    const tr = M.trip; tr.t += dt;
+    const p = clamp(tr.t / tr.dur, 0, 1), e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2, nd = lerp(tr.d0, tr.d1, e);
+    const q = roadAtD(nd);
+    M.od += Math.abs(nd - M.d);
+    if (Math.abs(q.dx) > 0.12) M.face = Math.sign(q.dx * (tr.d1 - tr.d0)) || M.face;
+    M.d = nd;
+    if (p >= 1) { M.trip = null; updateMapCard(); }
+  }
+  // after a battle won: the banner changes, fireworks, then the murk draws back from the next city
+  const ce = M.cele;
+  if (ce) {
+    ce.t += dt;
+    if (!ce.boom && ce.t > 0.8) {
+      ce.boom = true;
+      const [x, y] = MAP_NODES[ce.li];
+      for (let j = 0; j < 46; j++) { const a = rand(0, TAU), v = rand(4, 16); M.fx.push({ x: x + rand(-3, 3), y: y - rand(4, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8, t: 0, life: rand(0.7, 1.4), r: rand(0.25, 0.55), c: j % 3 === 0 ? '#fff6c8' : j % 3 === 1 ? '#ffd166' : '#8fe8a8' }); }
+      M.texts.push({ x, y: y - 14, text: ce.li === LEVELS.length - 1 ? 'Королевство спасено!' : 'Город спасён!', t: 0 });
+      Snd.play('upgrade');
+    }
+    if (ce.t > 3) { M.cele = null; if (ce.go != null && ce.go < progress.unlocked) selectCity(ce.go); else updateMapCard(); }
+  }
+  if (!ce || ce.t > 1.4) M.fog += (M.fogTo - M.fog) * Math.min(1, dt * 1.6);
+  // the camera follows the wagon unless the player is looking around
+  if (!MV.drag && now - MV.user > 1500 && (M.trip || ce)) {
+    const fy = ce ? MAP_NODES[ce.li][1] - 6 : roadAtD(M.d).y;
+    MV.cam += (camOn(fy) - MV.cam) * Math.min(1, dt * 3);
+  }
+  MV.cam = clampCam(MV.cam);
+  const g = mctx, d = MV.d, kc = MV.kc, k = kc * d, ox = MV.ox * d, oy = (MV.top - MV.cam * kc) * d;
+  // the painted map
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const sy0 = (MV.cam - MV.top / kc - MV.ya) * kc * d * MV.cs;
+  g.drawImage(mapBg, 0, sy0, mapBg.width, mapCv.height * MV.cs, 0, 0, mapCv.width, mapCv.height);
+  const W2M = () => g.setTransform(k, 0, 0, k, ox, oy);
+  W2M();
+  const y0 = MV.cam - MV.top / kc - 20, y1 = MV.cam + (MV.h - MV.top) / kc + 20, inView = y => y > y0 && y < y1;
+  // the vortex over the Throne of the Abyss
+  if (inView(0)) {
+    const px = 63, py = -6;
+    glow(g, px, py, 22, 'rgba(160,40,200,.3)'); glow(g, px, py, 10, 'rgba(255,90,40,.35)');
+    g.lineCap = 'round';
+    for (let j = 0; j < 4; j++) { const a = t * (0.6 + j * 0.15) + j * 1.6, r = 4 + j * 2.6; g.beginPath(); g.ellipse(px, py, r, r * 0.42, 0, a, a + 2.4); g.lineWidth = 0.7; g.strokeStyle = j % 2 ? 'rgba(255,120,50,.65)' : 'rgba(200,90,255,.6)'; g.stroke(); }
+    g.lineCap = 'butt';
+  }
+  // the rift breathes
+  if (QL && inView(MAP_RIFT)) for (let x = -10; x < 112; x += 14) glow(g, x + Math.sin(t + x) * 2, riftY(x), 5, `rgba(255,110,40,${0.1 + 0.07 * Math.sin(t * 2 + x)})`);
+  // the camp fire
+  if (inView(MAP_START[1])) flame(g, MAP_START[0] + 6, MAP_START[1] + 0.6, 0.7, t);
+  // cities, their name plates and the wagon, drawn top to bottom so the road passes behind the walls
+  const CS = CITY_S, wq = roadAtD(M.d), objs = [];
+  MAP_NODES.forEach(([, y], i) => { if (inView(y)) { objs.push({ i, y }); objs.push({ i, y: y + 7.4, label: true }); } });
+  objs.push({ i: -1, y: wq.y + 1.2 });
+  objs.sort((a, b) => a.y - b.y);
+  const sx = x => MV.ox + x * kc, sy = y => MV.top + (y - MV.cam) * kc;
+  for (const o of objs) {
+    if (o.i < 0) { W2M(); drawWagon(g, wq.x, wq.y + 1.2, M.face, t, !!M.trip, M.od); continue; }
+    const i = o.i, [x, y] = MAP_NODES[i];
+    let st = cityState(i);
+    if (ce && ce.li === i && ce.t < 0.8) st = 1;
+    if (o.label) { g.setTransform(d, 0, 0, d, 0, 0); mapLabel(g, i, sx(x + MAP_FREE[i] * 7), sy(y + 7.4), st, kc, t, MAP_FREE[i]); continue; }
+    if (i === M.sel) {
+      W2M();
+      g.beginPath(); g.ellipse(x, y + 1.6, 10.5 * CS, 3.6 * CS, 0, 0, TAU); g.lineWidth = 0.5; g.strokeStyle = `rgba(255,214,120,${0.6 + 0.3 * Math.sin(t * 4)})`; g.stroke();
+    }
+    const spr = mapSprite(i, st === 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(spr, Math.round(ox + (x + spr.ox * CS) * k), Math.round(oy + (y + spr.oy * CS) * k));
+    g.setTransform(k * CS, 0, 0, k * CS, ox + x * k, oy + y * k);
+    mapCityLive(g, i, 0, 0, t + i * 1.7, st);
+    if (st === 1) siegeDemons(i).forEach((type, j) => {
+      const D = DEMONS[type], s = 5.6 / Math.sqrt(D.bar || 0.6) / CS, fr = MAP_FREE[i];
+      g.save(); g.translate(fr * (j ? 13.2 : 9.2), 2.4 + j * 0.6 + Math.sin(t * 2 + j) * 0.3); g.scale(s, s);
+      drawDemon(g, { type, D, x: 0, y: 0, face: -fr, phase: t * 5 + j * 2, flash: 0, slowT: 0, stunT: 0, atk: 0, phased: 0, flying: false, tint: null }, t);
+      g.restore();
+    });
+  }
+  // the murk over lands not reached yet
+  if (M.fog > -40) {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    const fy = oy + M.fog * k, fy2 = oy + (M.fog - 16) * k;
+    if (fy > 0) {
+      const gr = g.createLinearGradient(0, fy, 0, fy2); gr.addColorStop(0, 'rgba(16,6,26,0)'); gr.addColorStop(1, 'rgba(16,6,26,.54)');
+      g.fillStyle = gr; g.fillRect(0, Math.max(0, fy2), mapCv.width, fy - Math.max(0, fy2));
+      if (fy2 > 0) { g.fillStyle = 'rgba(16,6,26,.54)'; g.fillRect(0, 0, mapCv.width, fy2); }
+      if (QL) { W2M(); for (let j = 0; j < 7; j++) { const mx = -10 + ((j * 23 + t * 2.2) % 124), my = M.fog - 6 - (j % 3) * 9; if (inView(my)) glow(g, mx, my, 9 + (j % 2) * 4, 'rgba(90,30,120,.2)'); } }
+    }
+  }
+  // drifting clouds and patches of sun
+  W2M();
+  if (QL) {
+    for (let j = 0; j < 6; j++) { const cx = -20 + ((j * 37 + t * (1.2 + j * 0.2)) % 140), cy = 14 + j * 33; if (inView(cy)) for (const [dx, dy, r] of [[0, 0, 9], [6, 1, 7], [-6, 1.5, 6]]) glow(g, cx + dx, cy + dy, r, 'rgba(255,255,255,.07)'); }
+    sunDapples(g, t, 0, y0 + 20, MAP_W, y1 - 20);
+  }
+  // fireworks
+  for (const f of M.fx) { f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 14 * dt; g.globalAlpha = Math.max(0, 1 - f.t / f.life); circ(g, f.x, f.y, f.r, f.c); }
+  g.globalAlpha = 1;
+  if (M.fx.length) M.fx = M.fx.filter(f => f.t < f.life);
+  g.setTransform(d, 0, 0, d, 0, 0);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  // floating words
+  for (const tx of M.texts) {
+    tx.t += dt;
+    const a = clamp(Math.min(tx.t * 3, (2.6 - tx.t) * 2), 0, 1);
+    g.globalAlpha = a; g.font = `700 ${clamp(kc * 6, 22, 34)}px ${MAPFONT}`;
+    g.lineWidth = 5; g.strokeStyle = 'rgba(30,14,0,.85)'; g.strokeText(tx.text, sx(tx.x), sy(tx.y) - tx.t * 14);
+    g.fillStyle = '#ffe08a'; g.fillText(tx.text, sx(tx.x), sy(tx.y) - tx.t * 14);
+  }
+  g.globalAlpha = 1;
+  if (M.texts.length) M.texts = M.texts.filter(tx => tx.t < 2.6);
+}
+// ---------- choosing cities and driving ----------
+function driveTo(i) {
+  const side = i < M.at ? 1 : -1, d1 = parkD(i, side);
+  M.at = i; store.set('silvenor.mapAt', i);
+  if (Math.abs(d1 - M.d) < 0.3) { M.trip = null; M.d = d1; return; }
+  M.trip = { d0: M.d, d1, t: 0, dur: clamp(Math.abs(d1 - M.d) / 34, 0.8, 3.4) };
+}
+function selectCity(i) {
+  if (!LEVELS[i]) return;
+  M.sel = i;
+  if (i < progress.unlocked && i !== M.at) driveTo(i);
+  updateMapCard();
+}
+function updateMapCard() {
+  if (!M.open) return;
+  const i = M.sel, L = LEVELS[i], st = cityState(i), boss = L.waves[L.waves.length - 1].find(([type]) => DEMONS[type].boss);
+  const total = progress.stars.reduce((a, b) => a + (b || 0), 0), nStars = progress.stars[i] || 0;
+  $('mapStars').textContent = `★ ${total} из ${LEVELS.length * 3}`;
+  $('mcEyebrow').textContent = `Город ${i + 1} из ${LEVELS.length} · ` + (M.trip && M.at === i ? 'повозка в пути' : st === 2 ? 'спасён' : st === 1 ? 'захвачен демонами' : 'во власти демонов');
+  $('mcName').textContent = L.name;
+  $('mcStars').innerHTML = st === 2 ? `${'★'.repeat(nStars)}<span class="off">${'★'.repeat(3 - nStars)}</span>` : '';
+  $('mcSub').textContent = st === 0 ? `Сначала спасите город «${LEVELS[i - 1].name}» — тогда к нему откроется дорога.` : `${L.sub}. ${L.waves.length} ${plural(L.waves.length, 'волна', 'волны', 'волн')}, босс — ${DEMONS[boss[0]].name}.`;
+  const go = $('mcGo'), nx = $('mcNext');
+  $('mapCard').classList.toggle('siege', st === 1);
+  go.disabled = st === 0;
+  go.textContent = st === 0 ? 'Дорога закрыта' : st === 1 ? 'Спасти город!' : nStars < 3 ? 'Сыграть ещё раз' : 'Сыграть снова';
+  const next = i + 1 < progress.unlocked ? i + 1 : -1;
+  nx.hidden = st !== 2 || next < 0;
+  if (!nx.hidden) nx.textContent = `В путь: ${LEVELS[next].name} ›`;
+}
+function openMap() {
+  M.open = true;
+  // a player from before the map starts by the city the story waits on; a new one at the forest gate
+  const saved = store.get('silvenor.mapAt', null);
+  M.at = saved == null || !Number.isFinite(+saved) ? (progress.stars.some(v => v > 0) ? storyTarget() : -1) : clamp(+saved | 0, -1, progress.unlocked - 1);
+  M.trip = null; M.d = parkD(M.at, -1); M.fx.length = 0; M.texts.length = 0; M.face = 1;
+  const won = UI.mapWin, go = UI.mapGo;
+  UI.mapWin = UI.mapGo = null;
+  M.cele = won != null && LEVELS[won] ? { li: won, t: 0, go } : null;
+  M.fogTo = fogLine(progress.unlocked);
+  M.fog = M.cele && progress.unlocked > won + 1 ? fogLine(progress.unlocked - 1) : M.fogTo;
+  M.sel = M.cele ? won : M.at >= 0 ? M.at : 0;
+  MV.cam = null; MV.user = 0;
+  $('mapHelp').hidden = true;
+  if (!M.cele) {
+    if (go != null && go < progress.unlocked) selectCity(go);
+    else if (M.at < 0) selectCity(0);
+  }
+  updateMapCard();
+}
+function closeMapHelp() { $('mapHelp').hidden = true; }
+$('mapHelpBtn').addEventListener('click', () => { $('mapHelp').hidden = false; Snd.play('tap'); });
+$('mhClose').addEventListener('click', () => { closeMapHelp(); Snd.play('tap'); });
+$('mcGo').addEventListener('click', () => {
+  const i = M.sel; if (i >= progress.unlocked) return;
+  if (M.trip || M.at !== i) { M.trip = null; M.at = i; M.d = parkD(i, -1); store.set('silvenor.mapAt', i); }
+  Snd.play('tap');
+  openLoadout(i, 'story');
+});
+$('mcNext').addEventListener('click', () => { selectCity(M.sel + 1); Snd.play('tap'); });
+function mapPick(cx, cy) {
+  const x = (cx - MV.ox) / MV.kc, y = MV.cam + (cy - MV.top) / MV.kc;
+  let best = -1, bd = Infinity;
+  MAP_NODES.forEach(([nx, ny], i) => { if (Math.abs(x - nx) > 14 || y < ny - 21 || y > ny + 9) return; const dd = Math.abs(x - nx) + Math.abs(y - (ny - 5)) * 0.7; if (dd < bd) { bd = dd; best = i; } });
+  return best;
+}
+mapCv.addEventListener('pointerdown', e => { MV.drag = { x: e.clientX, y: e.clientY, cam: MV.cam, moved: false }; try { mapCv.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ } });
+mapCv.addEventListener('pointermove', e => {
+  const dr = MV.drag; if (!dr) return;
+  if (!dr.moved && Math.hypot(e.clientX - dr.x, e.clientY - dr.y) > 8) dr.moved = true;
+  if (dr.moved) { MV.cam = clampCam(dr.cam - (e.clientY - dr.y) / MV.kc); MV.user = performance.now(); }
+});
+mapCv.addEventListener('pointerup', e => {
+  const dr = MV.drag; MV.drag = null;
+  if (!dr || dr.moved) return;
+  const r = mapCv.getBoundingClientRect(), i = mapPick(e.clientX - r.left, e.clientY - r.top);
+  if (i >= 0) { selectCity(i); Snd.play('tap'); }
+});
+mapCv.addEventListener('pointercancel', () => { MV.drag = null; });
+mapCv.addEventListener('wheel', e => { e.preventDefault(); MV.cam = clampCam(MV.cam + e.deltaY / MV.kc * 0.5); MV.user = performance.now(); }, { passive: false });
 
 /* ---------- title screen ---------- */
 // Shown at every start: the war at the rift is drawn live (~30 fps) behind the game's name until the
@@ -6266,6 +6965,7 @@ function frame(now) {
   const dt = Math.min(0.1, Math.max(0, (now - lastT) / 1000)); lastT = now;
   const time = now / 1000;
   if (!S && UI.screen === 'menu') { townFrame(now); syncAwake(); return; }
+  if (!S && UI.screen === 'story') { mapFrame(now); syncAwake(); return; }
   if (S && !S.over && !UI.paused) {
     let rem = dt * UI.speed;
     while (rem > 1e-6 && !S.over) { const st = Math.min(rem, 1 / 60); update(st); rem -= st; }
@@ -6305,7 +7005,7 @@ function start(data) {
   requestAnimationFrame(t => { lastT = t; frame(t); });
 }
 window.__silvenor = {
-  get S() { return S; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen,
+  get S() { return S; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, mapFrame, selectCity, openMap, finish, mapPick, get M() { return M; }, get MV() { return MV; }, MAP_NODES, ROAD, roadAtD, drawWagon, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen,
   build(si, type) { UI.sel = { si }; UI.buildType = type; doBuild(); return !!S.towers[si]; },
   upgrade(si) { UI.sel = { si }; upgrade(); closeSheets(); },
   upCost(t) { const nx = TOWERS[t.type].levels[t.lvl + 1]; return nx ? nx.up : 0; },
@@ -6318,6 +7018,7 @@ window.__silvenor = {
     if (S && UI.paused) { setPaused(false); return true; }
     if (S) { setPaused(true); return true; }
     if (UI.screen === 'loadout') { closeLoadout(); return true; }
+    if (UI.screen === 'story' && !$('mapHelp').hidden) { closeMapHelp(); return true; }
     if (!S && !$('raidCard').hidden) { $('rcOk').click(); return true; }
     if (!S && TUI.sel) { closeBuilding(); return true; }
     if (UI.screen && UI.screen !== 'menu') { showScreen('menu'); return true; }
