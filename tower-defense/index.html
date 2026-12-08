@@ -772,15 +772,15 @@ const CHEAPEST = Math.min(...ORDER.map(k => TOWERS[k].cost));
 
 // bar/hit: heights of the health bar and of the body centre; barW, ring, icon: sizes for bars, status rings and icons
 const DEMONS = {
-  imp:      { name: 'Бес', hp: 45, speed: 1.15, bounty: 3, dmg: 8, cd: 0.9, lives: 1, bar: 0.62, hit: 0.22, info: 'мелкий и шустрый' },
-  hound:    { name: 'Адская гончая', fem: true, hp: 32, speed: 1.85, bounty: 4, dmg: 6, cd: 0.6, lives: 1, bar: 0.56, hit: 0.25, info: 'очень быстрая, проскакивает мимо медленных башен' },
+  imp:      { name: 'Бес', hp: 45, speed: 1.15, bounty: 3, dmg: 8, cd: 0.9, lives: 1, bar: 0.72, hit: 0.28, info: 'мелкий и шустрый' },
+  hound:    { name: 'Адская гончая', fem: true, hp: 32, speed: 1.85, bounty: 4, dmg: 6, cd: 0.6, lives: 1, bar: 0.62, hit: 0.25, info: 'очень быстрая, проскакивает мимо медленных башен' },
   brute:    { name: 'Рогатый громила', hp: 230, speed: 0.6, armor: 0.35, bounty: 14, dmg: 28, cd: 1.3, lives: 2, bar: 0.95, hit: 0.42, icon: 1.2, barW: 0.55, ring: 0.34, info: 'броня гасит стрелы, охотника убивает за 2–3 удара' },
-  gargoyle: { name: 'Горгулья', fem: true, hp: 80, speed: 1.0, flying: true, bounty: 7, lives: 1, bar: 0.9, hit: 0.45, icon: 1.15, info: 'летает: охотники и корни её не остановят' },
+  gargoyle: { name: 'Горгулья', fem: true, hp: 80, speed: 1.0, flying: true, bounty: 7, lives: 1, bar: 0.94, hit: 0.45, icon: 1.15, info: 'летает: охотники и корни её не остановят' },
   warlock:  { name: 'Колдун бездны', hp: 110, speed: 0.75, mres: 0.5, heal: true, bounty: 10, dmg: 10, cd: 1.2, lives: 1, bar: 0.96, hit: 0.4, icon: 1.2, info: 'лечит демонов рядом, магия бьёт его вполсилы' },
   shield:   { name: 'Щитоносец', hp: 170, speed: 0.7, armor: 0.4, aura: true, bounty: 12, dmg: 14, cd: 1.1, lives: 2, bar: 1.04, hit: 0.45, icon: 1.3, barW: 0.5, ring: 0.3, info: 'держит щит над соседями: урон по демонам рядом с ним на пятую часть меньше' },
-  golem:    { name: 'Магмовый голем', hp: 340, speed: 0.5, mres: 0.3, split: 3, bounty: 14, dmg: 30, cd: 1.4, lives: 2, bar: 1.06, hit: 0.42, barW: 0.6, ring: 0.36, icon: 1.3, info: 'медленный и крепкий; разбившись, выпускает три быстрые искры' },
+  golem:    { name: 'Магмовый голем', hp: 340, speed: 0.5, mres: 0.3, split: 3, bounty: 14, dmg: 30, cd: 1.4, lives: 2, bar: 0.98, hit: 0.42, barW: 0.6, ring: 0.36, icon: 1.3, info: 'медленный и крепкий; разбившись, выпускает три быстрые искры' },
   spark:    { name: 'Искра', fem: true, hp: 24, speed: 2.2, bounty: 1, dmg: 4, cd: 0.6, lives: 1, bar: 0.46, hit: 0.18, info: 'крошечный и очень быстрый огонёк' },
-  wyvern:   { name: 'Виверна бездны', fem: true, hp: 330, speed: 0.8, armor: 0.2, flying: true, bounty: 18, lives: 2, bar: 1.08, hit: 0.55, barW: 0.6, icon: 1.55, info: 'тяжёлый летающий демон: охотники, древень и корни её не держат' },
+  wyvern:   { name: 'Виверна бездны', fem: true, hp: 330, speed: 0.8, armor: 0.2, flying: true, bounty: 18, lives: 2, bar: 1.12, hit: 0.55, barW: 0.6, icon: 1.55, info: 'тяжёлый летающий демон: охотники, древень и корни её не держат' },
   boss:     { name: 'Архидемон Мал’Гарот', hp: 2600, speed: 0.36, armor: 0.25, mres: 0.25, boss: true, summon: 'imp', summonN: 2, summonEvery: 7, bounty: 150, dmg: 70, cd: 1.5, lives: 20, bar: 1.7, hit: 0.65, barW: 1.1, ring: 0.55, icon: 2.2, title: 'Архидемон повержен', info: 'призывает бесов; если дойдёт до ворот, город падёт' },
   lord:     { name: 'Азгорот, Владыка Разлома', hp: 6200, speed: 0.3, armor: 0.3, mres: 0.3, boss: true, curse: 'curse', summon: 'imp', summonN: 3, summonEvery: 9, bounty: 300, dmg: 90, cd: 1.6, lives: 20, bar: 1.78, hit: 0.65, barW: 1.2, ring: 0.6, icon: 2.3, title: 'Владыка Разлома повержен', info: 'проклятием сковывает ближайшую башню и призывает бесов; если дойдёт до ворот, крепость падёт' },
   // city bosses drawn as a crowned, recoloured, scaled-up version of a base demon
@@ -801,7 +801,7 @@ const DEMONS = {
   king:     { name: 'Ваал’Тор, Король Бездны', base: 'lord', scale: 1.3, tint: 'void', hp: 7400, speed: 0.27, armor: 0.3, mres: 0.3, boss: true, curse: 'curse', roar: true, summon: 'wraith', summonN: 2, summonEvery: 9, bounty: 500, dmg: 110, cd: 1.6, lives: 20, barW: 1.3, title: 'Король Бездны повержен', info: 'проклинает башни, призывает призраков и подгоняет демонов рёвом; если дойдёт до ворот, всё будет потеряно' },
 };
 // crown position over the head of each base body: [x offset toward the facing side, height]
-const CROWN = { brute: [0.1, 0.77], hound: [0.31, 0.42], golem: [0.12, 0.88], wyvern: [0.37, 0.8], necro: [0.04, 0.6], bat: [0, 0.56] };
+const CROWN = { brute: [0.22, 0.71], hound: [0.33, 0.52], golem: [0.1, 0.84], wyvern: [0.35, 0.83], necro: [0.04, 0.6], bat: [0, 0.57] };
 for (const D of Object.values(DEMONS)) if (D.base) {
   const B = DEMONS[D.base];
   D.bar = B.bar * D.scale; D.hit = B.hit * D.scale; D.ring = B.ring || 0.22; D.icon = (B.icon || 1.1) * D.scale; D.crown = true;
@@ -2486,578 +2486,1339 @@ function fangs(g, x0, x1, y, n, d, col) {
   g.fillStyle = col; g.fill();
 }
 
+/* ---------- painted demon parts ---------- */
+// Bodies are built from organic shapes, not circles. A tube is a smooth spine with a thickness at each joint (a limb,
+// a neck, a tail, a horn); a blob is a smooth closed outline through a few points (a torso, a skull, a fist). Each
+// part is lit from the upper left: a gradient from a light to a dark shade of its colour, a shadow along its lower
+// edge, a thin rim of light along its upper edge and a fine dark line round it, so overlapping parts of one colour
+// stay apart. In the ink pass a part only adds its outline to the silhouette.
+// Catmull-Rom samples through points of k numbers each (x, y and, for tubes, a half-width)
+function crPts(P, k, closed, steps = 5) {
+  const n = P.length / k, out = [], seg = closed ? n : n - 1, at = i => (closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))) * k;
+  for (let i = 0; i < seg; i++) {
+    const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps, t2 = t * t, t3 = t2 * t;
+      for (let j = 0; j < k; j++) { const p0 = P[a + j], p1 = P[b + j], p2 = P[c + j], p3 = P[d + j]; out.push(0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t3)); }
+    }
+  }
+  if (!closed) for (let j = 0; j < k; j++) out.push(P[(n - 1) * k + j]);
+  return out;
+}
+// the outline of a tube round sampled x, y, half-width triples, with round ends
+function tubeP(S) {
+  const m = S.length / 3, p = [], R = [], T = [];
+  for (let i = 0; i < m; i++) {
+    const a = Math.max(0, i - 1) * 3, b = Math.min(m - 1, i + 1) * 3;
+    let tx = S[b] - S[a], ty = S[b + 1] - S[a + 1];
+    const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l; T.push(tx, ty);
+    const r = Math.max(0.002, S[i * 3 + 2]);
+    p.push(S[i * 3] - ty * r, S[i * 3 + 1] + tx * r); R.push(S[i * 3] + ty * r, S[i * 3 + 1] - tx * r);
+  }
+  // round an end: from one side, through the tip (s = 1) or the tail (s = -1), to the other side
+  const cap = (i, s) => {
+    const x = S[i * 3], y = S[i * 3 + 1], r = Math.max(0.002, S[i * 3 + 2]), tx = T[i * 2], ty = T[i * 2 + 1];
+    for (let j = 1; j < 4; j++) { const f = j * Math.PI / 4, c = Math.cos(f), n = Math.sin(f); p.push(x + s * (-ty * c + tx * n) * r, y + s * (tx * c + ty * n) * r); }
+  };
+  cap(m - 1, 1);
+  for (let i = m - 1; i >= 0; i--) p.push(R[2 * i], R[2 * i + 1]);
+  cap(0, -1);
+  return p;
+}
+// a tube through control points x, y, half-width, …
+const tube = (P, steps = 5) => tubeP(P.length > 6 ? crPts(P, 3, false, steps) : P);
+// samples along a quadratic curve, tapering from r0 to r1: horns, claws, tails, tentacles
+function qS(x0, y0, cx, cy, x1, y1, r0, r1, n = 8) {
+  const S = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; S.push(u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1, r0 + (r1 - r0) * t); }
+  return S;
+}
+const hornP = (x0, y0, cx, cy, x1, y1, r0, r1, n) => tubeP(qS(x0, y0, cx, cy, x1, y1, r0, r1, n));
+// a smooth closed outline through x, y pairs
+const blob = (P, steps = 4) => crPts(P, 2, true, steps);
+// points given as u along and v across a line from x, y at angle a (things held at an angle: weapons)
+function xf(P, x, y, a) {
+  const c = Math.cos(a), s = Math.sin(a), out = [];
+  for (let i = 0; i < P.length; i += 2) out.push(x + P[i] * c - P[i + 1] * s, y + P[i] * s + P[i + 1] * c);
+  return out;
+}
+function pathP(g, p) { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); }
+// light, own, dark, shadow and rim shades of a colour
+const SHADES = new Map();
+function shades(col) {
+  let s = SHADES.get(col);
+  if (s) return s;
+  if (SHADES.size > 600) SHADES.clear();
+  const [r, g, b] = parseCol(col);
+  s = [mixCol(r, g, b, 255, 0.3), col, mixCol(r, g, b, 0, 0.42), `rgba(${r * 0.2 | 0},${g * 0.12 | 0},${b * 0.18 | 0},.45)`, `rgba(${Math.min(255, r + 120)},${Math.min(255, g + 110)},${Math.min(255, b + 100)},.45)`];
+  SHADES.set(col, s);
+  return s;
+}
+// a lit body part; flat: the gradient and the line round it only
+function part(g, p, col, flat) {
+  if (INK) { inkPoly(p, INK); return; }
+  const [hi, mid, lo, sh, rim] = shades(col);
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < p.length; i += 2) { const x = p[i], y = p[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const gr = g.createLinearGradient(x0, y0, x0 + (x1 - x0) * 0.6, y1);
+  gr.addColorStop(0, hi); gr.addColorStop(0.45, mid); gr.addColorStop(1, lo);
+  pathP(g, p); g.fillStyle = gr; g.fill();
+  if (!flat && DFINE) {
+    const d = Math.min(0.04, Math.min(x1 - x0, y1 - y0) * 0.2);
+    g.save(); g.clip();
+    // the shadow: what the part's own copy, moved up and back, leaves uncovered; the rim: that copy's edge, moved down
+    g.beginPath(); g.rect(x0 - 1, y0 - 1, x1 - x0 + 2, y1 - y0 + 2);
+    g.moveTo(p[0] - d * 0.6, p[1] - d); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i] - d * 0.6, p[i + 1] - d); g.closePath();
+    g.fillStyle = sh; g.fill('evenodd');
+    g.beginPath(); g.moveTo(p[0] + d * 0.35, p[1] + d * 0.5); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i] + d * 0.35, p[i + 1] + d * 0.5); g.closePath();
+    g.lineWidth = d * 0.4; g.strokeStyle = rim; g.stroke();
+    g.restore();
+    pathP(g, p);
+  }
+  g.lineJoin = 'round'; g.lineWidth = flat ? 0.005 : 0.008; g.strokeStyle = 'rgba(28,11,18,.8)'; g.stroke(); g.lineJoin = 'miter';
+}
+// a part that is surface detail only, not silhouette
+function fPart(g, p, col, flat) { if (!INK) part(g, p, col, flat); }
+// many strokes at once (muscle lines, cracks, scales, sutures): quadratic segments x0, y0, cx, cy, x1, y1, …
+function strokes(g, L, w, col) {
+  if (INK || (!DFINE && w <= 0.012)) return;
+  g.beginPath();
+  for (let i = 0; i < L.length; i += 6) { g.moveTo(L[i], L[i + 1]); g.quadraticCurveTo(L[i + 2], L[i + 3], L[i + 4], L[i + 5]); }
+  g.lineCap = 'round'; g.lineWidth = w; g.strokeStyle = col; g.stroke(); g.lineCap = 'butt';
+}
+// many small dots at once (rivets, warts, embers): x, y, r, …
+function dots(g, L, col) {
+  if (INK || !DFINE) return;
+  g.beginPath();
+  for (let i = 0; i < L.length; i += 3) { g.moveTo(L[i] + L[i + 2], L[i + 1]); g.arc(L[i], L[i + 1], L[i + 2], 0, TAU); }
+  g.fillStyle = col; g.fill();
+}
+// detail painted inside a part only
+function inside(g, p, fn) { if (INK) return; g.save(); pathP(g, p); g.clip(); fn(); g.restore(); }
+// rings across sampled x, y, r triples, every `every` samples (ridges on a horn, segments of a tail)
+function rings(g, S, every, w, col, from = 1) {
+  if (INK || !DFINE) return;
+  g.beginPath();
+  const m = S.length / 3;
+  for (let i = from; i < m - 1; i += every) {
+    const a = (i - 1) * 3, b = (i + 1) * 3, x = S[i * 3], y = S[i * 3 + 1], r = S[i * 3 + 2] * 0.92;
+    let tx = S[b] - S[a], ty = S[b + 1] - S[a + 1];
+    const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    g.moveTo(x - ty * r, y + tx * r); g.quadraticCurveTo(x + tx * r * 0.5, y + ty * r * 0.5, x + ty * r, y - tx * r);
+  }
+  g.lineCap = 'round'; g.lineWidth = w; g.strokeStyle = col; g.stroke(); g.lineCap = 'butt';
+}
+// curved claws fanning out from x, y towards angle a, hooking clockwise by hk
+function claws(g, x, y, a, n, len, w, col, spread = 0.45, hk = 0.6) {
+  for (let i = 0; i < n; i++) {
+    const b = a + (i - (n - 1) / 2) * spread;
+    part(g, hornP(x, y, x + Math.cos(b - 0.1) * len * 0.6, y + Math.sin(b - 0.1) * len * 0.6, x + Math.cos(b + hk) * len, y + Math.sin(b + hk) * len, w, w * 0.12, 5), col, true);
+  }
+}
+// a radial glow filling a shape (a burning chest, a mouth full of fire)
+function hotP(g, p, x, y, r, c0, c1, c2) {
+  if (INK) return;
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, c0); gr.addColorStop(0.5, c1); gr.addColorStop(1, c2);
+  pathP(g, p); g.fillStyle = gr; g.fill();
+}
+
+// a bat's wing: the arm from the shoulder sx, sy to the wrist wx, wy, fingers out to the tips T (x, y, …), the
+// membrane between them scalloped (sc: how deep) and joined to the body at rx, ry; bones bw thick
+function wingM(g, sx, sy, wx, wy, T, rx, ry, col, bcol, bw, sc = 0.3) {
+  const p = [sx, sy, wx, wy];
+  for (let i = 0; i < T.length; i += 2) {
+    if (i) { const mx = (T[i - 2] + T[i]) / 2, my = (T[i - 1] + T[i + 1]) / 2; p.push(mx + (wx - mx) * sc, my + (wy - my) * sc); }
+    p.push(T[i], T[i + 1]);
+  }
+  const lx = T[T.length - 2], ly = T[T.length - 1], mx = (lx + rx) / 2, my = (ly + ry) / 2;
+  p.push(mx + (wx - mx) * sc * 0.6, my + (wy - my) * sc * 0.6, rx, ry);
+  part(g, p, col);
+  if (INK || !bcol) return p;
+  strokes(g, [sx, sy, (sx + wx) / 2, (sy + wy) / 2 - bw, wx, wy], bw * 1.6, bcol);
+  const L = [];
+  for (let i = 0; i < T.length; i += 2) L.push(wx, wy, (wx + T[i]) / 2, (wy + T[i + 1]) / 2 - bw * 0.6, T[i], T[i + 1]);
+  strokes(g, L, bw, bcol);
+  return p;
+}
+// an irregular stone round x, y, with a lit face on its upper left and a shaded one on its lower right
+function rockP(x, y, rx, ry, seed, n = 7) {
+  const p = [];
+  for (let i = 0; i < n; i++) { const a = i / n * TAU + Math.sin(seed * 7.1 + i * 3.3) * 0.25, r = 0.84 + 0.16 * Math.sin(seed * 3.7 + i * 5.1); p.push(x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r); }
+  return p;
+}
+function rock(g, x, y, rx, ry, seed, col, n = 7) {
+  const p = rockP(x, y, rx, ry, seed, n);
+  part(g, p, col, true);
+  if (INK) return p;
+  const [hi, , lo] = shades(col), cx = x - rx * 0.08, cy = y - ry * 0.12, q = Math.round(n * 0.43), h = Math.ceil(n / 2);
+  const face = (i0, i1) => { const f = [cx, cy]; for (let i = i0; i <= i1; i++) f.push(p[(i % n) * 2], p[(i % n) * 2 + 1]); return f; };
+  g.globalAlpha *= 0.7;
+  poly(g, face(0, q - 1), lo); poly(g, face(h, h + q - 1), hi);
+  g.globalAlpha /= 0.7;
+  if (DFINE) { g.beginPath(); for (let i = 0; i < n; i += 2) { g.moveTo(cx, cy); g.lineTo(p[i * 2], p[i * 2 + 1]); } g.lineWidth = 0.005; g.strokeStyle = 'rgba(20,12,10,.35)'; g.stroke(); }
+  return p;
+}
+// a polygon along quadratic curves: x0, y0, then cx, cy, x, y for each curve (shield rims, hoods, robes)
+function qPath(P, n = 6) {
+  const out = [P[0], P[1]];
+  for (let i = 2; i < P.length; i += 4) {
+    const x0 = out[out.length - 2], y0 = out[out.length - 1], cx = P[i], cy = P[i + 1], x1 = P[i + 2], y1 = P[i + 3];
+    if (cx === null) { out.push(x1, y1); continue; }
+    for (let j = 1; j <= n; j++) { const t = j / n, u = 1 - t; out.push(u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1); }
+  }
+  return out;
+}
+
 // The demons themselves. m: the step, the walk repeats every TAU / m of the walk phase (slow motions keep to whole
 // multiples of it, so a cached cycle loops cleanly); box: what the cycle covers, ink and glow included (left, top,
 // right, bottom); draw(g, k) with k: c (a colour as tinted or flashing), t (time), ph (walk phase), atk (0…1 while
 // striking), det (fine detail on), spr (drawn into the cache).
 const DEMON_ART = {
-  // a small fiery imp: a head too big for it, bat ears, a grin full of embers, a trident and a tail arched over it
-  imp: { m: 1, box: [-0.35, -0.78, 0.3, 0.05], shadow: [0.18, 0.055], draw(g, k) {
-    const { c, t, ph } = k, x = k.atk * 0.08, y = -Math.abs(Math.sin(ph)) * 0.05, l = Math.sin(ph) * 0.05;
-    const skin = c('#d8432f'), dark = c('#8c1f18'), horn = '#f2dfb8';
-    for (const [hx, s] of [[-0.035, 1], [0.035, -1]]) sQ(g, x + hx, y - 0.12, x + hx - 0.05, y - 0.06, x + hx + l * s, -0.005, 0.03, dark);
-    const tw = Math.sin(ph * 2) * 0.025;
-    sQ(g, x - 0.05, y - 0.12, x - 0.42, y - 0.3, x - 0.22 + tw, y - 0.54, 0.03, dark);
-    dFlame(g, x - 0.22 + tw, y - 0.55, 0.035, 0.1 + Math.abs(Math.sin(t * 15 + ph)) * 0.04, tw, '#ff7a24', '#ffe07a');
-    sO(g, x, y - 0.16, 0.075, 0.08, skin);
-    // the trident
-    sL(g, x + 0.15, y - 0.01, x + 0.15, y - 0.37, 0.02, '#6a4a2a');
-    sL(g, x + 0.105, y - 0.37, x + 0.195, y - 0.37, 0.018, '#c8ced6');
-    for (const dx of [-0.045, 0, 0.045]) sL(g, x + 0.15 + dx, y - 0.37, x + 0.15 + dx, y - (dx ? 0.44 : 0.47), 0.014, '#c8ced6');
-    sL(g, x + 0.04, y - 0.19, x + 0.14, y - 0.2, 0.028, skin); sO(g, x + 0.15, y - 0.2, 0.024, 0.024, skin);
-    // the head: ears, horns, a wide grin
-    const hx = x + 0.025, hy = y - 0.31;
-    sP(g, [hx - 0.07, hy - 0.03, hx - 0.27, hy - 0.11, hx - 0.19, hy - 0.02, hx - 0.21, hy + 0.03, hx - 0.08, hy + 0.04], skin);
-    sP(g, [hx + 0.08, hy - 0.05, hx + 0.24, hy - 0.15, hx + 0.18, hy - 0.05, hx + 0.2, hy - 0.01, hx + 0.09, hy + 0.03], skin);
-    fP(g, [hx - 0.09, hy - 0.015, hx - 0.22, hy - 0.08, hx - 0.17, hy + 0.0, hx - 0.09, hy + 0.025], dark);
-    fP(g, [hx + 0.1, hy - 0.035, hx + 0.2, hy - 0.11, hx + 0.165, hy - 0.035, hx + 0.1, hy + 0.01], dark);
-    sQ(g, hx - 0.045, hy - 0.09, hx - 0.06, hy - 0.16, hx - 0.115, hy - 0.2, 0.026, horn);
-    sQ(g, hx + 0.045, hy - 0.1, hx + 0.08, hy - 0.16, hx + 0.045, hy - 0.215, 0.026, horn);
-    sO(g, hx, hy, 0.125, 0.112, skin);
-    fS(g, p => { p.moveTo(hx - 0.06, hy + 0.025); p.quadraticCurveTo(hx + 0.03, hy + 0.115, hx + 0.12, hy + 0.0); p.quadraticCurveTo(hx + 0.035, hy + 0.055, hx - 0.06, hy + 0.025); }, '#3a0704');
-    fS(g, p => { p.moveTo(hx - 0.035, hy + 0.05); p.quadraticCurveTo(hx + 0.03, hy + 0.095, hx + 0.095, hy + 0.025); p.quadraticCurveTo(hx + 0.03, hy + 0.07, hx - 0.035, hy + 0.05); }, '#ff9a2a');
-    fangs(g, hx - 0.03, hx + 0.09, hy + 0.04, 5, 0.022, '#fff4e0');
-    fP(g, [hx - 0.04, hy - 0.05, hx + 0.02, hy - 0.025, hx - 0.03, hy - 0.005], '#ffe04a');
-    fP(g, [hx + 0.045, hy - 0.03, hx + 0.105, hy - 0.06, hx + 0.095, hy - 0.015], '#ffe04a');
-    fL(g, hx - 0.012, hy - 0.04, hx - 0.012, hy - 0.016, 0.012, '#2a0604'); fL(g, hx + 0.08, hy - 0.045, hx + 0.08, hy - 0.022, 0.012, '#2a0604');
-    if (k.det) { fQ(g, hx - 0.06, hy - 0.075, hx - 0.01, hy - 0.06, hx + 0.03, hy - 0.06, 0.014, dark); fQ(g, hx + 0.05, hy - 0.065, hx + 0.08, hy - 0.08, hx + 0.12, hy - 0.08, 0.014, dark); fE(g, hx - 0.05, hy - 0.06, 0.03, 0.018, 'rgba(255,220,190,.3)'); }
-  } },
-  // a hellhound of bone and ash: a bare skull for a head, a ribcage burning inside, a mane and a tail of fire
-  hound: { m: 1.3, box: [-0.51, -0.59, 0.57, 0.05], shadow: [0.3, 0.07], draw(g, k) {
-    const { c, t, ph } = k, ga = Math.sin(ph * 1.3), x = k.atk * 0.08, y = -Math.abs(ga) * 0.025;
-    const hide = c('#3e2c32'), dark = c('#241519'), bone = c('#e6d9bd');
-    for (const [lx, s] of [[0.15, 1], [-0.16, -1]]) {
-      sQ(g, x + lx, y - 0.2, x + lx + 0.04, y - 0.1, x + lx + ga * 0.08 * s, -0.005, 0.034, dark);
-      sQ(g, x + lx - 0.06, y - 0.2, x + lx - 0.1, y - 0.1, x + lx - 0.06 - ga * 0.08 * s, -0.005, 0.034, dark);
+  // a small fiery imp: digitigrade legs, a pot belly, little bat wings, a spade-tipped tail arched over it, a head too
+  // big for it with bat ears, ridged horns, slit eyes and a grin full of embers, and a barbed trident
+  imp: { m: 1, sc: 0.82, box: [-0.35, -0.73, 0.49, 0.06], shadow: [0.18, 0.055], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, x = a * 0.04, y = -Math.abs(Math.sin(ph)) * 0.04, sw = Math.sin(ph), cw = Math.cos(ph);
+    const skin = c('#d4432e'), dark = c('#8a2118'), belly = c('#f39a5c'), mem = c('#7c1d26'), bone = c('#eedfbc'), boneD = c('#b59c74');
+    const claw = c('#2b1210'), metal = c('#d2d8e0'), wood = c('#7a5030');
+    // the wings, the far one higher and darker
+    const fl = Math.sin(ph * 2) * 0.035;
+    for (const [dx, dy, col] of [[0.04, -0.04, c('#541219')], [0, 0, mem]]) {
+      const sx = x - 0.06 + dx, sy = y - 0.43 + dy, wx = x - 0.12 + dx, wy = y - 0.67 + dy - fl;
+      const ax = x - 0.3 + dx, ay = y - 0.72 + dy - fl * 0.8, bx = x - 0.34 + dx, by = y - 0.58 + dy - fl * 0.5, cx = x - 0.25 + dx, cy = y - 0.47 + dy - fl * 0.2;
+      part(g, [sx, sy, wx, wy, ax, ay, (ax + bx) / 2 + 0.045, (ay + by) / 2 + 0.005, bx, by, (bx + cx) / 2 + 0.04, (by + cy) / 2 - 0.015, cx, cy, x - 0.1 + dx, y - 0.38 + dy], col);
+      strokes(g, [sx, sy, (sx + wx) / 2 - 0.015, (sy + wy) / 2, wx, wy], 0.016, c('#4a0c12'));
+      strokes(g, [wx, wy, (wx + ax) / 2, (wy + ay) / 2 - 0.01, ax, ay, wx, wy, (wx + bx) / 2, (wy + by) / 2, bx, by, wx, wy, (wx + cx) / 2, (wy + cy) / 2, cx, cy], 0.007, c('#4a0c12'));
+      part(g, hornP(wx, wy, wx + 0.005, wy - 0.035, wx + 0.035, wy - 0.045, 0.01, 0.002, 4), bone, true);
     }
-    const fl = Math.sin(t * 16 + ph) * 0.03;
-    sP(g, [x - 0.2, y - 0.25, x - 0.46, y - 0.37 + fl, x - 0.37, y - 0.27, x - 0.48, y - 0.22 - fl, x - 0.2, y - 0.18], '#ff6a24');
-    fP(g, [x - 0.21, y - 0.24, x - 0.38, y - 0.3 + fl, x - 0.3, y - 0.235, x - 0.21, y - 0.2], '#ffc24a');
-    sO(g, x, y - 0.24, 0.235, 0.1, hide);
-    fG(g, x + 0.02, y - 0.23, 0.22, 'rgba(255,110,30,.45)');
-    fE(g, x + 0.02, y - 0.228, 0.13, 0.055, '#ff7a26'); fE(g, x + 0.02, y - 0.225, 0.08, 0.032, '#ffd36a');
-    for (let i = 0; i < 4; i++) { const rx = x - 0.085 + i * 0.07; fQ(g, rx, y - 0.29, rx + 0.025, y - 0.228, rx, y - 0.165, 0.022, hide); }
-    for (let i = 0; i < 6; i++) {
-      const mx = x - 0.17 + i * 0.075, h = 0.08 + Math.abs(Math.sin(t * 14 + i * 1.9 + ph)) * 0.07 + i * 0.012;
-      dFlame(g, mx, y - 0.31, 0.04, h, Math.sin(t * 9 + i) * 0.02 - 0.02, i % 2 ? '#ffb347' : '#ff5a24');
+    // the tail, arched over its back, a spade of red-hot iron at its tip
+    const tw = Math.sin(ph * 2) * 0.02;
+    const TS = crPts([x - 0.07, y - 0.21, 0.03, x - 0.19, y - 0.15, 0.023, x - 0.3, y - 0.17, 0.017, x - 0.35 + tw, y - 0.26, 0.012, x - 0.31 + tw, y - 0.36, 0.009], 3, false, 4);
+    part(g, tubeP(TS), skin);
+    rings(g, TS, 2, 0.005, dark, 2);
+    const ex = x - 0.31 + tw, ey = y - 0.36;
+    fG(g, ex + 0.015, ey - 0.035, 0.09, 'rgba(255,120,40,.5)');
+    part(g, xf([-0.01, -0.006, -0.028, -0.036, 0.016, -0.042, 0.078, 0, 0.016, 0.042, -0.028, 0.036, -0.01, 0.006], ex, ey, -1.1), dark);
+    fPart(g, xf([0.0, -0.012, 0.016, -0.026, 0.05, 0, 0.016, 0.026, 0.0, 0.012], ex, ey, -1.1), '#ff8a2a', true);
+    // a leg: hip, knee forward, hock back, toes forward with three claws
+    const leg = s => {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.045, fx = x + 0.035 + q * 0.09, fy = -0.016 - lift;
+      const kx = x + 0.035 + q * 0.04, ky = y - 0.14 - lift * 0.4, hkx = x - 0.025 + q * 0.07, hky = -0.065 - lift;
+      part(g, tube([x - 0.03 + (s < 0 ? -0.025 : 0), y - 0.215, 0.045, kx - 0.01, ky - 0.03, 0.036, kx, ky, 0.026, (kx + hkx) / 2, (ky + hky) / 2, 0.024, hkx, hky, 0.016, fx, fy, 0.016], 4), s < 0 ? dark : skin);
+      claws(g, fx + 0.008, fy + 0.004, 0.2, 3, 0.04, 0.008, claw, 0.45, 0.6);
+    };
+    leg(-1);
+    // the trident: held in both hands, jabbed forward when it strikes
+    const gx = x + 0.15 + a * 0.06, gy = y - 0.33 + a * 0.04, an = -1.35 + a * 0.8, ca = Math.cos(an), sa = Math.sin(an);
+    // the far arm, holding the shaft low
+    const lx = gx - ca * 0.14, ly = gy - sa * 0.14;
+    part(g, tube([x - 0.02, y - 0.4, 0.03, x + 0.0, y - 0.28, 0.024, lx - 0.02, ly + 0.01, 0.018], 4), dark);
+    part(g, blob([lx - 0.025, ly - 0.01, lx + 0.0, ly - 0.03, lx + 0.025, ly - 0.005, lx + 0.015, ly + 0.025, lx - 0.02, ly + 0.02]), dark, true);
+    // spikes down its back, then the body: a pot belly with plates, ribs showing on its side
+    for (const [bx, by, sx, sy] of [[-0.1, -0.4, -0.16, -0.44], [-0.115, -0.33, -0.17, -0.35], [-0.105, -0.26, -0.16, -0.25]]) part(g, [x + bx, y + by - 0.025, x + sx, y + sy, x + bx + 0.01, y + by + 0.025], dark, true);
+    const T = blob([x - 0.045, y - 0.455, x - 0.1, y - 0.41, x - 0.118, y - 0.31, x - 0.09, y - 0.215, x - 0.02, y - 0.17, x + 0.065, y - 0.185, x + 0.112, y - 0.255, x + 0.098, y - 0.35, x + 0.05, y - 0.44]);
+    part(g, T, skin);
+    inside(g, T, () => {
+      g.globalAlpha = 0.85; ell(g, x + 0.065, y - 0.27, 0.07, 0.105, belly); g.globalAlpha = 1;
+      strokes(g, [x + 0.0, y - 0.33, x + 0.06, y - 0.315, x + 0.13, y - 0.335, x - 0.005, y - 0.285, x + 0.06, y - 0.27, x + 0.13, y - 0.29, x + 0.0, y - 0.24, x + 0.06, y - 0.225, x + 0.13, y - 0.245], 0.008, 'rgba(120,30,20,.55)');
+      strokes(g, [x - 0.075, y - 0.39, x - 0.045, y - 0.37, x - 0.02, y - 0.39, x - 0.08, y - 0.355, x - 0.05, y - 0.335, x - 0.025, y - 0.355, x - 0.08, y - 0.32, x - 0.05, y - 0.3, x - 0.025, y - 0.32], 0.009, 'rgba(90,15,12,.5)');
+      dots(g, [x - 0.06, y - 0.25, 0.008, x - 0.04, y - 0.22, 0.006, x - 0.075, y - 0.28, 0.005], 'rgba(255,190,150,.35)');
+    });
+    leg(1);
+    // the shaft, its leather grip, the barbed head
+    const U = (u, v) => [gx + ca * u - sa * v, gy + sa * u + ca * v];
+    part(g, tube([...U(-0.31, 0), 0.011, ...U(0.2, 0), 0.011]), wood, true);
+    if (!INK) strokes(g, [...U(-0.06, -0.012), ...U(-0.055, 0), ...U(-0.05, 0.012), ...U(-0.035, -0.012), ...U(-0.03, 0), ...U(-0.025, 0.012), ...U(0.03, -0.012), ...U(0.035, 0), ...U(0.04, 0.012)], 0.006, 'rgba(30,15,8,.6)');
+    part(g, tube([...U(0.25, -0.062), 0.008, ...U(0.205, -0.03), 0.012, ...U(0.195, 0), 0.014, ...U(0.205, 0.03), 0.012, ...U(0.25, 0.062), 0.008], 3), metal, true);
+    part(g, hornP(...U(0.2, 0), ...U(0.28, 0), ...U(0.36, 0), 0.012, 0.002, 6), metal, true);
+    part(g, hornP(...U(0.245, -0.058), ...U(0.29, -0.07), ...U(0.33, -0.045), 0.009, 0.002, 5), metal, true);
+    part(g, hornP(...U(0.245, 0.058), ...U(0.29, 0.07), ...U(0.33, 0.045), 0.009, 0.002, 5), metal, true);
+    for (const v of [-1, 1]) fPart(g, [...U(0.29, v * 0.06), ...U(0.27, v * 0.035), ...U(0.3, v * 0.05)], metal, true);
+    fPart(g, [...U(0.31, -0.01), ...U(0.29, -0.028), ...U(0.32, -0.006)], metal, true);
+    // the near arm and its fist round the shaft
+    part(g, tube([x + 0.03, y - 0.4, 0.036, x + 0.07, y - 0.3 + a * 0.02, 0.027, gx - 0.025, gy + 0.008, 0.02], 4), skin);
+    part(g, blob([gx - 0.028, gy - 0.012, gx + 0.0, gy - 0.032, gx + 0.03, gy - 0.012, gx + 0.022, gy + 0.025, gx - 0.022, gy + 0.022]), skin);
+    claws(g, gx + 0.02, gy - 0.014, 0.9, 2, 0.028, 0.006, claw, 0.6, 0.8);
+    // the head
+    const hx = x + 0.06 + a * 0.02, hy = y - 0.56 + Math.sin(ph * 2) * 0.006, jo = 0.006 + a * 0.035 + Math.max(0, Math.sin(ph * 2)) * 0.008;
+    const ef = Math.sin(ph * 2 + 1) * 0.012;
+    part(g, hornP(hx + 0.065, hy - 0.085, hx + 0.095, hy - 0.19, hx + 0.03, hy - 0.25, 0.019, 0.003), boneD);
+    const E = [hx - 0.03, hy - 0.06, hx - 0.12, hy - 0.115, hx - 0.275, hy - 0.165 + ef, hx - 0.2, hy - 0.09 + ef * 0.5, hx - 0.22, hy - 0.045 + ef * 0.3, hx - 0.13, hy - 0.005, hx - 0.06, hy + 0.025];
+    part(g, E, skin);
+    fPart(g, [hx - 0.06, hy - 0.05, hx - 0.13, hy - 0.09, hx - 0.235, hy - 0.14 + ef, hx - 0.18, hy - 0.08 + ef * 0.5, hx - 0.19, hy - 0.05 + ef * 0.3, hx - 0.12, hy - 0.02, hx - 0.07, hy + 0.0], mem, true);
+    strokes(g, [hx - 0.08, hy - 0.04, hx - 0.15, hy - 0.08, hx - 0.21, hy - 0.12 + ef, hx - 0.08, hy - 0.02, hx - 0.14, hy - 0.04, hx - 0.18, hy - 0.06 + ef * 0.5], 0.007, 'rgba(40,5,8,.5)');
+    const C = blob([hx - 0.1, hy + 0.0, hx - 0.085, hy - 0.075, hx - 0.01, hy - 0.115, hx + 0.075, hy - 0.098, hx + 0.125, hy - 0.05, hx + 0.168, hy - 0.004, hx + 0.152, hy + 0.035, hx + 0.12, hy + 0.072 + jo, hx + 0.045, hy + 0.105 + jo, hx - 0.035, hy + 0.078, hx - 0.085, hy + 0.045]);
+    part(g, C, skin);
+    // goatee spikes under the chin
+    for (const [bx, sx] of [[0.03, 0.02], [0.065, 0.06], [0.1, 0.105]]) part(g, [hx + bx - 0.014, hy + 0.09 + jo, hx + sx, hy + 0.15 + jo, hx + bx + 0.014, hy + 0.088 + jo], dark, true);
+    inside(g, C, () => {
+      // the grin, cut from cheek to snout, hot inside
+      const M = [hx + 0.0, hy + 0.028, hx + 0.07, hy + 0.04, hx + 0.145, hy + 0.024, hx + 0.12, hy + 0.06 + jo, hx + 0.07, hy + 0.078 + jo, hx + 0.02, hy + 0.06];
+      hotP(g, blob(M, 3), hx + 0.08, hy + 0.06, 0.09, '#ffe07a', '#ff6a1a', '#4a0806');
+      fangs(g, hx + 0.02, hx + 0.14, hy + 0.034, 6, 0.022, '#fff4e0');
+      fangs(g, hx + 0.04, hx + 0.12, hy + 0.068 + jo, 4, -0.018, '#fff4e0');
+      // a brow ridge, a deep socket, slit eyes that glow
+      ell(g, hx + 0.06, hy - 0.025, 0.045, 0.03, 'rgba(60,5,5,.45)');
+      fG(g, hx + 0.06, hy - 0.03, 0.08, 'rgba(255,220,60,.5)');
+      poly(g, [hx + 0.028, hy - 0.024, hx + 0.06, hy - 0.05, hx + 0.098, hy - 0.04, hx + 0.072, hy - 0.012], '#ffe04a');
+      poly(g, [hx + 0.11, hy - 0.04, hx + 0.135, hy - 0.052, hx + 0.142, hy - 0.03, hx + 0.12, hy - 0.022], '#ffd23a');
+      strokes(g, [hx + 0.064, hy - 0.046, hx + 0.066, hy - 0.032, hx + 0.066, hy - 0.016, hx + 0.128, hy - 0.048, hx + 0.13, hy - 0.038, hx + 0.13, hy - 0.026], 0.008, '#2a0604');
+      poly(g, [hx + 0.01, hy - 0.06, hx + 0.08, hy - 0.072, hx + 0.15, hy - 0.06, hx + 0.1, hy - 0.05, hx + 0.06, hy - 0.056, hx + 0.02, hy - 0.04], dark);
+      strokes(g, [hx + 0.03, hy - 0.002, hx + 0.06, hy + 0.012, hx + 0.09, hy + 0.004, hx - 0.04, hy - 0.02, hx - 0.03, hy + 0.02, hx - 0.01, hy + 0.04, hx + 0.1, hy - 0.09, hx + 0.06, hy - 0.08, hx + 0.02, hy - 0.09], 0.007, 'rgba(90,15,12,.55)');
+      dots(g, [hx + 0.158, hy + 0.0, 0.007, hx + 0.142, hy + 0.006, 0.006], '#3a0704');
+      dots(g, [hx - 0.05, hy - 0.06, 0.007, hx - 0.03, hy - 0.085, 0.006, hx + 0.0, hy - 0.09, 0.005], 'rgba(255,190,150,.35)');
+    });
+    const HS = qS(hx + 0.01, hy - 0.095, hx + 0.0, hy - 0.21, hx - 0.1, hy - 0.245, 0.024, 0.003);
+    part(g, tubeP(HS), bone);
+    rings(g, HS, 1, 0.005, boneD);
+  } },
+  // a hellhound of bone and ash: a bare skull for a head, its chest torn open on a fire behind the ribs, lava in the
+  // cracks of its hide, a mane of flame and a tail of bare vertebrae burning at the tip
+  hound: { m: 1.3, box: [-0.53, -0.73, 0.67, 0.06], shadow: [0.3, 0.07], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, P = ph * 1.3, ga = Math.sin(P), x = a * 0.08, y = -Math.abs(ga) * 0.025;
+    const hide = c('#4a343c'), dark = c('#2a1920'), bone = c('#e6d8b8'), boneD = c('#b3a07e'), claw = c('#140809');
+    const lava = 'rgba(255,130,40,.85)';
+    const leg = (hind, s) => {
+      const o = P + (s < 0 ? 0.7 : 0) + (hind ? 0 : Math.PI), q = Math.sin(o), lift = Math.max(0, Math.cos(o)) * 0.04, dx = s < 0 ? 0.035 : 0;
+      const S = hind ? [x - 0.2 + dx, y - 0.28, 0.075, x - 0.125 + dx + q * 0.03, y - 0.17, 0.047, x - 0.235 + dx + q * 0.08, -0.085 - lift, 0.025, x - 0.185 + dx + q * 0.11, -0.02 - lift, 0.022]
+        : [x + 0.15 + dx, y - 0.29, 0.062, x + 0.115 + dx + q * 0.02, y - 0.16, 0.036, x + 0.15 + dx + q * 0.08, -0.07 - lift, 0.023, x + 0.2 + dx + q * 0.1, -0.02 - lift, 0.022];
+      const mid = (i, f, r) => [S[i] + (S[i + 3] - S[i]) * f, S[i + 1] + (S[i + 4] - S[i + 1]) * f, r];
+      const L = tube([...S.slice(0, 3), ...mid(0, 0.45, hind ? 0.07 : 0.056), ...S.slice(3, 6), ...mid(3, 0.4, hind ? 0.034 : 0.03), ...S.slice(6, 9), ...S.slice(9)], 4);
+      part(g, L, s < 0 ? dark : hide);
+      if (s > 0) inside(g, L, () => strokes(g, hind ? [S[0] - 0.03, S[1] + 0.0, S[0] + 0.0, S[1] + 0.04, S[3] - 0.01, S[4] + 0.0, S[0] + 0.02, S[1] - 0.03, S[0] + 0.04, S[1] + 0.02, S[0] + 0.02, S[1] + 0.06] : [S[0] - 0.01, S[1] - 0.02, S[0] + 0.02, S[1] + 0.03, S[3], S[4] + 0.01], 0.008, lava));
+      claws(g, S[9] + 0.012, S[10] + 0.004, 0.25, 3, 0.04, 0.009, claw, 0.4, 0.5);
+    };
+    leg(true, -1); leg(false, -1);
+    // the tail: bare bone, burning at the tip
+    const tw = Math.sin(P * 2) * 0.025, TS = crPts([x - 0.25, y - 0.31, 0.026, x - 0.36, y - 0.34, 0.02, x - 0.43, y - 0.41 + tw, 0.015, x - 0.45, y - 0.49 + tw * 1.5, 0.01], 3, false, 4);
+    dFlame(g, x - 0.45, y - 0.49 + tw * 1.5, 0.04, 0.11 + Math.abs(Math.sin(t * 15 + ph)) * 0.04, tw - 0.02, '#ff6a24', '#ffd36a');
+    part(g, tubeP(TS), bone);
+    rings(g, TS, 2, 0.008, boneD);
+    // spikes of bone along the spine
+    for (let i = 0; i < 6; i++) { const bx = x - 0.22 + i * 0.062, by = y - 0.335 - Math.sin(i * 0.6) * 0.012; part(g, [bx - 0.022, by + 0.02, bx - 0.03 - i * 0.002, by - 0.06 - (i % 2) * 0.02, bx + 0.02, by + 0.02], bone, true); }
+    // the body: a deep chest, a tucked belly, the hide torn open over the ribs
+    const B = blob([x + 0.13, y - 0.37, x - 0.04, y - 0.345, x - 0.2, y - 0.35, x - 0.285, y - 0.29, x - 0.25, y - 0.2, x - 0.12, y - 0.215, x + 0.02, y - 0.17, x + 0.14, y - 0.155, x + 0.235, y - 0.22, x + 0.245, y - 0.31, x + 0.2, y - 0.37]);
+    fG(g, x + 0.03, y - 0.25, 0.25, 'rgba(255,110,30,.4)');
+    part(g, B, hide);
+    const Wn = blob([x - 0.08, y - 0.3, x - 0.01, y - 0.322, x + 0.055, y - 0.315, x + 0.1, y - 0.29, x + 0.105, y - 0.235, x + 0.07, y - 0.195, x + 0.01, y - 0.19, x - 0.045, y - 0.205, x - 0.085, y - 0.245], 3);
+    inside(g, B, () => {
+      strokes(g, [x - 0.24, y - 0.3, x - 0.2, y - 0.27, x - 0.21, y - 0.23, x - 0.2, y - 0.27, x - 0.16, y - 0.28, x - 0.13, y - 0.25, x + 0.15, y - 0.34, x + 0.17, y - 0.3, x + 0.2, y - 0.29], 0.009, lava);
+      hotP(g, Wn, x + 0.01, y - 0.25, 0.12, '#fff1a8', '#ff8a2a', '#5a0e06');
+      inside(g, Wn, () => {
+        strokes(g, [x - 0.07, y - 0.33, x - 0.045, y - 0.26, x - 0.07, y - 0.19, x - 0.025, y - 0.335, x + 0.0, y - 0.26, x - 0.02, y - 0.18, x + 0.02, y - 0.335, x + 0.045, y - 0.26, x + 0.025, y - 0.18, x + 0.065, y - 0.33, x + 0.09, y - 0.26, x + 0.07, y - 0.18], 0.018, bone);
+        strokes(g, [x - 0.1, y - 0.315, x + 0.0, y - 0.33, x + 0.12, y - 0.305], 0.024, boneD);
+      });
+      pathP(g, Wn); g.lineWidth = 0.014; g.strokeStyle = 'rgba(20,6,8,.85)'; g.stroke();
+      strokes(g, [x - 0.2, y - 0.205, x - 0.1, y - 0.19, x + 0.0, y - 0.175], 0.012, 'rgba(0,0,0,.3)');
+    });
+    leg(true, 1);
+    // the neck with its mane of fire
+    part(g, tube([x + 0.13, y - 0.32, 0.075, x + 0.215, y - 0.375, 0.056, x + 0.27, y - 0.41, 0.046]), hide);
+    for (let i = 0; i < 5; i++) {
+      const mx = x + 0.08 + i * 0.045, my = y - 0.36 - i * 0.02, h = 0.08 + Math.abs(Math.sin(t * 14 + i * 1.9 + ph)) * 0.06 + i * 0.008;
+      dFlame(g, mx, my, 0.035, h, Math.sin(t * 9 + i) * 0.02 - 0.04, i % 2 ? '#ffb347' : '#ff5a24', i % 2 ? '#ffe9a0' : null);
     }
-    sL(g, x + 0.17, y - 0.27, x + 0.27, y - 0.34, 0.1, hide);
-    const hx = x + 0.31, hy = y - 0.37, jaw = 0.02 + Math.abs(Math.sin(ph * 2.6)) * 0.02 + k.atk * 0.05;
-    sQ(g, hx - 0.03, hy - 0.05, hx - 0.1, hy - 0.14, hx - 0.21, hy - 0.13, 0.03, dark);
-    sP(g, [hx - 0.02, hy + 0.035, hx + 0.17, hy + 0.05 + jaw, hx + 0.03, hy + 0.085 + jaw], bone);
-    fG(g, hx + 0.12, hy + 0.045, 0.12, 'rgba(255,120,40,.6)');
-    fP(g, [hx + 0.02, hy + 0.035, hx + 0.18, hy + 0.035, hx + 0.16, hy + 0.05 + jaw, hx + 0.03, hy + 0.07 + jaw * 0.6], '#ff8a2a');
-    sO(g, hx, hy, 0.085, 0.072, bone);
-    sP(g, [hx + 0.03, hy - 0.05, hx + 0.21, hy - 0.005, hx + 0.2, hy + 0.035, hx + 0.02, hy + 0.045], bone);
-    fangs(g, hx + 0.06, hx + 0.19, hy + 0.035, 4, 0.024, '#fff8ea');
-    fE(g, hx + 0.035, hy - 0.015, 0.032, 0.024, '#1a0606');
-    fEye(g, hx + 0.04, hy - 0.015, 0.014, '#ffe14a', 'rgba(255,200,60,.55)');
-    fC(g, hx + 0.19, hy - 0.002, 0.01, '#3a1a14');
-    if (k.det) { fL(g, hx - 0.05, hy - 0.04, hx + 0.0, hy - 0.06, 0.008, 'rgba(120,90,60,.6)'); fQ(g, x - 0.18, y - 0.18, x, y - 0.14, x + 0.18, y - 0.18, 0.01, 'rgba(0,0,0,.35)'); }
+    leg(false, 1);
+    // the skull, the jaw hanging open on a mouthful of fire
+    const hx = x + 0.32, hy = y - 0.43 + Math.sin(P * 2) * 0.006, jaw = 0.018 + Math.abs(Math.sin(P * 2)) * 0.014 + a * 0.06;
+    part(g, hornP(hx + 0.01, hy - 0.05, hx - 0.05, hy - 0.15, hx - 0.17, hy - 0.165, 0.02, 0.003), boneD);
+    hotP(g, [hx - 0.02, hy + 0.03, hx + 0.2, hy + 0.035, hx + 0.18, hy + 0.06 + jaw, hx + 0.02, hy + 0.07 + jaw * 0.6], hx + 0.1, hy + 0.05, 0.12, '#ffe07a', '#ff6a1a', '#4a0806');
+    fG(g, hx + 0.12, hy + 0.05, 0.11, 'rgba(255,120,40,.55)');
+    const J = [hx - 0.045, hy + 0.03, hx + 0.02, hy + 0.055 + jaw * 0.4, hx + 0.175, hy + 0.055 + jaw, hx + 0.185, hy + 0.072 + jaw, hx + 0.12, hy + 0.088 + jaw, hx + 0.02, hy + 0.092 + jaw * 0.6, hx - 0.055, hy + 0.068];
+    part(g, J, boneD);
+    fangs(g, hx + 0.06, hx + 0.17, hy + 0.058 + jaw * 0.85, 4, -0.02, '#fff8ea');
+    const K = blob([hx - 0.085, hy + 0.02, hx - 0.065, hy - 0.055, hx + 0.0, hy - 0.085, hx + 0.08, hy - 0.062, hx + 0.16, hy - 0.026, hx + 0.222, hy - 0.006, hx + 0.232, hy + 0.028, hx + 0.17, hy + 0.044, hx + 0.06, hy + 0.044, hx - 0.03, hy + 0.055]);
+    part(g, K, bone);
+    inside(g, K, () => {
+      strokes(g, [hx - 0.04, hy - 0.06, hx - 0.02, hy - 0.04, hx + 0.0, hy - 0.07, hx + 0.0, hy - 0.07, hx + 0.02, hy - 0.05, hx + 0.04, hy - 0.07, hx + 0.08, hy + 0.025, hx + 0.12, hy + 0.0, hx + 0.17, hy + 0.012], 0.006, 'rgba(110,85,55,.7)');
+      ell(g, hx + 0.04, hy - 0.012, 0.042, 0.03, '#1a0606');
+      poly(g, [hx + 0.188, hy - 0.004, hx + 0.215, hy + 0.0, hx + 0.2, hy + 0.022], '#2a1010');
+    });
+    fEye(g, hx + 0.046, hy - 0.012, 0.013, '#ffe14a', 'rgba(255,200,60,.55)');
+    fangs(g, hx + 0.07, hx + 0.215, hy + 0.04, 5, 0.026, '#fff8ea');
+    const HS = qS(hx + 0.02, hy - 0.06, hx - 0.045, hy - 0.175, hx - 0.185, hy - 0.19, 0.024, 0.003);
+    part(g, tubeP(HS), bone);
+    rings(g, HS, 1, 0.005, boneD);
   } },
-  // a hunched brute built like an ape: knuckles on the ground, great curled ram's horns, a second mouth in its
-  // belly, shackles still on its wrists
-  brute: { m: 0.8, box: [-0.44, -0.9, 0.45, 0.07], shadow: [0.38, 0.1], draw(g, k) {
-    const { c, t, ph } = k, sw = Math.sin(ph * 0.8), x = k.atk * 0.04, y = -Math.abs(sw) * 0.03, l = sw * 0.05;
-    const hide = c('#8e2c3a'), dark = c('#5c1925'), belly = c('#b04a54'), horn = '#ead9b2', iron = '#5d626c';
-    sL(g, x - 0.12, y - 0.22, x - 0.13 + l, -0.03, 0.12, dark); sL(g, x + 0.1, y - 0.22, x + 0.11 - l, -0.03, 0.12, dark);
-    sE(g, x - 0.12 + l, -0.02, 0.075, 0.035, dark); sE(g, x + 0.12 - l, -0.02, 0.075, 0.035, dark);
-    sL(g, x - 0.2, y - 0.5, x - 0.31, y - 0.13, 0.12, dark); sO(g, x - 0.32, y - 0.08, 0.085, 0.078, dark);
-    fL(g, x - 0.36, y - 0.17, x - 0.25, y - 0.2, 0.035, iron);
-    sO(g, x - 0.02, y - 0.43, 0.28, 0.26, hide);
-    fO(g, x + 0.05, y - 0.33, 0.17, 0.14, belly);
-    const mo = 0.03 + Math.abs(Math.sin(ph * 1.6)) * 0.035 + k.atk * 0.03;
-    fG(g, x + 0.07, y - 0.31, 0.14, 'rgba(255,110,40,.55)');
-    fE(g, x + 0.07, y - 0.31, 0.1, mo, '#2a0508'); fE(g, x + 0.07, y - 0.31 + mo * 0.35, 0.06, mo * 0.45, '#ff7a2a');
-    fangs(g, x - 0.015, x + 0.155, y - 0.31 - mo * 0.85, 5, 0.026, '#fff4e0');
-    fangs(g, x + 0.0, x + 0.14, y - 0.31 + mo * 0.85, 4, -0.022, '#fff4e0');
-    const fx = x + 0.32 + k.atk * 0.05, fy = y - 0.09 - k.atk * 0.5;
-    sL(g, x + 0.2, y - 0.53, fx, fy - 0.04, 0.12, hide); sO(g, fx, fy, 0.095, 0.088, hide);
-    fL(g, fx - 0.06, fy - 0.1, fx + 0.06, fy - 0.12, 0.04, iron);
-    for (let i = 0; i < 3; i++) fA(g, fx - 0.05 - i * 0.025, fy - 0.06 + i * 0.035, 0.016, 0, TAU, 0.009, '#7d838d');
-    for (const [px, py] of [[0.2, -0.53], [0.29, -0.51]]) sP(g, [x + px - 0.03, y + py + 0.02, x + px + 0.02, y + py - 0.08, x + px + 0.035, y + py + 0.02], '#9aa0a8');
-    sP(g, [x + 0.12, y - 0.52, x + 0.3, y - 0.54, x + 0.36, y - 0.42, x + 0.16, y - 0.39], iron);
-    fL(g, x + 0.16, y - 0.49, x + 0.32, y - 0.5, 0.012, 'rgba(255,255,255,.25)');
-    const hx = x + 0.1, hy = y - 0.68;
-    sQ(g, hx - 0.05, hy - 0.06, hx - 0.3, hy - 0.2, hx - 0.2, hy + 0.07, 0.066, horn);
-    sO(g, hx, hy, 0.12, 0.105, dark);
-    sQ(g, hx + 0.05, hy - 0.07, hx + 0.32, hy - 0.22, hx + 0.25, hy + 0.05, 0.066, horn);
-    if (k.det) for (let i = 1; i < 6; i++) { const a = i / 6, u = 1 - a, px = u * u * (hx + 0.05) + 2 * u * a * (hx + 0.32) + a * a * (hx + 0.25), py = u * u * (hy - 0.07) + 2 * u * a * (hy - 0.22) + a * a * (hy + 0.05); fC(g, px, py, 0.012, 'rgba(150,120,80,.55)'); }
-    fP(g, [hx - 0.06, hy - 0.04, hx + 0.12, hy - 0.06, hx + 0.12, hy - 0.025, hx - 0.05, hy - 0.01], c('#3e0f18'));
-    fEye(g, hx + 0.02, hy - 0.015, 0.019, '#ffb431', 'rgba(255,150,40,.5)'); fEye(g, hx + 0.085, hy - 0.022, 0.019, '#ffb431', 'rgba(255,150,40,.5)');
-    fA(g, hx + 0.09, hy + 0.045, 0.025, 0.2, Math.PI - 0.2, 0.012, '#e8c25a');
-    fP(g, [hx - 0.02, hy + 0.06, hx + 0.0, hy + 0.0, hx + 0.02, hy + 0.06], '#fff4e0'); fP(g, [hx + 0.1, hy + 0.05, hx + 0.12, hy - 0.01, hx + 0.135, hy + 0.05], '#fff4e0');
+  // a hunched brute built like an ape: knuckles on the ground, a hide full of scars and stitches, a spiked iron
+  // pauldron on a leather strap, great curled ram's horns, tusks, a second mouth in its belly, shackles on its wrists
+  brute: { m: 0.8, box: [-0.42, -0.88, 0.57, 0.05], shadow: [0.38, 0.1], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, sw = Math.sin(ph * 0.8), cw = Math.cos(ph * 0.8), x = a * 0.04, y = -Math.abs(sw) * 0.03;
+    const hide = c('#8e2c3a'), dark = c('#5a1824'), belly = c('#c0656b'), horn = c('#e6d3a8'), hornD = c('#a08a64'), iron = c('#666c78'), leather = c('#5e3b22'), hoof = c('#2a1416'), nail = c('#d9c7a0');
+    const leg = s => {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.04, dx = s < 0 ? -0.13 : 0.08, fx = x + dx + 0.015 + q * 0.07;
+      part(g, tube([x + dx, y - 0.26, 0.088, x + dx + 0.045 + q * 0.03, y - 0.15, 0.07, x + dx - 0.005 + q * 0.06, -0.07 - lift, 0.05, fx, -0.035 - lift, 0.046], 4), s < 0 ? dark : hide);
+      part(g, [fx - 0.06, -lift - 0.04, fx + 0.05, -lift - 0.048, fx + 0.078, -lift - 0.002, fx + 0.014, -lift, fx + 0.006, -lift - 0.02, fx - 0.002, -lift, fx - 0.065, -lift - 0.002], hoof, true);
+    };
+    // the far arm, walking on its knuckles, the shackle's chain trailing
+    part(g, tube([x - 0.14, y - 0.56, 0.075, x - 0.27, y - 0.36, 0.06, x - 0.3, y - 0.2, 0.062, x - 0.305, y - 0.14, 0.05], 4), dark);
+    const F0 = blob([x - 0.375, y - 0.12, x - 0.3, y - 0.165, x - 0.235, y - 0.13, x - 0.235, y - 0.04, x - 0.29, y - 0.008, x - 0.37, y - 0.035]);
+    part(g, F0, dark);
+    strokes(g, [x - 0.29, y - 0.15, x - 0.27, y - 0.09, x - 0.25, y - 0.03, x - 0.33, y - 0.14, x - 0.31, y - 0.08, x - 0.3, y - 0.02], 0.008, 'rgba(20,4,8,.55)');
+    part(g, tube([x - 0.36, y - 0.205, 0.022, x - 0.245, y - 0.215, 0.022]), iron, true);
+    strokes(g, [x - 0.36, y - 0.19, x - 0.39, y - 0.17, x - 0.385, y - 0.14, x - 0.385, y - 0.14, x - 0.4, y - 0.11, x - 0.39, y - 0.08, x - 0.39, y - 0.08, x - 0.41, y - 0.05, x - 0.395, y - 0.02], 0.012, c('#7d848f'));
+    leg(-1);
+    // the body: a great hump of muscle
+    const T = blob([x - 0.2, y - 0.24, x - 0.27, y - 0.38, x - 0.245, y - 0.56, x - 0.12, y - 0.69, x + 0.02, y - 0.72, x + 0.14, y - 0.66, x + 0.22, y - 0.54, x + 0.25, y - 0.4, x + 0.21, y - 0.27, x + 0.08, y - 0.18, x - 0.08, y - 0.18]);
+    part(g, T, hide);
+    const mo = 0.03 + Math.abs(Math.sin(ph * 1.6)) * 0.03 + a * 0.03;
+    inside(g, T, () => {
+      g.globalAlpha = 0.8; ell(g, x + 0.08, y - 0.32, 0.16, 0.14, belly); g.globalAlpha = 1;
+      // muscles, old scars sewn shut
+      strokes(g, [x - 0.02, y - 0.48, x + 0.1, y - 0.42, x + 0.23, y - 0.47, x - 0.21, y - 0.5, x - 0.15, y - 0.44, x - 0.08, y - 0.5, x - 0.2, y - 0.36, x - 0.14, y - 0.32, x - 0.16, y - 0.26, x - 0.1, y - 0.66, x - 0.04, y - 0.6, x + 0.02, y - 0.66], 0.012, 'rgba(60,8,20,.45)');
+      strokes(g, [x - 0.2, y - 0.6, x - 0.12, y - 0.56, x - 0.04, y - 0.6, x + 0.12, y - 0.3, x + 0.18, y - 0.27, x + 0.22, y - 0.32], 0.012, 'rgba(240,170,170,.55)');
+      strokes(g, [x - 0.18, y - 0.6, x - 0.175, y - 0.585, x - 0.17, y - 0.565, x - 0.15, y - 0.59, x - 0.145, y - 0.575, x - 0.14, y - 0.555, x - 0.12, y - 0.585, x - 0.12, y - 0.57, x - 0.115, y - 0.55, x - 0.09, y - 0.59, x - 0.09, y - 0.575, x - 0.085, y - 0.56, x - 0.06, y - 0.6, x - 0.06, y - 0.585, x - 0.055, y - 0.57], 0.006, 'rgba(40,20,20,.7)');
+      // the mouth in its belly
+      fG(g, x + 0.08, y - 0.31, 0.14, 'rgba(255,110,40,.5)');
+      ell(g, x + 0.08, y - 0.31, 0.115, mo + 0.035, c('#6a1a26'));
+      hotP(g, blob([x - 0.02, y - 0.31, x + 0.08, y - 0.31 - mo, x + 0.18, y - 0.31, x + 0.08, y - 0.31 + mo]), x + 0.08, y - 0.3, 0.1, '#ffd36a', '#ff5a1a', '#3a0508');
+      fangs(g, x - 0.005, x + 0.165, y - 0.31 - mo * 0.7, 6, 0.024, '#fff4e0');
+      fangs(g, x + 0.01, x + 0.15, y - 0.31 + mo * 0.75, 5, -0.02, '#fff4e0');
+      // a leather strap across it, studded, with a buckle
+      g.lineCap = 'round'; line(g, x + 0.14, y - 0.66, x - 0.25, y - 0.3, 0.055, leather); g.lineCap = 'butt';
+      strokes(g, [x + 0.15, y - 0.635, x - 0.05, y - 0.45, x - 0.25, y - 0.27, x + 0.125, y - 0.685, x - 0.075, y - 0.495, x - 0.26, y - 0.33], 0.006, 'rgba(25,12,6,.7)');
+      dots(g, [x + 0.08, y - 0.605, 0.008, x + 0.02, y - 0.55, 0.008, x - 0.16, y - 0.385, 0.008, x - 0.21, y - 0.335, 0.008], '#c9ced6');
+      poly(g, [x - 0.1, y - 0.5, x - 0.04, y - 0.53, x - 0.01, y - 0.47, x - 0.07, y - 0.44], '#8e959f');
+      poly(g, [x - 0.085, y - 0.495, x - 0.045, y - 0.513, x - 0.025, y - 0.475, x - 0.065, y - 0.457], leather);
+    });
+    leg(1);
+    // the near arm, its huge fist raised when it strikes
+    const fx = x + 0.355 + a * 0.04, fy = y - 0.1 - a * 0.46;
+    part(g, tube([x + 0.05, y - 0.57, 0.088, x + 0.15, y - 0.52, 0.08, x + 0.245 + a * 0.03, y - 0.44 - a * 0.12, 0.058, x + 0.305 + a * 0.04, y - 0.31 - a * 0.3, 0.076, fx - 0.01, fy - 0.08, 0.056], 4), hide);
+    strokes(g, [x + 0.1, y - 0.6, x + 0.17, y - 0.56, x + 0.22, y - 0.48, x + 0.27 + a * 0.04, y - 0.36 - a * 0.25, x + 0.3 + a * 0.04, y - 0.28 - a * 0.3, x + 0.32 + a * 0.04, y - 0.2 - a * 0.36], 0.01, 'rgba(50,6,16,.45)');
+    const F1 = blob([fx - 0.075, fy - 0.055, fx - 0.0, fy - 0.09, fx + 0.075, fy - 0.055, fx + 0.09, fy + 0.03, fx + 0.025, fy + 0.075, fx - 0.065, fy + 0.05]);
+    part(g, F1, hide);
+    inside(g, F1, () => strokes(g, [fx + 0.0, fy - 0.08, fx + 0.03, fy - 0.01, fx + 0.06, fy + 0.06, fx + 0.04, fy - 0.075, fx + 0.065, fy - 0.01, fx + 0.085, fy + 0.04, fx - 0.04, fy - 0.07, fx - 0.01, fy - 0.0, fx + 0.02, fy + 0.07], 0.009, 'rgba(40,6,14,.5)'));
+    dots(g, [fx + 0.03, fy + 0.07, 0.012, fx + 0.065, fy + 0.055, 0.011, fx + 0.083, fy + 0.025, 0.01], nail);
+    part(g, tube([fx - 0.07, fy - 0.105, 0.026, fx + 0.065, fy - 0.12, 0.026]), iron, true);
+    strokes(g, [fx - 0.06, fy - 0.08, fx - 0.09, fy - 0.05, fx - 0.08, fy - 0.02, fx - 0.08, fy - 0.02, fx - 0.1, fy + 0.01, fx - 0.085, fy + 0.04], 0.012, c('#7d848f'));
+    // the spiked iron pauldron on that shoulder
+    for (const [bx, by, sx, sy] of [[-0.06, -0.63, -0.15, -0.73], [0.01, -0.66, -0.04, -0.8], [0.08, -0.65, 0.07, -0.77]]) part(g, hornP(x + bx, y + by, x + (bx + sx) / 2 - 0.012, y + (by + sy) / 2, x + sx, y + sy, 0.026, 0.003, 4), c('#9aa0aa'), true);
+    const Pd = blob([x - 0.1, y - 0.57, x - 0.06, y - 0.65, x + 0.04, y - 0.68, x + 0.13, y - 0.63, x + 0.15, y - 0.53, x + 0.04, y - 0.49, x - 0.07, y - 0.5]);
+    part(g, Pd, iron);
+    strokes(g, [x - 0.07, y - 0.56, x + 0.03, y - 0.6, x + 0.14, y - 0.56], 0.01, 'rgba(20,20,28,.5)');
+    dots(g, [x - 0.06, y - 0.525, 0.009, x + 0.01, y - 0.51, 0.009, x + 0.08, y - 0.515, 0.009, x - 0.03, y - 0.625, 0.008, x + 0.06, y - 0.64, 0.008], '#c9ced6');
+    // the head, thrust forward and low
+    const hx = x + 0.24 + a * 0.03, hy = y - 0.6, jo = a * 0.03;
+    const ram = (ox, oy, col) => {
+      const S = crPts([hx + ox + 0.0, hy + oy - 0.08, 0.044, hx + ox - 0.1, hy + oy - 0.15, 0.039, hx + ox - 0.2, hy + oy - 0.08, 0.033, hx + ox - 0.2, hy + oy + 0.03, 0.026, hx + ox - 0.125, hy + oy + 0.075, 0.019, hx + ox - 0.07, hy + oy + 0.025, 0.012, hx + ox - 0.1, hy + oy - 0.02, 0.006], 3, false, 4);
+      part(g, tubeP(S), col);
+      rings(g, S, 2, 0.007, hornD);
+    };
+    ram(0.08, -0.025, hornD);
+    const H = blob([hx - 0.1, hy + 0.03, hx - 0.09, hy - 0.06, hx - 0.01, hy - 0.1, hx + 0.08, hy - 0.088, hx + 0.13, hy - 0.04, hx + 0.155, hy + 0.01, hx + 0.13, hy + 0.05, hx + 0.04, hy + 0.07, hx - 0.05, hy + 0.07]);
+    part(g, H, hide);
+    inside(g, H, () => {
+      ell(g, hx + 0.08, hy - 0.015, 0.075, 0.035, 'rgba(20,0,6,.55)');
+      strokes(g, [hx - 0.05, hy - 0.06, hx - 0.0, hy - 0.03, hx + 0.03, hy + 0.03, hx + 0.09, hy + 0.02, hx + 0.12, hy + 0.035, hx + 0.13, hy + 0.0], 0.008, 'rgba(240,170,170,.5)');
+      dots(g, [hx + 0.145, hy + 0.02, 0.009, hx + 0.125, hy + 0.024, 0.008], '#1a0206');
+    });
+    fEye(g, hx + 0.06, hy - 0.018, 0.016, '#ffb431', 'rgba(255,150,40,.5)'); fEye(g, hx + 0.115, hy - 0.012, 0.013, '#ffb431', 'rgba(255,150,40,.5)');
+    part(g, [hx - 0.01, hy - 0.05, hx + 0.07, hy - 0.082, hx + 0.158, hy - 0.04, hx + 0.152, hy - 0.022, hx + 0.08, hy - 0.04, hx + 0.0, hy - 0.025], dark, true);
+    fA(g, hx + 0.138, hy + 0.045, 0.022, -0.4, Math.PI * 0.85, 0.01, '#e8c25a');
+    const J = blob([hx - 0.03, hy + 0.035 + jo, hx + 0.1, hy + 0.04 + jo, hx + 0.168, hy + 0.06 + jo, hx + 0.158, hy + 0.11 + jo, hx + 0.07, hy + 0.13 + jo, hx - 0.025, hy + 0.1 + jo]);
+    part(g, J, dark);
+    fangs(g, hx + 0.1, hx + 0.15, hy + 0.06 + jo, 2, -0.018, '#fff4e0');
+    part(g, hornP(hx + 0.07, hy + 0.07 + jo, hx + 0.08, hy + 0.0, hx + 0.05, hy - 0.035, 0.017, 0.003, 5), horn, true);
+    part(g, hornP(hx + 0.15, hy + 0.07 + jo, hx + 0.175, hy + 0.01, hx + 0.155, hy - 0.035, 0.018, 0.003, 5), horn, true);
+    ram(0, 0, horn);
   } },
-  // a gargoyle torn off a temple roof: wings and beak of grey stone, cracks glowing with runes, and the broken
-  // stump of its plinth still swinging under it on a chain
-  gargoyle: { m: 0.7, box: [-0.51, -0.93, 0.51, -0.06], shadow: [0.18, 0.05, 0.22], draw(g, k) {
+  // a gargoyle torn off a temple roof: wings and a grotesque head of carved grey stone, moss in its cracks, runes
+  // glowing in the splits across its chest, and the broken stump of its plinth still swinging under it on a chain
+  gargoyle: { m: 0.7, box: [-0.53, -0.96, 0.53, -0.04], shadow: [0.18, 0.05, 0.22], draw(g, k) {
     const { c, t, ph } = k, y = -(0.44 + Math.sin(ph * 0.7) * 0.05), flap = Math.sin(ph * 2.1);
-    const stone = c('#8e92a8'), dark = c('#5d6077'), wing = c('#6c6f88'), plinth = c('#a9abba');
-    const sw = Math.sin(ph * 1.4) * 0.03;
-    fL(g, -0.02, y + 0.06, -0.03 + sw, y + 0.2, 0.012, '#3e3e46');
-    sP(g, [-0.11 + sw, y + 0.2, 0.05 + sw, y + 0.19, 0.06 + sw, y + 0.28, -0.1 + sw, y + 0.29], plinth);
-    fL(g, -0.06 + sw, y + 0.2, -0.03 + sw, y + 0.25, 0.01, 'rgba(40,40,50,.6)'); fL(g, -0.11 + sw, y + 0.235, 0.06 + sw, y + 0.235, 0.01, 'rgba(40,40,50,.35)');
+    const stone = c('#8e92a8'), dark = c('#5d6077'), wing = c('#787c95'), plinth = c('#a9abba'), carve = c('#c2c5d4'), claw = c('#3c3e4c');
+    const moss = 'rgba(104,146,72,.85)', rune = '#7ef0ff', sw = Math.sin(ph * 1.4) * 0.03;
+    // the chain and the plinth
+    if (!INK) { g.beginPath(); for (let i = 0; i < 4; i++) { const cx = -0.02 + sw * (i + 1) / 4, cy = y + 0.08 + i * 0.03; g.moveTo(cx + (i % 2 ? 0.005 : 0.011), cy); g.ellipse(cx, cy, i % 2 ? 0.005 : 0.011, 0.018, 0, 0, TAU); } g.lineWidth = 0.007; g.strokeStyle = '#3e3e46'; g.stroke(); }
+    const Pl = [-0.12 + sw, y + 0.2, 0.065 + sw, y + 0.19, 0.075 + sw, y + 0.235, 0.05 + sw, y + 0.3, 0.02 + sw, y + 0.275, -0.02 + sw, y + 0.31, -0.06 + sw, y + 0.28, -0.11 + sw, y + 0.295];
+    part(g, Pl, plinth);
+    strokes(g, [-0.12 + sw, y + 0.215, -0.03 + sw, y + 0.21, 0.07 + sw, y + 0.21, -0.05 + sw, y + 0.22, -0.04 + sw, y + 0.25, -0.02 + sw, y + 0.27], 0.006, 'rgba(40,40,50,.5)');
+    // the wings: carved stone with grooves, the far one darker
     for (const s of [-1, 1]) {
-      const tip = flap * 0.16;
-      sP(g, [s * 0.06, y - 0.06, s * 0.47, y - 0.26 - tip, s * 0.41, y - 0.07 - tip * 0.4, s * 0.34, y - 0.1 - tip * 0.25, s * 0.29, y - 0.01, s * 0.21, y - 0.05, s * 0.15, y + 0.05], s > 0 ? wing : dark);
-      fL(g, s * 0.07, y - 0.05, s * 0.46, y - 0.25 - tip, 0.018, stone);
-      fL(g, s * 0.25, y - 0.14 - tip * 0.5, s * 0.33, y - 0.09 - tip * 0.25, 0.01, 'rgba(30,30,40,.5)');
+      const tip = flap * 0.16, wx = s * 0.27, wy = y - 0.3 - tip * 0.6;
+      const P = wingM(g, s * 0.06, y - 0.08, wx, wy, [s * 0.5, y - 0.27 - tip, s * 0.48, y - 0.13 - tip * 0.5, s * 0.38, y - 0.03 - tip * 0.2, s * 0.25, y + 0.03], s * 0.12, y + 0.05, s > 0 ? wing : dark, carve, 0.013, 0.32);
+      inside(g, P, () => {
+        strokes(g, [s * 0.15, y - 0.08, s * 0.25, y - 0.15, s * 0.35, y - 0.2 - tip * 0.6, s * 0.15, y - 0.02, s * 0.25, y - 0.07, s * 0.36, y - 0.1 - tip * 0.4], 0.006, 'rgba(30,30,44,.45)');
+        if (s > 0) { g.globalAlpha = 0.8; ell(g, s * 0.2, y - 0.17 - tip * 0.3, 0.05, 0.02, moss); g.globalAlpha = 1; }
+      });
     }
-    sO(g, -0.08, y + 0.11, 0.055, 0.055, dark); sO(g, 0.08, y + 0.11, 0.055, 0.055, dark);
-    sO(g, 0, y, 0.15, 0.16, stone);
-    fP(g, [-0.11, y + 0.13, -0.08, y + 0.17, -0.06, y + 0.13], '#d9d4e4'); fP(g, [0.06, y + 0.13, 0.08, y + 0.17, 0.11, y + 0.13], '#d9d4e4');
-    fG(g, -0.01, y, 0.14, 'rgba(110,230,255,.4)');
-    fL(g, -0.06, y - 0.08, 0.0, y - 0.01, 0.014, '#7ef0ff'); fL(g, 0.0, y - 0.01, -0.04, y + 0.07, 0.014, '#7ef0ff'); fL(g, 0.0, y - 0.01, 0.06, y + 0.03, 0.012, '#7ef0ff');
-    const hx = 0.06, hy = y - 0.19;
-    sQ(g, hx - 0.02, hy - 0.07, hx - 0.08, hy - 0.17, hx - 0.2, hy - 0.2, 0.036, '#d7d2e2');
-    sO(g, hx, hy, 0.11, 0.1, stone);
-    sP(g, [hx + 0.07, hy - 0.04, hx + 0.22, hy + 0.035, hx + 0.07, hy + 0.065], dark);
-    fEye(g, hx + 0.045, hy - 0.02, 0.022, '#7ef0ff', 'rgba(110,230,255,.6)');
-    if (k.det) { fE(g, hx - 0.04, hy - 0.06, 0.04, 0.02, 'rgba(110,150,80,.8)'); fE(g, -0.08, y - 0.1, 0.04, 0.025, 'rgba(110,150,80,.7)'); fL(g, hx - 0.05, hy + 0.02, hx, hy + 0.05, 0.008, 'rgba(40,40,50,.5)'); }
-  } },
-  // a warlock with no feet: a tall hood, a white mask with a third eye, a violet orb in its claw, runes circling it
-  warlock: { m: 0.6, box: [-0.38, -0.94, 0.36, 0.05], shadow: [0.16, 0.05], draw(g, k) {
-    const { c, t, ph } = k, x = k.atk * 0.04, y = -0.1 - Math.sin(ph * 0.6) * 0.025;
-    const robe = c('#4d2b7d'), robe2 = c('#6e41b0'), skin = '#d9c8ea';
-    const hem = [];
-    for (let i = 0; i <= 8; i++) hem.push(x - 0.17 + i * 0.0425, y + (i % 2 ? -0.01 : 0.07 + Math.sin(t * 5 + i * 1.7) * 0.02));
-    sS(g, p => { p.moveTo(x - 0.1, y - 0.42); p.quadraticCurveTo(x - 0.2, y - 0.2, hem[0], hem[1]); for (let i = 2; i < hem.length; i += 2) p.lineTo(hem[i], hem[i + 1]); p.quadraticCurveTo(x + 0.2, y - 0.2, x + 0.1, y - 0.42); p.closePath(); }, robe);
-    fP(g, [x - 0.02, y - 0.4, x + 0.07, y - 0.4, x + 0.09, y + 0.0, x - 0.04, y + 0.0], robe2);
-    for (let i = 0; i < 3; i++) fL(g, x - 0.12 + i * 0.1, y + 0.005, x - 0.1 + i * 0.1, y - 0.03, 0.012, '#d9a8ff');
-    // the far arm raised with the orb
-    sQ(g, x - 0.06, y - 0.36, x - 0.2, y - 0.4, x - 0.2, y - 0.52, 0.06, robe);
-    sO(g, x - 0.2, y - 0.54, 0.026, 0.026, skin);
-    const pulse = 0.5 + Math.sin(t * 5) * 0.15;
-    fG(g, x - 0.2, y - 0.63, 0.17, `rgba(255,90,230,${pulse})`);
-    sO(g, x - 0.2, y - 0.63, 0.048, 0.048, '#ff8ae8'); fC(g, x - 0.21, y - 0.64, 0.02, '#fff0fc');
-    // the near arm reaching with claws
-    sQ(g, x + 0.06, y - 0.36, x + 0.2, y - 0.34, x + 0.22, y - 0.22, 0.06, robe);
-    for (const d of [-0.025, 0, 0.025]) sL(g, x + 0.22 + d, y - 0.21, x + 0.24 + d * 1.4, y - 0.15, 0.012, skin);
-    // the hood, its tip bent forward
-    sS(g, p => { p.moveTo(x - 0.11, y - 0.37); p.quadraticCurveTo(x - 0.1, y - 0.62, x + 0.02, y - 0.75); p.quadraticCurveTo(x + 0.09, y - 0.81, x + 0.16, y - 0.72); p.quadraticCurveTo(x + 0.08, y - 0.71, x + 0.08, y - 0.62); p.quadraticCurveTo(x + 0.14, y - 0.48, x + 0.12, y - 0.37); p.closePath(); }, robe);
-    fE(g, x + 0.03, y - 0.5, 0.074, 0.09, '#0d0618');
-    fE(g, x + 0.04, y - 0.5, 0.05, 0.068, '#f1e9f6');
-    fP(g, [x + 0.005, y - 0.515, x + 0.04, y - 0.5, x + 0.008, y - 0.495], '#b04aff'); fP(g, [x + 0.075, y - 0.515, x + 0.045, y - 0.5, x + 0.073, y - 0.495], '#b04aff');
-    fEye(g, x + 0.04, y - 0.548, 0.012, '#ff5ae0', 'rgba(255,90,224,.6)');
-    fL(g, x + 0.025, y - 0.462, x + 0.055, y - 0.462, 0.008, '#7a6a8a');
-    if (k.det) fL(g, x + 0.06, y - 0.565, x + 0.07, y - 0.52, 0.006, 'rgba(90,60,110,.7)');
-    for (let i = 0; i < 3; i++) {
-      const a = ph * 1.2 + i * TAU / 3, ox = x + Math.cos(a) * 0.28, oy = y - 0.3 + Math.sin(a) * 0.08;
-      fG(g, ox, oy, 0.07, 'rgba(220,140,255,.55)');
-      fP(g, [ox, oy - 0.035, ox + 0.02, oy, ox, oy + 0.035, ox - 0.02, oy], '#efc6ff');
+    // the tail, curling down, an arrowhead of stone at its tip
+    const TS = crPts([-0.06, y + 0.08, 0.035, -0.14, y + 0.15, 0.026, -0.22, y + 0.14, 0.018, -0.27, y + 0.06, 0.012], 3, false, 4);
+    part(g, tubeP(TS), dark);
+    part(g, xf([0, -0.006, -0.012, -0.03, 0.055, 0, -0.012, 0.03, 0, 0.006], -0.27, y + 0.06, -1.9), dark, true);
+    // haunches and taloned feet, tucked up under it
+    for (const s of [-1, 1]) {
+      const col = s > 0 ? stone : dark;
+      part(g, tube([s * 0.08, y + 0.04, 0.06, s * 0.14, y + 0.1, 0.045, s * 0.1, y + 0.155, 0.03]), col);
+      claws(g, s * 0.1 + 0.01, y + 0.165, 1.7 - (s > 0 ? 0.4 : 0), 3, 0.045, 0.01, claw, 0.4, s > 0 ? -0.6 : 0.6);
     }
+    // the body, hunched, cracked across the chest with runes burning in the cracks
+    const B = blob([-0.11, y - 0.12, 0.0, y - 0.18, 0.115, y - 0.13, 0.15, y - 0.01, 0.105, y + 0.1, 0.0, y + 0.13, -0.11, y + 0.1, -0.145, y - 0.0]);
+    part(g, B, stone);
+    inside(g, B, () => {
+      strokes(g, [-0.08, y - 0.08, 0.0, y - 0.05, 0.08, y - 0.08, -0.07, y + 0.02, 0.0, y + 0.05, 0.07, y + 0.02], 0.009, 'rgba(40,40,56,.35)');
+      fG(g, -0.01, y - 0.0, 0.14, 'rgba(110,230,255,.45)');
+      strokes(g, [-0.06, y - 0.1, -0.03, y - 0.05, 0.0, y - 0.01, 0.0, y - 0.01, -0.025, y + 0.04, -0.04, y + 0.08, 0.0, y - 0.01, 0.03, y + 0.0, 0.065, y + 0.03], 0.012, rune);
+      strokes(g, [-0.06, y - 0.1, -0.03, y - 0.05, 0.0, y - 0.01], 0.004, '#e8ffff');
+      g.globalAlpha = 0.85; ell(g, -0.1, y - 0.07, 0.04, 0.022, moss); ell(g, 0.09, y + 0.07, 0.03, 0.015, moss); g.globalAlpha = 1;
+    });
+    // arms hanging in front, long fingers ending in talons
+    for (const s of [-1, 1]) {
+      const col = s > 0 ? stone : dark, ex = s * 0.15, hx = s * 0.1 + 0.02;
+      part(g, tube([s * 0.1, y - 0.1, 0.042, ex, y - 0.01, 0.032, hx, y + 0.06, 0.026], 4), col);
+      claws(g, hx, y + 0.07, 1.6, 3, 0.04, 0.009, claw, 0.45, -0.3);
+    }
+    // the head, turned to see where it flies: swept horns, a pointed ear, a hooked muzzle full of fangs
+    const hx = 0.07, hy = y - 0.21, jo = 0.015 + Math.max(0, Math.sin(ph * 1.4)) * 0.015;
+    part(g, hornP(hx + 0.03, hy - 0.07, hx + 0.03, hy - 0.17, hx - 0.06, hy - 0.22, 0.022, 0.003), dark);
+    part(g, [hx - 0.05, hy - 0.05, hx - 0.17, hy - 0.11, hx - 0.07, hy + 0.0], stone);
+    part(g, [hx + 0.02, hy + 0.04, hx + 0.18, hy + 0.06 + jo, hx + 0.16, hy + 0.085 + jo, hx + 0.04, hy + 0.08], dark);
+    fangs(g, hx + 0.08, hx + 0.17, hy + 0.06 + jo, 3, -0.018, '#e4e0ee');
+    const H = blob([hx - 0.1, hy + 0.0, hx - 0.06, hy - 0.08, hx + 0.03, hy - 0.1, hx + 0.1, hy - 0.06, hx + 0.215, hy + 0.0, hx + 0.2, hy + 0.05, hx + 0.12, hy + 0.045, hx + 0.03, hy + 0.07, hx - 0.07, hy + 0.06]);
+    part(g, H, stone);
+    inside(g, H, () => {
+      ell(g, hx + 0.05, hy - 0.02, 0.042, 0.03, 'rgba(20,30,50,.55)');
+      strokes(g, [hx - 0.06, hy - 0.04, hx - 0.02, hy - 0.02, hx + 0.0, hy + 0.03, hx + 0.12, hy + 0.0, hx + 0.16, hy + 0.01, hx + 0.2, hy + 0.0], 0.006, 'rgba(40,40,56,.5)');
+      g.globalAlpha = 0.85; ell(g, hx - 0.04, hy - 0.06, 0.04, 0.02, moss); g.globalAlpha = 1;
+      dots(g, [hx + 0.19, hy + 0.012, 0.008], '#2a2c38');
+    });
+    part(g, [hx + 0.0, hy - 0.05, hx + 0.08, hy - 0.07, hx + 0.13, hy - 0.04, hx + 0.08, hy - 0.045, hx + 0.02, hy - 0.025], dark, true);
+    fEye(g, hx + 0.055, hy - 0.022, 0.018, rune, 'rgba(110,230,255,.6)');
+    fangs(g, hx + 0.1, hx + 0.2, hy + 0.045, 3, 0.022, '#e4e0ee');
+    const HS = qS(hx - 0.01, hy - 0.07, hx - 0.03, hy - 0.18, hx - 0.15, hy - 0.22, 0.026, 0.003);
+    part(g, tubeP(HS), carve);
+    rings(g, HS, 1, 0.005, 'rgba(60,60,80,.6)');
   } },
-  // a tower shield walking on its own: an iron face with burning eyes and a fanged mouth, horns on its corners,
-  // a clawed hand holding a spear
-  shield: { m: 0.9, box: [-0.35, -1.1, 0.35, 0.05], shadow: [0.27, 0.08], draw(g, k) {
-    const { c, t, ph } = k, sw = Math.sin(ph * 0.9), x = k.atk * 0.05, y = -Math.abs(sw) * 0.03, l = sw * 0.05;
-    const iron = c('#555366'), iron2 = c('#6d6b80'), dark = c('#2c2a34'), bronze = '#c8924e';
-    sL(g, x - 0.08, y - 0.2, x - 0.09 + l, -0.04, 0.075, dark); sL(g, x + 0.08, y - 0.2, x + 0.09 - l, -0.04, 0.075, dark);
-    sE(g, x - 0.075 + l, -0.025, 0.055, 0.028, dark); sE(g, x + 0.105 - l, -0.025, 0.055, 0.028, dark);
-    sL(g, x + 0.24, y + 0.0, x + 0.24, y - 0.92, 0.024, '#6a4a2a');
-    sP(g, [x + 0.24, y - 1.03, x + 0.275, y - 0.93, x + 0.24, y - 0.89, x + 0.205, y - 0.93], '#d0d6dc');
-    const fl = Math.sin(t * 6 + ph) * 0.02;
-    fP(g, [x + 0.235, y - 0.88, x + 0.08, y - 0.84 + fl, x + 0.12, y - 0.81, x + 0.07, y - 0.78 - fl, x + 0.235, y - 0.79], '#b0303a');
-    const top = y - 0.8;
-    const body = p => { p.moveTo(x - 0.22, top + 0.08); p.quadraticCurveTo(x, top - 0.06, x + 0.22, top + 0.08); p.lineTo(x + 0.22, y - 0.32); p.quadraticCurveTo(x + 0.2, y - 0.16, x, y - 0.08); p.quadraticCurveTo(x - 0.2, y - 0.16, x - 0.22, y - 0.32); p.closePath(); };
-    sQ(g, x - 0.18, top + 0.06, x - 0.33, top - 0.06, x - 0.27, top - 0.21, 0.045, '#e4d4b2');
-    sQ(g, x + 0.18, top + 0.06, x + 0.33, top - 0.06, x + 0.27, top - 0.21, 0.045, '#e4d4b2');
-    sS(g, body, iron);
+  // a warlock with no feet: a tattered robe with runes sewn down its front, a hood over a cracked white mask with a
+  // third eye, long pale clawed fingers, a violet orb with a storm inside it, runes circling it
+  warlock: { m: 0.6, box: [-0.39, -0.96, 0.43, 0.03], shadow: [0.16, 0.05], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, x = a * 0.04, y = -0.1 - Math.sin(ph * 0.6) * 0.025;
+    const robe = c('#4d2b7d'), robe2 = c('#6e41b0'), dark = c('#2a1446'), skin = c('#d9c8ea'), mask = c('#efe7f4'), gold = c('#d8b25a');
+    // the far arm, raised, with the orb
+    part(g, tube([x - 0.05, y - 0.37, 0.034, x - 0.17, y - 0.4, 0.04, x - 0.2, y - 0.5, 0.055], 4), dark);
+    for (const d of [-0.025, 0, 0.025]) part(g, hornP(x - 0.2 + d, y - 0.53, x - 0.2 + d * 1.5, y - 0.57, x - 0.2 + d * 2, y - 0.6, 0.008, 0.002, 4), skin, true);
+    const pulse = 0.5 + Math.sin(t * 5) * 0.15, ox = x - 0.2, oy = y - 0.645;
+    fG(g, ox, oy, 0.18, `rgba(255,90,230,${pulse})`);
+    part(g, blob([ox - 0.05, oy, ox, oy - 0.05, ox + 0.05, oy, ox, oy + 0.05]), '#d870f0');
     if (!INK) {
-      fS(g, p => { p.moveTo(x - 0.2, top + 0.09); p.quadraticCurveTo(x, top - 0.04, x + 0.2, top + 0.09); p.lineTo(x + 0.2, top + 0.24); p.lineTo(x - 0.2, top + 0.24); p.closePath(); }, iron2);
-      g.beginPath(); body(g); g.lineWidth = 0.026; g.strokeStyle = bronze; g.stroke();
+      strokes(g, [ox - 0.03, oy + 0.02, ox - 0.01, oy - 0.03, ox + 0.025, oy - 0.01, ox + 0.025, oy - 0.01, ox + 0.01, oy + 0.03, ox - 0.02, oy + 0.0], 0.006, 'rgba(255,230,255,.8)');
+      circ(g, ox - 0.015, oy - 0.018, 0.012, '#fff0fc');
+    }
+    // the robe: wider to the hem, which frays into strips that drift
+    const hem = [];
+    for (let i = 0; i <= 8; i++) hem.push(x - 0.18 + i * 0.045, y + (i % 2 ? -0.005 : 0.07 + Math.sin(t * 5 + i * 1.7) * 0.02));
+    const R = qPath([x - 0.1, y - 0.43, x - 0.21, y - 0.2, hem[0], hem[1]]).concat(hem.slice(2), qPath([hem[16], hem[17], x + 0.2, y - 0.2, x + 0.1, y - 0.43]).slice(2));
+    part(g, R, robe);
+    inside(g, R, () => {
+      poly(g, [x - 0.02, y - 0.42, x + 0.07, y - 0.42, x + 0.1, y + 0.05, x - 0.05, y + 0.05], robe2);
+      strokes(g, [x - 0.14, y - 0.3, x - 0.16, y - 0.15, x - 0.13, y + 0.04, x - 0.08, y - 0.34, x - 0.1, y - 0.15, x - 0.08, y + 0.04, x + 0.13, y - 0.3, x + 0.15, y - 0.15, x + 0.13, y + 0.04], 0.012, 'rgba(20,6,40,.35)');
+      // runes sewn down the front, a sash with a talisman
+      strokes(g, [x + 0.01, y - 0.3, x + 0.025, y - 0.28, x + 0.04, y - 0.3, x + 0.02, y - 0.24, x + 0.04, y - 0.22, x + 0.02, y - 0.2, x + 0.0, y - 0.15, x + 0.03, y - 0.13, x + 0.05, y - 0.15, x + 0.02, y - 0.08, x + 0.04, y - 0.06, x + 0.06, y - 0.08], 0.007, '#d9a8ff');
+      g.lineCap = 'round'; line(g, x - 0.15, y - 0.27, x + 0.16, y - 0.29, 0.03, gold); g.lineCap = 'butt';
+      strokes(g, [x - 0.15, y - 0.258, x + 0.0, y - 0.265, x + 0.16, y - 0.278], 0.004, 'rgba(80,50,10,.7)');
+    });
+    part(g, [x - 0.1, y - 0.27, x - 0.075, y - 0.27, x - 0.07, y - 0.16, x - 0.0875, y - 0.14, x - 0.105, y - 0.16], c('#f0e4c0'), true);
+    if (!INK) strokes(g, [x - 0.095, y - 0.24, x - 0.085, y - 0.22, x - 0.09, y - 0.2, x - 0.095, y - 0.19, x - 0.08, y - 0.18, x - 0.09, y - 0.17], 0.005, '#a01a2a');
+    // the near arm, reaching, a bell sleeve and a hand of long claws
+    const rx = x + 0.21 + a * 0.06, ry = y - 0.22 - a * 0.05;
+    part(g, tube([x + 0.06, y - 0.37, 0.034, x + 0.16, y - 0.35, 0.04, rx, ry, 0.058], 4), robe);
+    part(g, blob([rx - 0.015, ry + 0.0, rx + 0.02, ry - 0.02, rx + 0.035, ry + 0.02, rx + 0.0, ry + 0.035]), skin);
+    claws(g, rx + 0.01, ry + 0.02, 1.25, 4, 0.08, 0.009, skin, 0.22, -0.5);
+    // the hood, its tip bent forward, ragged at the front edge
+    const Hd = qPath([x - 0.12, y - 0.37, x - 0.11, y - 0.63, x + 0.02, y - 0.76, x + 0.09, y - 0.82, x + 0.17, y - 0.72, x + 0.08, y - 0.71, x + 0.08, y - 0.63, null, null, x + 0.11, y - 0.6, null, null, x + 0.095, y - 0.55, null, null, x + 0.13, y - 0.48, x + 0.15, y - 0.42, x + 0.12, y - 0.37]);
+    part(g, Hd, robe);
+    inside(g, Hd, () => strokes(g, [x - 0.08, y - 0.4, x - 0.08, y - 0.58, x + 0.0, y - 0.7], 0.012, 'rgba(20,6,40,.35)'));
+    fE(g, x + 0.035, y - 0.5, 0.074, 0.092, '#0d0618');
+    // the mask
+    const M = blob([x - 0.005, y - 0.555, x + 0.045, y - 0.575, x + 0.088, y - 0.54, x + 0.085, y - 0.47, x + 0.05, y - 0.425, x + 0.015, y - 0.45, x - 0.005, y - 0.5]);
+    fPart(g, M, mask);
+    if (!INK) {
+      poly(g, [x + 0.005, y - 0.51, x + 0.04, y - 0.5, x + 0.01, y - 0.492], '#b04aff'); poly(g, [x + 0.08, y - 0.51, x + 0.05, y - 0.5, x + 0.076, y - 0.492], '#b04aff');
+      fEye(g, x + 0.043, y - 0.545, 0.011, '#ff5ae0', 'rgba(255,90,224,.6)');
+      strokes(g, [x + 0.07, y - 0.565, x + 0.06, y - 0.53, x + 0.075, y - 0.5, x + 0.075, y - 0.5, x + 0.085, y - 0.49, x + 0.083, y - 0.475, x + 0.025, y - 0.462, x + 0.04, y - 0.458, x + 0.06, y - 0.462], 0.005, 'rgba(70,40,90,.75)');
+      strokes(g, [x + 0.0, y - 0.56, x + 0.015, y - 0.53, x + 0.01, y - 0.5], 0.004, 'rgba(255,255,255,.7)');
+    }
+    // runes circling it
+    for (let i = 0; i < 3; i++) {
+      const an = ph * 1.2 + i * TAU / 3, rx2 = x + Math.cos(an) * 0.28, ry2 = y - 0.3 + Math.sin(an) * 0.08;
+      fG(g, rx2, ry2, 0.07, 'rgba(220,140,255,.55)');
+      fP(g, [rx2, ry2 - 0.035, rx2 + 0.02, ry2, rx2, ry2 + 0.035, rx2 - 0.02, ry2], '#efc6ff');
+      if (!INK) strokes(g, [rx2, ry2 - 0.02, rx2 + 0.008, ry2, rx2, ry2 + 0.02], 0.005, '#9a4ad8');
+    }
+  } },
+  // a tower shield walking on its own: dented iron in a bronze rim, an embossed face with burning eyes and a fanged
+  // mouth, spikes along the top and horns on its corners, armoured legs, a clawed hand holding a spear
+  shield: { m: 0.9, box: [-0.34, -1.11, 0.42, 0.05], shadow: [0.27, 0.08], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, sw = Math.sin(ph * 0.9), cw = Math.cos(ph * 0.9), x = a * 0.05, y = -Math.abs(sw) * 0.03;
+    const iron = c('#5a5870'), iron2 = c('#757390'), dark = c('#2c2a34'), bronze = c('#c8924e'), bone = c('#e4d4b2'), wood = c('#6e4a2a'), steel = c('#d0d6dc');
+    // armoured legs: a thigh, a knee plate, a greave, a pointed boot
+    for (const s of [-1, 1]) {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.04, lx = x + s * 0.08, fx = lx + q * 0.05;
+      part(g, tube([lx, y - 0.2, 0.045, lx + q * 0.02, y - 0.12, 0.04, fx, -0.05 - lift, 0.036], 4), s < 0 ? dark : c('#3c3a48'));
+      part(g, blob([lx - 0.04 + q * 0.02, y - 0.13, lx + q * 0.02, y - 0.16, lx + 0.04 + q * 0.02, y - 0.13, lx + q * 0.02, y - 0.09]), s < 0 ? iron : iron2);
+      part(g, [fx - 0.05, -0.05 - lift, fx + 0.03, -0.055 - lift, fx + 0.09, -0.01 - lift, fx + 0.02, -lift, fx - 0.055, -lift], s < 0 ? dark : iron);
+    }
+    // the spear behind it, a pennant fluttering under the head
+    const spx = x + 0.24 + a * 0.04;
+    part(g, tube([spx, y + 0.0, 0.013, spx, y - 0.9, 0.013]), wood, true);
+    part(g, [spx, y - 1.05, spx + 0.035, y - 0.97, spx + 0.024, y - 0.9, spx, y - 0.88, spx - 0.024, y - 0.9, spx - 0.035, y - 0.97], steel);
+    if (!INK) strokes(g, [spx, y - 1.03, spx + 0.003, y - 0.96, spx, y - 0.9], 0.005, 'rgba(60,70,80,.6)');
+    const fl = Math.sin(t * 6 + ph) * 0.02;
+    fPart(g, [spx - 0.005, y - 0.875, spx - 0.15, y - 0.84 + fl, spx - 0.11, y - 0.81, spx - 0.16, y - 0.78 - fl, spx - 0.005, y - 0.79], c('#b0303a'), true);
+    // the horns on its corners
+    const top = y - 0.8;
+    for (const s of [-1, 1]) { const HS = qS(x + s * 0.18, top + 0.06, x + s * 0.33, top - 0.06, x + s * 0.27, top - 0.22, 0.03, 0.004); part(g, tubeP(HS), bone); rings(g, HS, 1, 0.006, 'rgba(120,95,60,.6)'); }
+    // spikes along the top edge
+    for (const d of [-0.12, 0, 0.12]) part(g, [x + d - 0.03, top + 0.02 - (d ? 0.0 : 0.04), x + d, top - 0.1 - (d ? 0.0 : 0.04), x + d + 0.03, top + 0.02 - (d ? 0.0 : 0.04)], steel, true);
+    // the shield itself
+    const S = qPath([x - 0.22, top + 0.08, x, top - 0.06, x + 0.22, top + 0.08, null, null, x + 0.22, y - 0.32, x + 0.2, y - 0.16, x, y - 0.08, x - 0.2, y - 0.16, x - 0.22, y - 0.32]);
+    part(g, S, iron);
+    if (!INK) {
+      inside(g, S, () => {
+        poly(g, qPath([x - 0.2, top + 0.09, x, top - 0.04, x + 0.2, top + 0.09, null, null, x + 0.2, top + 0.24, null, null, x - 0.2, top + 0.24]), iron2);
+        strokes(g, [x - 0.18, y - 0.25, x - 0.12, y - 0.3, x - 0.06, y - 0.27, x + 0.08, y - 0.2, x + 0.12, y - 0.24, x + 0.16, y - 0.22, x - 0.12, top + 0.13, x - 0.08, top + 0.17, x - 0.03, top + 0.15], 0.005, 'rgba(230,230,250,.35)');
+        g.globalAlpha = 0.6; ell(g, x + 0.12, y - 0.36, 0.03, 0.02, 'rgba(20,18,30,.6)'); ell(g, x - 0.13, y - 0.42, 0.025, 0.018, 'rgba(20,18,30,.6)'); g.globalAlpha = 1;
+      });
+      pathP(g, S); g.lineJoin = 'round'; g.lineWidth = 0.03; g.strokeStyle = bronze; g.stroke(); g.lineWidth = 0.008; g.strokeStyle = 'rgba(60,30,10,.6)'; g.stroke(); g.lineJoin = 'miter';
+      // the face: a bronze brow, eyes burning under it, a nose ridge, a fanged mouth
       const eg = 0.55 + Math.sin(t * 4 + ph) * 0.2;
       fG(g, x - 0.085, top + 0.31, 0.12, `rgba(255,110,50,${eg})`); fG(g, x + 0.085, top + 0.31, 0.12, `rgba(255,110,50,${eg})`);
-      fP(g, [x - 0.17, top + 0.2, x, top + 0.27, x + 0.17, top + 0.2, x + 0.17, top + 0.245, x, top + 0.31, x - 0.17, top + 0.245], bronze);
-      fP(g, [x - 0.15, top + 0.28, x - 0.035, top + 0.325, x - 0.13, top + 0.345], '#ff7a3a'); fP(g, [x + 0.15, top + 0.28, x + 0.035, top + 0.325, x + 0.13, top + 0.345], '#ff7a3a');
-      fP(g, [x - 0.025, top + 0.34, x + 0.025, top + 0.34, x, top + 0.41], bronze);
-      fS(g, p => { p.moveTo(x - 0.14, top + 0.44); p.quadraticCurveTo(x, top + 0.48, x + 0.14, top + 0.44); p.quadraticCurveTo(x, top + 0.6, x - 0.14, top + 0.44); }, '#1a0a0a');
-      fE(g, x, top + 0.5, 0.06, 0.025, '#ff6a2a');
-      fangs(g, x - 0.11, x + 0.11, top + 0.45, 6, 0.03, '#f0e0c0');
-      for (const [px, py] of [[-0.17, 0.12], [0.17, 0.12], [-0.17, 0.54], [0.17, 0.54]]) fC(g, x + px, top + py, 0.013, bronze);
+      part(g, [x - 0.17, top + 0.2, x, top + 0.27, x + 0.17, top + 0.2, x + 0.17, top + 0.245, x + 0.02, top + 0.31, x, top + 0.42, x - 0.02, top + 0.31, x - 0.17, top + 0.245], bronze);
+      poly(g, [x - 0.15, top + 0.28, x - 0.04, top + 0.325, x - 0.13, top + 0.345], '#ff7a3a'); poly(g, [x + 0.15, top + 0.28, x + 0.04, top + 0.325, x + 0.13, top + 0.345], '#ff7a3a');
+      poly(g, [x - 0.12, top + 0.3, x - 0.07, top + 0.32, x - 0.115, top + 0.33], '#ffe08a'); poly(g, [x + 0.12, top + 0.3, x + 0.07, top + 0.32, x + 0.115, top + 0.33], '#ffe08a');
+      const M = qPath([x - 0.14, top + 0.44, x, top + 0.48 + a * 0.03, x + 0.14, top + 0.44, x, top + 0.6 + a * 0.05, x - 0.14, top + 0.44]);
+      hotP(g, M, x, top + 0.5, 0.12, '#ffd36a', '#ff5a1a', '#2a0606');
+      fangs(g, x - 0.11, x + 0.11, top + 0.455, 6, 0.032, '#f0e0c0');
+      fangs(g, x - 0.07, x + 0.07, top + 0.545 + a * 0.04, 4, -0.025, '#f0e0c0');
+      dots(g, [x - 0.17, top + 0.12, 0.014, x + 0.17, top + 0.12, 0.014, x - 0.17, top + 0.54, 0.014, x + 0.17, top + 0.54, 0.014, x - 0.19, top + 0.33, 0.012, x + 0.19, top + 0.33, 0.012], c('#e8b872'));
+      dots(g, [x - 0.174, top + 0.115, 0.005, x + 0.166, top + 0.115, 0.005, x - 0.174, top + 0.535, 0.005, x + 0.166, top + 0.535, 0.005], 'rgba(255,255,230,.8)');
     }
-    sO(g, x + 0.235, y - 0.47, 0.042, 0.042, c('#7a2230'));
-    for (const d of [-0.02, 0.0, 0.02]) fL(g, x + 0.21, y - 0.47 + d, x + 0.26, y - 0.47 + d, 0.01, '#3a0e16');
+    // the clawed hand gripping the spear
+    part(g, blob([spx - 0.04, y - 0.49, spx + 0.0, y - 0.515, spx + 0.045, y - 0.49, spx + 0.04, y - 0.44, spx - 0.035, y - 0.44]), c('#7a2230'));
+    claws(g, spx - 0.03, y - 0.5, 0.0, 3, 0.05, 0.008, '#2a0a10', 0.35, 1.2);
   } },
-  // a golem of floating stones held together by lava: a molten heart in a cracked chest, a single burning slit for
-  // an eye, fists that float beside it
-  golem: { m: 0.7, box: [-0.52, -1.08, 0.55, 0.05], shadow: [0.38, 0.11], draw(g, k) {
-    const { c, t, ph } = k, sw = Math.sin(ph * 0.7), x = k.atk * 0.04, y = -Math.abs(sw) * 0.03, l = sw * 0.05, lava = 0.6 + Math.sin(t * 4 + ph) * 0.25;
-    const rock = c('#463a33'), rock2 = c('#62524a'), dark = c('#2d2522');
+  // a golem of stones held together by lava: faceted rocks for limbs, a molten heart in a cracked chest, a single
+  // burning slit for an eye under a brow of horns, a fist that floats beside it
+  golem: { m: 0.7, box: [-0.51, -0.97, 0.6, 0.05], shadow: [0.38, 0.11], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, sw = Math.sin(ph * 0.7), cw = Math.cos(ph * 0.7), x = a * 0.04, y = -Math.abs(sw) * 0.03, lava = 0.6 + Math.sin(t * 4 + ph) * 0.25;
+    const rock1 = c('#5a4a42'), rock2 = c('#6e5d52'), dark = c('#3a302c');
+    const strand = `rgba(255,140,40,${lava})`, hotc = '#ffb04a';
     fG(g, x, y - 0.42, 0.5, `rgba(255,110,30,${0.3 * lava})`);
-    const strand = `rgba(255,140,40,${lava})`;
-    fL(g, x - 0.12, y - 0.18, x - 0.14 + l, y - 0.1, 0.035, strand); fL(g, x + 0.12, y - 0.18, x + 0.14 - l, y - 0.1, 0.035, strand);
-    sO(g, x - 0.14 + l, y - 0.09, 0.1, 0.092, dark); sO(g, x + 0.14 - l, y - 0.09, 0.1, 0.092, dark);
-    fL(g, x - 0.22, y - 0.45, x - 0.37, y - 0.33, 0.03, strand);
-    sO(g, x - 0.38, y - 0.3, 0.1, 0.1, dark);
-    sP(g, [x - 0.28, y - 0.22, x - 0.3, y - 0.48, x - 0.14, y - 0.66, x + 0.12, y - 0.67, x + 0.3, y - 0.5, x + 0.28, y - 0.25, x + 0.08, y - 0.16, x - 0.12, y - 0.16], rock);
-    fP(g, [x - 0.26, y - 0.47, x - 0.13, y - 0.63, x + 0.1, y - 0.64, x - 0.02, y - 0.51], rock2);
-    fG(g, x + 0.02, y - 0.4, 0.22, `rgba(255,150,40,${0.65 * lava})`);
-    fP(g, [x - 0.07, y - 0.48, x + 0.07, y - 0.47, x + 0.1, y - 0.37, x, y - 0.29, x - 0.09, y - 0.37], '#ff7a22');
-    fC(g, x + 0.01, y - 0.385, 0.045, '#ffe27a'); fC(g, x + 0.0, y - 0.395, 0.02, '#fffbe0');
-    for (const [a, b, cc, d] of [[-0.07, -0.44, -0.24, -0.36], [0.08, -0.45, 0.24, -0.55], [0.06, -0.32, 0.2, -0.26], [-0.05, -0.33, -0.14, -0.2]]) fL(g, x + a, y + b, x + cc, y + d, 0.018, strand);
-    inkFlush(g); g.save(); g.translate(x + 0.1, y - 0.66); g.scale(1.25, 1.25); g.translate(-x - 0.1, -y + 0.66);
-    sP(g, [x - 0.02, y - 0.64, x + 0.0, y - 0.8, x + 0.12, y - 0.85, x + 0.21, y - 0.74, x + 0.17, y - 0.62], rock);
-    sP(g, [x + 0.0, y - 0.78, x - 0.05, y - 0.88, x + 0.06, y - 0.83], dark); sP(g, [x + 0.1, y - 0.84, x + 0.12, y - 0.95, x + 0.17, y - 0.82], dark);
-    fG(g, x + 0.12, y - 0.73, 0.12, `rgba(255,200,80,${lava * 0.7})`);
-    fL(g, x + 0.06, y - 0.735, x + 0.17, y - 0.725, 0.024, '#ffd75a');
-    inkFlush(g); g.restore();
-    const fx = x + 0.4 + k.atk * 0.05, fy = y - 0.34 + k.atk * 0.2;
-    fL(g, x + 0.24, y - 0.47, fx, fy, 0.035, strand);
-    sO(g, fx, fy, 0.11, 0.11, dark);
-    fL(g, fx - 0.04, fy - 0.06, fx + 0.02, fy + 0.02, 0.014, strand);
+    // the far arm: shoulder stone, forearm stone, fist
+    strokes(g, [x - 0.22, y - 0.5, x - 0.3, y - 0.45, x - 0.36, y - 0.36, x - 0.36, y - 0.36, x - 0.38, y - 0.3, x - 0.38, y - 0.24], 0.04, strand);
+    rock(g, x - 0.3, y - 0.47, 0.08, 0.07, 3, dark);
+    rock(g, x - 0.37, y - 0.35, 0.065, 0.07, 4, dark, 6);
+    rock(g, x - 0.38, y - 0.22, 0.095, 0.09, 5, dark, 8);
+    // legs: a thigh stone and a foot stone each
+    for (const s of [-1, 1]) {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.04, lx = x + s * 0.14 + q * 0.04;
+      strokes(g, [x + s * 0.12, y - 0.2, lx, y - 0.15, lx + q * 0.02, -0.08 - lift], 0.035, strand);
+      rock(g, lx - 0.005, y - 0.16, 0.075, 0.065, 7 + s, s < 0 ? dark : rock1, 6);
+      rock(g, lx + q * 0.02, -0.06 - lift, 0.1, 0.065, 9 + s, s < 0 ? dark : rock1, 7);
+    }
+    // the chest: one great stone split open over the heart, lava running in its cracks
+    const B = rockP(x, y - 0.44, 0.3, 0.25, 1.3, 9);
+    part(g, B, rock1, true);
+    inside(g, B, () => {
+      const [hi, , lo] = shades(rock1);
+      g.globalAlpha = 0.6; poly(g, [x - 0.02, y - 0.48, B[8], B[9], B[10], B[11], B[12], B[13], B[14], B[15]], hi); poly(g, [x - 0.02, y - 0.48, B[0], B[1], B[2], B[3], B[4], B[5]], lo); g.globalAlpha = 1;
+      g.globalAlpha = 0.5; poly(g, [x - 0.26, y - 0.47, x - 0.13, y - 0.63, x + 0.1, y - 0.64, x - 0.02, y - 0.51], rock2); g.globalAlpha = 1;
+      fG(g, x + 0.02, y - 0.4, 0.24, `rgba(255,150,40,${0.65 * lava})`);
+      strokes(g, [x - 0.07, y - 0.44, x - 0.16, y - 0.42, x - 0.26, y - 0.36, x + 0.08, y - 0.45, x + 0.16, y - 0.52, x + 0.26, y - 0.55, x + 0.06, y - 0.32, x + 0.12, y - 0.28, x + 0.22, y - 0.26, x - 0.05, y - 0.33, x - 0.1, y - 0.26, x - 0.14, y - 0.2], 0.02, strand);
+      strokes(g, [x - 0.07, y - 0.44, x - 0.16, y - 0.42, x - 0.26, y - 0.36, x + 0.08, y - 0.45, x + 0.16, y - 0.52, x + 0.26, y - 0.55], 0.007, '#fff0b0');
+      poly(g, [x - 0.08, y - 0.49, x + 0.07, y - 0.48, x + 0.11, y - 0.37, x, y - 0.28, x - 0.1, y - 0.37], '#3a0e04');
+      hotP(g, [x - 0.065, y - 0.475, x + 0.06, y - 0.465, x + 0.095, y - 0.375, x, y - 0.3, x - 0.085, y - 0.375], x + 0.01, y - 0.39, 0.1, '#fffbe0', '#ffb04a', '#d04010');
+    });
+    // the head: a block of stone sunk into the shoulders, horns of rock, a burning slit
+    rock(g, x + 0.03, y - 0.82, 0.04, 0.07, 11, dark, 5);
+    rock(g, x + 0.17, y - 0.85, 0.035, 0.065, 12, dark, 5);
+    const Hd = rock(g, x + 0.1, y - 0.72, 0.13, 0.11, 2.2, rock2, 7);
+    if (!INK) {
+      inside(g, Hd, () => { poly(g, [x + 0.0, y - 0.79, x + 0.21, y - 0.77, x + 0.2, y - 0.74, x + 0.0, y - 0.755], dark); });
+      fG(g, x + 0.12, y - 0.72, 0.13, `rgba(255,200,80,${lava * 0.7})`);
+      strokes(g, [x + 0.04, y - 0.725, x + 0.12, y - 0.715, x + 0.19, y - 0.72], 0.026, '#ffd75a');
+      strokes(g, [x + 0.06, y - 0.722, x + 0.12, y - 0.716, x + 0.17, y - 0.72], 0.01, '#fffbe0');
+    }
+    // the near arm and its fist, which floats free and swings down when it strikes
+    const fx = x + 0.4 + a * 0.05, fy = y - 0.34 + a * 0.2;
+    strokes(g, [x + 0.22, y - 0.52, x + 0.3, y - 0.46, fx, fy], 0.035, strand);
+    rock(g, x + 0.25, y - 0.53, 0.09, 0.08, 6, rock1);
+    const F = rock(g, fx, fy, 0.11, 0.11, 8, rock2, 8);
+    inside(g, F, () => strokes(g, [fx - 0.04, fy - 0.06, fx - 0.01, fy - 0.02, fx + 0.02, fy + 0.02, fx + 0.02, fy - 0.08, fx + 0.04, fy - 0.03, fx + 0.07, fy + 0.0], 0.012, strand));
     if (k.det) for (let i = 0; i < 2; i++) { const p = (t * 0.9 + i * 0.5 + ph * 0.1) % 1; fC(g, x - 0.1 + i * 0.22, y - 0.17 + p * 0.15, 0.014 * (1 - p * 0.5), `rgba(255,150,50,${1 - p})`); }
   } },
-  // a living flame with a face, an ember tail streaming behind it
-  spark: { m: 2, box: [-0.32, -0.47, 0.26, 0.11], shadow: [0.1, 0.035, 0.25], draw(g, k) {
+  // a living flame with a face: tongues of fire for hair and arms, a white-hot heart, an ember tail streaming behind
+  spark: { m: 2, box: [-0.32, -0.5, 0.26, 0.11], shadow: [0.1, 0.035, 0.25], draw(g, k) {
     const { t, ph, W } = k, y = -0.18 + Math.sin(ph * 2) * 0.03, h = 0.18 + Math.abs(Math.sin(t * 18 + ph)) * 0.05, sw = Math.sin(t * 9 + ph) * 0.03;
+    const o1 = W ? '#fff6ee' : '#e8401a', o2 = W ? '#fff6ee' : '#ff7a24';
     fG(g, 0, y, 0.26, 'rgba(255,140,40,.55)');
     fP(g, [-0.04, y - 0.05, -0.3, y - 0.03 + sw, -0.04, y + 0.06], 'rgba(255,120,30,.5)');
-    for (let i = 0; i < 3; i++) { const p = (t * 1.6 + i / 3 + ph) % 1; fC(g, -0.08 - p * 0.24, y + Math.sin(p * 9 + i) * 0.04, 0.016 * (1 - p), '#ffd060'); }
-    sS(g, p => { p.moveTo(-0.085, y + 0.02); p.quadraticCurveTo(-0.08, y - h * 0.5, sw - 0.02, y - h); p.quadraticCurveTo(0.08, y - h * 0.5, 0.085, y + 0.02); p.quadraticCurveTo(0.08, y + 0.1, 0, y + 0.1); p.quadraticCurveTo(-0.08, y + 0.1, -0.085, y + 0.02); }, W ? '#fff6ee' : '#ff7a24');
-    fS(g, p => { p.moveTo(-0.05, y + 0.03); p.quadraticCurveTo(-0.045, y - h * 0.3, sw * 0.6, y - h * 0.62); p.quadraticCurveTo(0.045, y - h * 0.3, 0.05, y + 0.03); p.quadraticCurveTo(0, y + 0.08, -0.05, y + 0.03); }, '#ffd36a');
-    fE(g, 0.008, y + 0.005, 0.014, 0.022, '#3a1000'); fE(g, 0.048, y + 0.005, 0.014, 0.022, '#3a1000');
-    fC(g, 0.004, y - 0.004, 0.005, '#fff'); fC(g, 0.044, y - 0.004, 0.005, '#fff');
-    fQ(g, 0.012, y + 0.04, 0.03, y + 0.06, 0.05, y + 0.04, 0.01, '#3a1000');
+    for (let i = 0; i < 4; i++) { const p = (t * 1.6 + i / 4 + ph) % 1; fC(g, -0.08 - p * 0.24, y + Math.sin(p * 9 + i) * 0.04, 0.016 * (1 - p), i % 2 ? '#ffd060' : '#ff8a3a'); }
+    // tongues of flame: two for arms, three behind for hair
+    dFlame(g, -0.06, y + 0.0, 0.04, 0.12 + Math.abs(Math.sin(t * 14 + ph)) * 0.04, -0.06 + sw, o1, '#ffb347');
+    dFlame(g, -0.02, y - 0.04, 0.045, h * 0.9, -0.04 + sw, o1, '#ffb347');
+    dFlame(g, 0.06, y - 0.03, 0.04, h * 0.75, 0.02 + sw, o1, '#ffb347');
+    sS(g, p => { p.moveTo(-0.085, y + 0.02); p.quadraticCurveTo(-0.08, y - h * 0.5, sw - 0.02, y - h); p.quadraticCurveTo(0.08, y - h * 0.5, 0.085, y + 0.02); p.quadraticCurveTo(0.08, y + 0.1, 0, y + 0.1); p.quadraticCurveTo(-0.08, y + 0.1, -0.085, y + 0.02); }, o2);
+    dFlame(g, 0.1, y + 0.03, 0.03, 0.09 + Math.abs(Math.sin(t * 16 + ph)) * 0.03, 0.05 + sw, o2, '#ffd36a');
+    fS(g, p => { p.moveTo(-0.055, y + 0.035); p.quadraticCurveTo(-0.05, y - h * 0.3, sw * 0.6, y - h * 0.65); p.quadraticCurveTo(0.05, y - h * 0.3, 0.055, y + 0.035); p.quadraticCurveTo(0, y + 0.085, -0.055, y + 0.035); }, '#ffd36a');
+    fS(g, p => { p.moveTo(-0.03, y + 0.05); p.quadraticCurveTo(-0.025, y - h * 0.1, sw * 0.4, y - h * 0.3); p.quadraticCurveTo(0.025, y - h * 0.1, 0.03, y + 0.05); p.quadraticCurveTo(0, y + 0.075, -0.03, y + 0.05); }, '#fff6c8');
+    // a face: angry brows, dark eyes with white-hot pupils, a grin
+    if (!INK) {
+      strokes(g, [-0.01, y - 0.03, 0.01, y - 0.025, 0.025, y - 0.015, 0.07, y - 0.035, 0.055, y - 0.03, 0.035, y - 0.017], 0.01, '#5a1600');
+      ell(g, 0.012, y + 0.002, 0.015, 0.022, '#3a1000'); ell(g, 0.052, y + 0.002, 0.015, 0.022, '#3a1000');
+      circ(g, 0.016, y + 0.0, 0.006, '#fff'); circ(g, 0.056, y + 0.0, 0.006, '#fff');
+      fS(g, p => { p.moveTo(0.005, y + 0.04); p.quadraticCurveTo(0.035, y + 0.075, 0.065, y + 0.038); p.quadraticCurveTo(0.035, y + 0.052, 0.005, y + 0.04); }, '#3a1000');
+    }
   } },
-  // a wyvern from the abyss: an S of a neck, a horned head with fire in its throat, great wings with red veins
-  // glowing in them, a spade on its tail
-  wyvern: { m: 0.6, box: [-0.75, -1.13, 0.75, -0.29], shadow: [0.32, 0.08, 0.22], draw(g, k) {
-    const { c, t, ph } = k, y = -(0.52 + Math.sin(ph * 0.6) * 0.05), flap = Math.sin(ph * 1.8);
-    const hide = c('#2f5c54'), hide2 = c('#41786a'), dark = c('#1c3a34'), belly = c('#ccb47e'), bone = '#e2d3ae';
+  // a wyvern from the abyss: scaled in dark green, an S of a neck with spines down it, a horned head with fire in
+  // its throat, great wings with red veins glowing between the bones, talons tucked up, a spade on its tail
+  wyvern: { m: 0.6, box: [-0.73, -1.19, 0.73, -0.24], shadow: [0.32, 0.08, 0.22], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, y = -(0.52 + Math.sin(ph * 0.6) * 0.05), flap = Math.sin(ph * 1.8);
+    const hide = c('#2f5c54'), hide2 = c('#41786a'), dark = c('#1c3a34'), belly = c('#ccb47e'), bone = c('#e2d3ae'), mem = c('#3a2a3a'), mem2 = c('#4e3448'), claw = c('#1a1a1a');
+    const vein = 'rgba(255,70,50,.8)';
+    // the tail, a spade of bone at its end
     const ts = Math.sin(ph * 1.2) * 0.05;
-    sQ(g, -0.12, y + 0.03, -0.38, y + 0.14 + ts, -0.56, y - 0.01 - ts, 0.05, hide);
-    sP(g, [-0.53, y - 0.0 - ts, -0.66, y - 0.1 - ts, -0.64, y + 0.05 - ts], dark);
+    const TS = crPts([-0.12, y + 0.03, 0.06, -0.3, y + 0.12 + ts * 0.5, 0.042, -0.46, y + 0.08 + ts, 0.03, -0.58, y - 0.02 - ts, 0.018], 3, false, 5);
+    part(g, tubeP(TS), hide);
+    rings(g, TS, 2, 0.007, 'rgba(10,30,26,.45)');
+    part(g, xf([-0.005, -0.01, -0.02, -0.045, 0.03, -0.05, 0.1, 0, 0.03, 0.05, -0.02, 0.045, -0.005, 0.01], -0.58, y - 0.02 - ts, Math.PI + 0.55 + ts), dark);
+    // the wings: bones, a membrane between, veins glowing red in it
     for (const s of [-1, 1]) {
-      const a = flap * 0.2, b = flap * 0.24, col = s > 0 ? hide2 : hide;
-      sP(g, [s * 0.08, y - 0.06, s * 0.36, y - 0.34 - a, s * 0.7, y - 0.28 - b, s * 0.62, y - 0.13 - b * 0.4, s * 0.52, y - 0.12 - b * 0.3, s * 0.45, y - 0.04, s * 0.35, y - 0.06, s * 0.28, y + 0.03, s * 0.14, y + 0.06], col);
-      fQ(g, s * 0.08, y - 0.06, s * 0.2, y - 0.28 - a * 0.5, s * 0.36, y - 0.34 - a, 0.022, bone);
-      fL(g, s * 0.36, y - 0.34 - a, s * 0.7, y - 0.28 - b, 0.014, bone);
-      for (const [ex, ey] of [[0.62, -0.13 - b * 0.4], [0.45, -0.04], [0.28, 0.03]]) fL(g, s * 0.36, y - 0.34 - a, s * ex, y + ey, 0.01, 'rgba(255,70,50,.75)');
+      const fa = flap * 0.2, fb = flap * 0.24, ex = s * 0.36, ey = y - 0.34 - fa;
+      const T = [s * 0.7, y - 0.28 - fb, s * 0.64, y - 0.12 - fb * 0.4, s * 0.47, y - 0.03, s * 0.3, y + 0.03];
+      const P = wingM(g, s * 0.08, y - 0.06, ex, ey, T, s * 0.14, y + 0.06, s > 0 ? mem2 : mem, null, 0, 0.28);
+      inside(g, P, () => {
+        const V = [];
+        for (let i = 0; i < T.length; i += 2) { const mx = (ex + T[i]) / 2, my = (ey + T[i + 1]) / 2; V.push(mx, my, mx + s * 0.03, my + 0.05, mx + s * 0.01, my + 0.09); }
+        strokes(g, V, 0.008, vein);
+        fG(g, s * 0.4, y - 0.15, 0.2, 'rgba(255,60,40,.18)');
+      });
+      strokes(g, [s * 0.08, y - 0.06, s * 0.2, y - 0.28 - fa * 0.5, ex, ey], 0.03, bone);
+      strokes(g, [ex, ey, s * 0.53, y - 0.33 - fa - fb * 0.5, T[0], T[1], ex, ey, (ex + T[2]) / 2, (ey + T[3]) / 2 - 0.02, T[2], T[3], ex, ey, (ex + T[4]) / 2, (ey + T[5]) / 2 - 0.02, T[4], T[5], ex, ey, (ex + T[6]) / 2, (ey + T[7]) / 2, T[6], T[7]], 0.013, bone);
+      part(g, hornP(ex, ey, ex + s * 0.01, ey - 0.04, ex + s * 0.05, ey - 0.06, 0.016, 0.003, 4), bone, true);
     }
-    for (let i = 0; i < 4; i++) sP(g, [-0.12 + i * 0.07, y - 0.09, -0.1 + i * 0.07, y - 0.16, -0.07 + i * 0.07, y - 0.09], dark);
-    sO(g, 0, y, 0.22, 0.13, hide);
-    fE(g, 0.03, y + 0.055, 0.15, 0.055, belly);
-    for (let i = 0; i < 4; i++) fL(g, -0.06 + i * 0.05, y + 0.01, -0.06 + i * 0.05, y + 0.08, 0.008, 'rgba(120,90,50,.6)');
-    sO(g, -0.04, y + 0.1, 0.04, 0.04, dark); sO(g, 0.08, y + 0.1, 0.04, 0.04, dark);
-    sQ(g, 0.12, y - 0.04, 0.24, y - 0.03, 0.27, y - 0.18, 0.08, hide);
-    const open = 0.015 + Math.abs(Math.sin(ph * 1.2)) * 0.02;
-    inkFlush(g); g.save(); g.translate(0.3, y - 0.22); g.scale(1.3, 1.3);
-    const hx = 0, hy = 0;
-    sQ(g, hx - 0.03, hy - 0.04, hx - 0.1, hy - 0.13, hx - 0.19, hy - 0.13, 0.026, bone);
-    sQ(g, hx - 0.01, hy - 0.05, hx - 0.05, hy - 0.16, hx - 0.13, hy - 0.2, 0.026, bone);
-    sP(g, [hx - 0.02, hy + 0.025, hx + 0.16, hy + 0.035 + open, hx + 0.02, hy + 0.075], hide);
-    fG(g, hx + 0.16, hy + 0.03, 0.12, 'rgba(255,120,40,.6)');
-    sP(g, [hx - 0.06, hy - 0.05, hx + 0.08, hy - 0.06, hx + 0.2, hy - 0.012, hx + 0.19, hy + 0.022, hx + 0.06, hy + 0.03, hx - 0.05, hy + 0.05], hide2);
-    fangs(g, hx + 0.08, hx + 0.18, hy + 0.025, 3, 0.02, '#f6ecd6');
-    fEye(g, hx + 0.05, hy - 0.025, 0.017, '#ff5a3a', 'rgba(255,80,50,.55)');
-    fC(g, hx + 0.18, hy - 0.01, 0.008, '#10201c');
-    inkFlush(g); g.restore();
+    // spines down the back
+    for (let i = 0; i < 5; i++) part(g, [-0.15 + i * 0.065, y - 0.09, -0.135 + i * 0.065, y - 0.17 - (i % 2) * 0.02, -0.1 + i * 0.065, y - 0.1], dark, true);
+    // the body: scaled above, plated beneath
+    const B = blob([-0.2, y - 0.02, -0.12, y - 0.1, 0.02, y - 0.12, 0.16, y - 0.08, 0.22, y + 0.0, 0.16, y + 0.09, 0.0, y + 0.12, -0.14, y + 0.08]);
+    part(g, B, hide);
+    inside(g, B, () => {
+      ell(g, 0.02, y + 0.075, 0.17, 0.06, belly);
+      strokes(g, [-0.1, y + 0.03, -0.11, y + 0.07, -0.1, y + 0.11, -0.05, y + 0.03, -0.055, y + 0.08, -0.05, y + 0.12, 0.0, y + 0.03, 0.0, y + 0.08, 0.0, y + 0.13, 0.05, y + 0.03, 0.055, y + 0.08, 0.05, y + 0.12, 0.1, y + 0.03, 0.11, y + 0.07, 0.1, y + 0.11], 0.008, 'rgba(120,90,50,.6)');
+      if (DFINE) { g.beginPath(); for (let r = 0; r < 3; r++) for (let i = 0; i < 7; i++) { const sx = -0.17 + i * 0.055 + (r % 2) * 0.027, sy = y - 0.08 + r * 0.04; g.moveTo(sx - 0.022, sy); g.quadraticCurveTo(sx, sy + 0.028, sx + 0.022, sy); } g.lineWidth = 0.006; g.strokeStyle = 'rgba(10,30,26,.45)'; g.stroke(); }
+    });
+    // legs tucked up, talons hanging
+    for (const [lx, col] of [[-0.06, dark], [0.08, hide]]) {
+      part(g, tube([lx, y + 0.06, 0.05, lx + 0.02, y + 0.12, 0.035, lx - 0.01, y + 0.15, 0.022], 4), col);
+      claws(g, lx - 0.005, y + 0.155, 1.5, 3, 0.04, 0.009, claw, 0.45, 0.5);
+    }
+    // the neck, an S with spines down it
+    const NS = crPts([0.13, y - 0.04, 0.07, 0.23, y - 0.02, 0.055, 0.28, y - 0.12, 0.045, 0.3, y - 0.21, 0.04], 3, false, 5);
+    for (let i = 4; i < NS.length / 3 - 1; i += 3) { const nx = NS[i * 3], ny = NS[i * 3 + 1]; part(g, [nx - 0.03, ny - 0.02, nx - 0.07, ny - 0.07, nx - 0.01, ny - 0.04], dark, true); }
+    part(g, tubeP(NS), hide);
+    inside(g, tubeP(NS), () => strokes(g, [0.26, y - 0.06, 0.3, y - 0.12, 0.31, y - 0.18, 0.2, y + 0.0, 0.25, y - 0.01, 0.29, y - 0.06], 0.012, belly));
+    // the head: horns swept back, the jaw open on a throat full of fire
+    const hx = 0.31, hy = y - 0.24, open = 0.02 + Math.abs(Math.sin(ph * 1.2)) * 0.025 + a * 0.04;
+    part(g, hornP(hx - 0.02, hy - 0.05, hx - 0.1, hy - 0.13, hx - 0.21, hy - 0.13, 0.024, 0.003), c('#c9b994'));
+    hotP(g, [hx + 0.0, hy + 0.025, hx + 0.22, hy + 0.03, hx + 0.2, hy + 0.06 + open, hx + 0.02, hy + 0.07], hx + 0.12, hy + 0.04, 0.12, '#ffe07a', '#ff6a1a', '#3a0806');
+    fG(g, hx + 0.2, hy + 0.04, 0.12, 'rgba(255,120,40,.6)');
+    const J = [hx - 0.04, hy + 0.03, hx + 0.21, hy + 0.045 + open, hx + 0.2, hy + 0.07 + open, hx + 0.08, hy + 0.085 + open * 0.6, hx - 0.03, hy + 0.07];
+    part(g, J, hide);
+    fangs(g, hx + 0.08, hx + 0.2, hy + 0.05 + open * 0.85, 3, -0.018, '#f6ecd6');
+    const H = blob([hx - 0.07, hy + 0.02, hx - 0.05, hy - 0.05, hx + 0.04, hy - 0.07, hx + 0.13, hy - 0.04, hx + 0.24, hy - 0.01, hx + 0.245, hy + 0.025, hx + 0.12, hy + 0.035, hx + 0.0, hy + 0.05]);
+    part(g, H, hide2);
+    inside(g, H, () => {
+      strokes(g, [hx + 0.0, hy - 0.035, hx + 0.08, hy - 0.05, hx + 0.16, hy - 0.025, hx - 0.03, hy + 0.02, hx + 0.05, hy + 0.025, hx + 0.12, hy + 0.025], 0.006, 'rgba(10,30,26,.5)');
+      dots(g, [hx + 0.225, hy + 0.0, 0.008], '#10201c');
+    });
+    part(g, [hx + 0.02, hy - 0.04, hx + 0.1, hy - 0.06, hx + 0.13, hy - 0.035, hx + 0.08, hy - 0.035], dark, true);
+    fEye(g, hx + 0.07, hy - 0.022, 0.016, '#ff5a3a', 'rgba(255,80,50,.55)');
+    fangs(g, hx + 0.09, hx + 0.23, hy + 0.03, 4, 0.022, '#f6ecd6');
+    const HS = qS(hx + 0.0, hy - 0.06, hx - 0.05, hy - 0.17, hx - 0.15, hy - 0.21, 0.026, 0.003);
+    part(g, tubeP(HS), bone);
+    rings(g, HS, 1, 0.005, 'rgba(120,95,60,.6)');
   } },
-  // the Archdemon: wings in tatters, a burning crown, molten cracks over a heart of fire, a black blade with a
-  // glowing edge
-  boss: { m: 0.6, shadow: [0.62, 0.17, 0.45], draw(g, k) {
-    const { c, t, ph } = k, sw = Math.sin(ph * 0.6), x = k.atk * 0.05, y = -Math.abs(sw) * 0.04, l = sw * 0.06, lava = 0.55 + Math.sin(t * 3) * 0.25;
-    const hide = c('#4c1219'), hide2 = c('#6e1b24'), dark = c('#2a0a0e'), wing = c('#2c0a11'), horn = '#dcc59a';
+  // the Archdemon: great wings torn to tatters, a body of muscle split by molten cracks over a heart of fire, bone
+  // pauldrons, a crown of flame between ram's horns, a black serrated blade with a glowing edge
+  boss: { m: 0.6, box: [-1.01, -1.68, 1.48, 0.08], shadow: [0.62, 0.17, 0.45], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, sw = Math.sin(ph * 0.6), cw = Math.cos(ph * 0.6), x = a * 0.05, y = -Math.abs(sw) * 0.04, lava = 0.55 + Math.sin(t * 3) * 0.25;
+    const hide = c('#5a141c'), hide2 = c('#7a2028'), dark = c('#2e0a10'), wing = c('#36101a'), wing2 = c('#4a1622'), horn = c('#dcc59a'), hornD = c('#a08a64'), bone = c('#e8dcc0'), claw = c('#1a0608');
+    const cr = `rgba(255,110,30,${lava})`, crHi = `rgba(255,230,140,${lava})`;
+    // the wings, ragged, holes torn in them
     for (const s of [-1, 1]) {
-      sP(g, [x + s * 0.22, y - 0.82, x + s * 0.94, y - 1.22, x + s * 0.82, y - 0.9, x + s * 0.94, y - 0.7, x + s * 0.68, y - 0.62, x + s * 0.74, y - 0.42, x + s * 0.36, y - 0.52], wing);
-      fL(g, x + s * 0.24, y - 0.8, x + s * 0.93, y - 1.2, 0.03, c('#5a1a24'));
-      fL(g, x + s * 0.5, y - 0.95, x + s * 0.9, y - 0.71, 0.018, c('#5a1a24')); fL(g, x + s * 0.45, y - 0.85, x + s * 0.72, y - 0.44, 0.018, c('#5a1a24'));
+      const fl = Math.sin(ph * 1.2 + (s > 0 ? 0.5 : 0)) * 0.04, wx = x + s * 0.66, wy = y - 1.2 - fl;
+      const T = [x + s * 0.98, y - 1.06 - fl, x + s * 0.97, y - 0.82 - fl * 0.5, x + s * 0.84, y - 0.6, x + s * 0.62, y - 0.48];
+      const P = wingM(g, x + s * 0.22, y - 0.84, wx, wy, T, x + s * 0.3, y - 0.52, s > 0 ? wing2 : wing, c('#6a2a30'), 0.026, 0.36);
+      inside(g, P, () => {
+        ell(g, x + s * 0.8, y - 0.9, 0.04, 0.025, 'rgba(10,0,4,.85)'); ell(g, x + s * 0.6, y - 0.72, 0.025, 0.04, 'rgba(10,0,4,.85)'); ell(g, x + s * 0.72, y - 1.0, 0.02, 0.015, 'rgba(10,0,4,.85)');
+        strokes(g, [x + s * 0.4, y - 0.9, x + s * 0.55, y - 0.85, x + s * 0.7, y - 0.88, x + s * 0.35, y - 0.7, x + s * 0.5, y - 0.68, x + s * 0.6, y - 0.6], 0.008, 'rgba(255,90,40,.35)');
+      });
+      part(g, hornP(wx, wy, wx + s * 0.01, wy - 0.07, wx + s * 0.07, wy - 0.1, 0.028, 0.004, 5), bone, true);
     }
-    sQ(g, x - 0.2, y - 0.4, x - 0.32, y - 0.22, x - 0.22 + l, -0.04, 0.16, dark);
-    sQ(g, x + 0.2, y - 0.4, x + 0.3, y - 0.22, x + 0.22 - l, -0.04, 0.16, dark);
-    sE(g, x - 0.22 + l, -0.03, 0.1, 0.045, '#1a0608'); sE(g, x + 0.22 - l, -0.03, 0.1, 0.045, '#1a0608');
-    sO(g, x - 0.44, y - 0.66, 0.14, 0.14, dark); sL(g, x - 0.46, y - 0.62, x - 0.5, y - 0.36, 0.13, dark); sO(g, x - 0.5, y - 0.32, 0.1, 0.1, dark);
-    sO(g, x, y - 0.64, 0.42, 0.4, hide);
-    fO(g, x + 0.05, y - 0.68, 0.27, 0.23, hide2);
-    const cr = `rgba(255,110,30,${lava})`;
-    for (const [a, b, cc, d, e2, f2] of [[-0.26, -0.78, -0.12, -0.62, -0.18, -0.44], [0.24, -0.82, 0.12, -0.64, 0.22, -0.46]]) { fL(g, x + a, y + b, x + cc, y + d, 0.03, cr); fL(g, x + cc, y + d, x + e2, y + f2, 0.03, cr); }
-    fG(g, x + 0.03, y - 0.62, 0.26, `rgba(255,150,60,${lava})`);
-    fC(g, x + 0.03, y - 0.62, 0.075, '#ffb35c'); fC(g, x + 0.03, y - 0.62, 0.035, '#fff0c8');
-    for (let i = 0; i < 3; i++) fQ(g, x - 0.07, y - 0.7 + i * 0.07, x + 0.03, y - 0.66 + i * 0.07, x + 0.13, y - 0.7 + i * 0.07, 0.02, hide);
-    // the blade
-    const ang = -1.15 + k.atk * 0.9, hx = x + 0.46, hy = y - 0.58, ca = Math.cos(ang), sa = Math.sin(ang), L = 0.95;
-    sP(g, [hx - sa * 0.05, hy + ca * 0.05, hx + ca * L * 0.85 - sa * 0.07, hy + sa * L * 0.85 + ca * 0.07, hx + ca * L, hy + sa * L, hx + ca * L * 0.85 + sa * 0.04, hy + sa * L * 0.85 - ca * 0.04, hx + sa * 0.05, hy - ca * 0.05], '#1e1a22');
-    fL(g, hx + ca * 0.08 - sa * 0.035, hy + sa * 0.08 + ca * 0.035, hx + ca * L * 0.85 - sa * 0.06, hy + sa * L * 0.85 + ca * 0.06, 0.016, `rgba(255,120,40,${0.6 + lava * 0.4})`);
-    sL(g, hx - sa * 0.12, hy + ca * 0.12, hx + sa * 0.12, hy - ca * 0.12, 0.04, '#8a6a3a');
-    sO(g, hx, hy, 0.1, 0.1, dark); sL(g, x + 0.34, y - 0.82, hx, hy, 0.14, dark);
-    const hdx = x + 0.06, hdy = y - 1.06;
-    sQ(g, hdx - 0.1, hdy - 0.08, hdx - 0.52, hdy - 0.1, hdx - 0.42, hdy - 0.5, 0.09, horn);
-    sQ(g, hdx + 0.12, hdy - 0.08, hdx + 0.54, hdy - 0.1, hdx + 0.44, hdy - 0.5, 0.09, horn);
-    sO(g, hdx, hdy, 0.18, 0.17, dark);
-    for (let i = 0; i < 5; i++) { const fx = hdx - 0.12 + i * 0.06, h = 0.12 + Math.abs(Math.sin(t * 12 + i * 2.1)) * 0.1; dFlame(g, fx, hdy - 0.13, 0.035, h, Math.sin(t * 8 + i) * 0.02, i % 2 ? '#ffd24a' : '#ff6a2a'); }
-    fP(g, [hdx - 0.1, hdy - 0.03, hdx - 0.01, hdy + 0.0, hdx - 0.09, hdy + 0.02], '#ffe14a'); fP(g, [hdx + 0.15, hdy - 0.03, hdx + 0.05, hdy + 0.0, hdx + 0.13, hdy + 0.02], '#ffe14a');
-    fG(g, hdx - 0.05, hdy - 0.005, 0.08, 'rgba(255,220,80,.6)'); fG(g, hdx + 0.1, hdy - 0.005, 0.08, 'rgba(255,220,80,.6)');
-    fS(g, p => { p.moveTo(hdx - 0.08, hdy + 0.07); p.quadraticCurveTo(hdx + 0.03, hdy + 0.14, hdx + 0.14, hdy + 0.06); p.quadraticCurveTo(hdx + 0.03, hdy + 0.09, hdx - 0.08, hdy + 0.07); }, '#ff7a2a');
-    fangs(g, hdx - 0.06, hdx + 0.12, hdy + 0.075, 4, 0.03, '#fff0d8');
+    // the tail, spiked, behind the legs
+    const TS = crPts([x - 0.1, y - 0.42, 0.07, x - 0.34, y - 0.3, 0.055, x - 0.52, y - 0.12, 0.04, x - 0.7, y - 0.12, 0.025, x - 0.8, y - 0.2, 0.012], 3, false, 5);
+    part(g, tubeP(TS), dark);
+    part(g, xf([0, -0.012, -0.02, -0.06, 0.12, 0, -0.02, 0.06, 0, 0.012], x - 0.8, y - 0.2, -2.3), c('#2a2228'), true);
+    // legs: great thighs, digitigrade, clawed feet
+    for (const s of [-1, 1]) {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.05, fx = x + s * 0.22 + q * 0.06, col = s < 0 ? dark : hide;
+      part(g, tube([x + s * 0.17, y - 0.44, 0.13, x + s * 0.26, y - 0.3, 0.11, x + s * 0.28 + q * 0.02, y - 0.22, 0.08, x + s * 0.21 + q * 0.04, -0.12 - lift, 0.055, fx, -0.045 - lift, 0.055], 4), col);
+      if (!INK && DFINE) strokes(g, [x + s * 0.12, y - 0.42, x + s * 0.2, y - 0.34, x + s * 0.22, y - 0.25], 0.012, 'rgba(20,0,4,.4)');
+      claws(g, fx + 0.03, -0.03 - lift, 0.3, 3, 0.07, 0.016, claw, 0.45, 0.6);
+    }
+    // the far arm hanging, its claws open
+    part(g, tube([x - 0.4, y - 0.86, 0.1, x - 0.55, y - 0.66, 0.085, x - 0.56, y - 0.48, 0.09, x - 0.53, y - 0.36, 0.065], 4), dark);
+    part(g, blob([x - 0.6, y - 0.34, x - 0.53, y - 0.4, x - 0.46, y - 0.35, x - 0.48, y - 0.28, x - 0.56, y - 0.27]), dark);
+    claws(g, x - 0.52, y - 0.29, 1.8, 4, 0.1, 0.018, claw, 0.3, -0.5);
+    // the body: shoulders like a yoke, a waist like a wasp's, the chest split over the heart of fire
+    const B = blob([x - 0.44, y - 0.9, x - 0.22, y - 1.0, x + 0.22, y - 1.0, x + 0.44, y - 0.9, x + 0.38, y - 0.7, x + 0.2, y - 0.52, x + 0.16, y - 0.38, x - 0.16, y - 0.38, x - 0.2, y - 0.52, x - 0.38, y - 0.7]);
+    fG(g, x, y - 0.66, 0.5, `rgba(255,90,30,${lava * 0.35})`);
+    part(g, B, hide);
+    inside(g, B, () => {
+      g.globalAlpha = 0.55; ell(g, x + 0.06, y - 0.72, 0.28, 0.22, hide2); g.globalAlpha = 1;
+      // pecs and a stomach of plates
+      strokes(g, [x - 0.3, y - 0.8, x - 0.15, y - 0.7, x - 0.01, y - 0.78, x + 0.3, y - 0.8, x + 0.15, y - 0.7, x + 0.01, y - 0.78, x - 0.0, y - 0.9, x + 0.0, y - 0.7, x + 0.0, y - 0.42], 0.016, 'rgba(20,0,6,.45)');
+      strokes(g, [x - 0.12, y - 0.62, x - 0.06, y - 0.6, x + 0.0, y - 0.62, x + 0.12, y - 0.62, x + 0.06, y - 0.6, x + 0.0, y - 0.62, x - 0.11, y - 0.53, x - 0.055, y - 0.51, x + 0.0, y - 0.53, x + 0.11, y - 0.53, x + 0.055, y - 0.51, x + 0.0, y - 0.53, x - 0.1, y - 0.45, x - 0.05, y - 0.43, x + 0.0, y - 0.45, x + 0.1, y - 0.45, x + 0.05, y - 0.43, x + 0.0, y - 0.45], 0.012, 'rgba(20,0,6,.4)');
+      // the molten cracks, the heart
+      const L = [x - 0.28, y - 0.8, x - 0.18, y - 0.74, x - 0.12, y - 0.64, x - 0.12, y - 0.64, x - 0.16, y - 0.54, x - 0.18, y - 0.44, x + 0.26, y - 0.84, x + 0.16, y - 0.76, x + 0.12, y - 0.66, x + 0.12, y - 0.66, x + 0.2, y - 0.56, x + 0.22, y - 0.48, x - 0.35, y - 0.9, x - 0.3, y - 0.84, x - 0.28, y - 0.8];
+      strokes(g, L, 0.03, cr); strokes(g, L, 0.01, crHi);
+      fG(g, x + 0.0, y - 0.72, 0.26, `rgba(255,150,60,${lava})`);
+      hotP(g, blob([x - 0.08, y - 0.72, x, y - 0.81, x + 0.08, y - 0.72, x, y - 0.63]), x, y - 0.72, 0.09, '#fff6d8', '#ffb35c', '#c03a10');
+    });
+    // a belt of iron, a skull for a buckle, a loincloth
+    part(g, [x - 0.18, y - 0.44, x + 0.18, y - 0.44, x + 0.17, y - 0.36, x - 0.17, y - 0.36], c('#3a3640'), true);
+    part(g, [x - 0.12, y - 0.37, x + 0.12, y - 0.37, x + 0.1, y - 0.2 + Math.sin(ph * 1.2) * 0.01, x + 0.02, y - 0.24, x - 0.04, y - 0.18, x - 0.11, y - 0.22], c('#2a1014'));
+    part(g, blob([x - 0.05, y - 0.42, x, y - 0.46, x + 0.05, y - 0.42, x + 0.03, y - 0.36, x - 0.03, y - 0.36]), bone);
+    if (!INK) { ell(g, x - 0.018, y - 0.418, 0.012, 0.011, '#1a0606'); ell(g, x + 0.018, y - 0.418, 0.012, 0.011, '#1a0606'); }
+    // bone pauldrons with spikes
+    for (const s of [-1, 1]) {
+      for (const [bx, by, sx2, sy2] of [[0.3, -0.98, 0.3, -1.12], [0.4, -0.95, 0.46, -1.08], [0.47, -0.9, 0.58, -0.98]]) part(g, hornP(x + s * bx, y + by, x + s * (bx + sx2) / 2, y + (by + sy2) / 2 - 0.01, x + s * sx2, y + sy2, 0.03, 0.004, 4), bone, true);
+      part(g, blob([x + s * 0.26, y - 0.9, x + s * 0.34, y - 1.0, x + s * 0.48, y - 0.97, x + s * 0.54, y - 0.86, x + s * 0.44, y - 0.8, x + s * 0.3, y - 0.82]), s < 0 ? c('#b8aa8a') : bone);
+      if (!INK) strokes(g, [x + s * 0.3, y - 0.88, x + s * 0.4, y - 0.93, x + s * 0.5, y - 0.88], 0.008, 'rgba(90,70,40,.5)');
+    }
+    // the blade, and the arm that holds it
+    const ang = -1.15 + a * 0.9, hx = x + 0.48, hy = y - 0.58, ca = Math.cos(ang), sa = Math.sin(ang), L = 0.95;
+    const U = (u, v) => [hx + ca * u - sa * v, hy + sa * u + ca * v];
+    const Bl = [...U(0.06, -0.05)];
+    for (let i = 1; i <= 6; i++) Bl.push(...U(0.06 + i * 0.12, -0.075 - (i % 2) * 0.02));
+    Bl.push(...U(L, 0));
+    for (let i = 6; i >= 1; i--) Bl.push(...U(0.06 + i * 0.12, 0.06));
+    Bl.push(...U(0.06, 0.05));
+    part(g, Bl, c('#2a2430'));
+    if (!INK) { strokes(g, [...U(0.1, 0.045), ...U(0.5, 0.05), ...U(0.85, 0.035)], 0.016, `rgba(255,120,40,${0.6 + lava * 0.4})`); strokes(g, [...U(0.1, 0.045), ...U(0.5, 0.05), ...U(0.85, 0.035)], 0.005, '#ffe8a0'); strokes(g, [...U(0.1, -0.01), ...U(0.5, -0.01), ...U(0.8, -0.005)], 0.01, 'rgba(120,110,140,.4)'); }
+    part(g, tube([...U(0.06, -0.14), 0.02, ...U(0.03, 0), 0.028, ...U(0.06, 0.14), 0.02], 3), c('#8a6a3a'), true);
+    part(g, blob([...U(0.0, -0.04), ...U(0.06, 0), ...U(0.0, 0.04), ...U(-0.04, 0)]), bone, true);
+    part(g, tube([...U(-0.12, 0), 0.025, ...U(0.0, 0), 0.025]), c('#3a2a22'), true);
+    part(g, blob([...U(-0.18, -0.03), ...U(-0.13, 0), ...U(-0.18, 0.03), ...U(-0.21, 0)]), c('#8a6a3a'), true);
+    part(g, tube([x + 0.4, y - 0.88, 0.1, x + 0.52, y - 0.74, 0.085, hx + 0.01, hy - 0.05, 0.08], 4), hide);
+    part(g, blob([hx - 0.08, hy - 0.04, hx, hy - 0.09, hx + 0.08, hy - 0.03, hx + 0.06, hy + 0.06, hx - 0.06, hy + 0.06]), hide);
+    if (!INK) strokes(g, [hx - 0.05, hy - 0.06, hx - 0.03, hy + 0.0, hx - 0.04, hy + 0.05, hx, hy - 0.08, hx + 0.02, hy - 0.01, hx + 0.0, hy + 0.06], 0.01, 'rgba(20,0,6,.5)');
+    // the head: ram's horns, a burning crown, a brow over eyes of fire, a jaw of fangs
+    const hdx = x + 0.04, hdy = y - 1.08;
+    for (const s of [-1, 1]) {
+      const HS = crPts([hdx + s * 0.1, hdy - 0.08, 0.075, hdx + s * 0.32, hdy - 0.14, 0.065, hdx + s * 0.48, hdy - 0.28, 0.05, hdx + s * 0.44, hdy - 0.46, 0.03, hdx + s * 0.36, hdy - 0.52, 0.008], 3, false, 4);
+      part(g, tubeP(HS), s < 0 ? hornD : horn);
+      rings(g, HS, 2, 0.01, 'rgba(110,85,50,.6)');
+    }
+    for (let i = 0; i < 5; i++) { const fx = hdx - 0.12 + i * 0.06, h = 0.13 + Math.abs(Math.sin(t * 12 + i * 2.1)) * 0.1; dFlame(g, fx, hdy - 0.14, 0.038, h, Math.sin(t * 8 + i) * 0.02, i % 2 ? '#ffd24a' : '#ff6a2a', i % 2 ? '#fff4c0' : '#ffb347'); }
+    part(g, [hdx - 0.15, hdy - 0.12, hdx - 0.12, hdy - 0.2, hdx - 0.06, hdy - 0.14, hdx, hdy - 0.24, hdx + 0.06, hdy - 0.14, hdx + 0.12, hdy - 0.2, hdx + 0.15, hdy - 0.12, hdx + 0.14, hdy - 0.08, hdx - 0.14, hdy - 0.08], c('#c8963a'), true);
+    if (!INK) dots(g, [hdx - 0.08, hdy - 0.11, 0.014, hdx, hdy - 0.115, 0.018, hdx + 0.08, hdy - 0.11, 0.014], '#ff3a2a');
+    const H = blob([hdx - 0.17, hdy - 0.02, hdx - 0.12, hdy - 0.12, hdx, hdy - 0.14, hdx + 0.12, hdy - 0.12, hdx + 0.17, hdy - 0.02, hdx + 0.12, hdy + 0.12, hdx, hdy + 0.18, hdx - 0.12, hdy + 0.12]);
+    part(g, H, dark);
+    inside(g, H, () => {
+      poly(g, [hdx - 0.14, hdy - 0.05, hdx - 0.01, hdy - 0.0, hdx + 0.01, hdy - 0.0, hdx + 0.14, hdy - 0.05, hdx + 0.14, hdy - 0.09, hdx, hdy - 0.04, hdx - 0.14, hdy - 0.09], c('#1a0608'));
+      strokes(g, [hdx - 0.1, hdy + 0.06, hdx - 0.08, hdy + 0.1, hdx - 0.05, hdy + 0.12, hdx + 0.1, hdy + 0.06, hdx + 0.08, hdy + 0.1, hdx + 0.05, hdy + 0.12], 0.008, 'rgba(255,255,255,.15)');
+      fS(g, p => { p.moveTo(hdx - 0.09, hdy + 0.07); p.quadraticCurveTo(hdx, hdy + 0.15 + a * 0.04, hdx + 0.09, hdy + 0.07); p.quadraticCurveTo(hdx, hdy + 0.1, hdx - 0.09, hdy + 0.07); }, '#ff7a2a');
+      fangs(g, hdx - 0.07, hdx + 0.07, hdy + 0.075, 5, 0.03, '#fff0d8');
+      dots(g, [hdx - 0.02, hdy + 0.03, 0.008, hdx + 0.02, hdy + 0.03, 0.008], '#0a0204');
+    });
+    for (const s of [-1, 1]) {
+      fP(g, [hdx + s * 0.11, hdy - 0.035, hdx + s * 0.02, hdy - 0.005, hdx + s * 0.1, hdy + 0.015], '#ffe14a');
+      fG(g, hdx + s * 0.07, hdy - 0.005, 0.08, 'rgba(255,220,80,.6)');
+    }
   } },
-  // Azgoroth, lord of the Rift: a great robe open at the front onto the starry void of the Rift, a skull mask under
-  // a halo of spikes, a staff crowned with violet fire
-  lord: { m: 0.5, shadow: [0.62, 0.17, 0.45], draw(g, k) {
-    const { c, t, ph } = k, b = Math.sin(ph * 0.5) * 0.03, x = k.atk * 0.04;
-    const robe = c('#2c1644'), robe2 = c('#47256e'), trim = '#b77cff', bone = '#e4d8c0';
+  // Azgoroth, lord of the Rift: a great robe open at the front onto the starry void of the Rift, a mantle of spikes,
+  // hands of bare bone, a skull mask under a halo of spikes, a twisted staff crowned with violet fire
+  lord: { m: 0.5, box: [-0.57, -1.86, 0.9, 0.16], shadow: [0.62, 0.17, 0.45], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, b = Math.sin(ph * 0.5) * 0.03, x = a * 0.04;
+    const robe = c('#2c1644'), robe2 = c('#47256e'), dark = c('#180a28'), trim = '#b77cff', bone = c('#e4d8c0'), boneD = c('#b4a688'), wood = c('#2d1b3d'), gold = c('#c8a24a');
+    // the staff: twisted, bone prongs round a violet fire
     const sx = x + 0.52;
-    sL(g, sx, 0.06, sx, -1.4, 0.045, '#2d1b3d');
-    sQ(g, sx, -1.38, sx - 0.12, -1.5, sx - 0.05, -1.62, 0.03, bone); sQ(g, sx, -1.38, sx + 0.12, -1.5, sx + 0.05, -1.62, 0.03, bone);
+    part(g, tube([sx, 0.06, 0.024, sx + 0.02, -0.5, 0.026, sx - 0.015, -1.0, 0.026, sx, -1.4, 0.03], 4), wood, true);
+    if (!INK) { const L = []; for (let i = 0; i < 12; i++) { const yy = -0.05 - i * 0.11; L.push(sx - 0.025, yy, sx, yy - 0.04, sx + 0.025, yy - 0.08); } strokes(g, L, 0.006, 'rgba(120,80,170,.45)'); }
+    for (const s of [-1, 1]) part(g, hornP(sx, -1.38, sx + s * 0.14, -1.48, sx + s * 0.05, -1.64, 0.026, 0.004, 6), s < 0 ? boneD : bone, true);
     fG(g, sx, -1.52, 0.34, `rgba(190,90,255,${0.45 + Math.sin(t * 4) * 0.2})`);
-    dFlame(g, sx, -1.4, 0.06, 0.2 + Math.abs(Math.sin(t * 10)) * 0.07, Math.sin(t * 7) * 0.03, '#c46bff', '#f3dcff');
+    dFlame(g, sx, -1.4, 0.065, 0.22 + Math.abs(Math.sin(t * 10)) * 0.07, Math.sin(t * 7) * 0.03, '#c46bff', '#f3dcff');
+    // the robe
     const hem = [];
     for (let i = 0; i <= 10; i++) hem.push(x - 0.5 + i * 0.1, (i % 2 ? 0.02 : 0.1) + Math.sin(t * 2 + i) * 0.01);
     const sh = -0.92 + b;
-    sS(g, p => { p.moveTo(x - 0.22, sh); p.quadraticCurveTo(x - 0.4, -0.5, hem[0], hem[1]); for (let i = 2; i < hem.length; i += 2) p.lineTo(hem[i], hem[i + 1]); p.quadraticCurveTo(x + 0.4, -0.5, x + 0.22, sh); p.closePath(); }, robe);
+    const R = qPath([x - 0.22, sh, x - 0.42, -0.5, hem[0], hem[1]]).concat(hem.slice(2), qPath([hem[20], hem[21], x + 0.42, -0.5, x + 0.22, sh]).slice(2));
+    part(g, R, robe);
+    inside(g, R, () => {
+      strokes(g, [x - 0.3, -0.7, x - 0.36, -0.35, x - 0.38, 0.05, x - 0.2, -0.75, x - 0.24, -0.35, x - 0.28, 0.05, x + 0.3, -0.7, x + 0.36, -0.35, x + 0.38, 0.05, x + 0.2, -0.75, x + 0.24, -0.35, x + 0.28, 0.05], 0.02, 'rgba(8,2,20,.4)');
+      strokes(g, [x - 0.33, -0.6, x - 0.35, -0.3, x - 0.34, 0.0, x + 0.25, -0.65, x + 0.28, -0.3, x + 0.3, 0.0], 0.008, 'rgba(180,120,255,.25)');
+    });
     // the void inside the robe
-    const vd = p => { p.moveTo(x - 0.03, sh + 0.06); p.quadraticCurveTo(x - 0.2, -0.4, x - 0.26, 0.06); p.lineTo(x + 0.3, 0.06); p.quadraticCurveTo(x + 0.22, -0.4, x + 0.05, sh + 0.06); p.closePath(); };
-    fS(g, vd, '#0b0420');
+    const V = qPath([x - 0.03, sh + 0.06, x - 0.2, -0.4, x - 0.26, 0.06, null, null, x + 0.3, 0.06, x + 0.22, -0.4, x + 0.05, sh + 0.06]);
+    fPart(g, V, '#0b0420', true);
     fG(g, x + 0.02, -0.32, 0.3, 'rgba(140,60,220,.45)');
     if (!INK) {
       for (let i = 0; i < 3; i++) fA(g, x + 0.02, -0.32, 0.05 + i * 0.05, t * (0.8 + i * 0.3) + i * 2, t * (0.8 + i * 0.3) + i * 2 + 3.6, 0.012, `rgba(200,140,255,${0.7 - i * 0.15})`);
-      if (DFINE) for (let i = 0; i < 12; i++) { const sx2 = x - 0.18 + ((i * 0.37) % 1) * 0.4, sy = -0.75 + ((i * 0.61) % 1) * 0.75, tw = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7); g.globalAlpha *= tw; circ(g, sx2, sy, 0.008 + (i % 3) * 0.004, i % 4 ? '#ffffff' : '#e2b5ff'); g.globalAlpha /= tw; }
-      g.beginPath(); vd(g); g.lineWidth = 0.02; g.strokeStyle = trim; g.stroke();
+      if (DFINE) for (let i = 0; i < 14; i++) { const sx2 = x - 0.18 + ((i * 0.37) % 1) * 0.4, sy = -0.75 + ((i * 0.61) % 1) * 0.75, tw = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7); g.globalAlpha *= tw; circ(g, sx2, sy, 0.008 + (i % 3) * 0.004, i % 4 ? '#ffffff' : '#e2b5ff'); g.globalAlpha /= tw; }
+      pathP(g, V); g.lineWidth = 0.024; g.strokeStyle = trim; g.stroke();
+      const L = []; for (let i = 0; i < 9; i++) { const f = i / 8, yy = sh + 0.1 + f * 0.85, xx = x - 0.03 - 0.2 * f - 0.03 * Math.sin(f * 3); L.push(xx - 0.012, yy, xx, yy - 0.015, xx + 0.012, yy); } strokes(g, L, 0.005, '#f0d8ff');
     }
+    // a mantle over the shoulders, spikes along it
     for (const s of [-1, 1]) {
-      sP(g, [x + s * 0.12, sh - 0.02, x + s * 0.4, sh + 0.0, x + s * 0.42, sh + 0.12, x + s * 0.16, sh + 0.14], robe2);
-      for (const d of [0.2, 0.3, 0.38]) sP(g, [x + s * (d - 0.03), sh, x + s * d, sh - 0.12, x + s * (d + 0.03), sh], '#2d1b3d');
+      for (const d of [0.2, 0.3, 0.38]) part(g, hornP(x + s * (d - 0.02), sh + 0.01, x + s * (d + 0.01), sh - 0.07, x + s * (d + 0.05), sh - 0.14, 0.028, 0.004, 4), dark, true);
+      const Mt = blob([x + s * 0.1, sh - 0.03, x + s * 0.3, sh - 0.04, x + s * 0.44, sh + 0.06, x + s * 0.42, sh + 0.16, x + s * 0.25, sh + 0.14, x + s * 0.12, sh + 0.12]);
+      part(g, Mt, robe2);
+      inside(g, Mt, () => strokes(g, [x + s * 0.15, sh + 0.1, x + s * 0.3, sh + 0.12, x + s * 0.42, sh + 0.14], 0.016, gold));
     }
-    sQ(g, x + 0.3, sh + 0.1, x + 0.48, -0.75, sx - 0.01, -0.62, 0.07, robe2); sO(g, sx, -0.62, 0.04, 0.04, bone);
+    // the arm reaching to the staff, a hand of bone round it
+    part(g, tube([x + 0.3, sh + 0.12, 0.06, x + 0.44, -0.74, 0.065, sx - 0.02, -0.63, 0.08], 4), robe2);
+    part(g, blob([sx - 0.04, -0.64, sx, -0.67, sx + 0.04, -0.63, sx + 0.025, -0.59, sx - 0.03, -0.6]), bone, true);
+    claws(g, sx + 0.02, -0.62, 1.9, 3, 0.05, 0.009, bone, 0.4, 0.8);
+    // the far hand, open, a spell of violet sparks in it
+    const ox = x - 0.42, oy = -0.62 + b;
+    part(g, tube([x - 0.3, sh + 0.12, 0.06, x - 0.42, -0.76, 0.065, ox, oy + 0.02, 0.075], 4), robe);
+    part(g, blob([ox - 0.03, oy, ox, oy - 0.03, ox + 0.03, oy, ox, oy + 0.025]), bone, true);
+    claws(g, ox - 0.01, oy - 0.02, -1.8, 4, 0.06, 0.008, bone, 0.35, -0.6);
+    fG(g, ox, oy - 0.1, 0.14, 'rgba(200,110,255,.55)');
+    if (!INK) for (let i = 0; i < 4; i++) { const an = t * 2 + i * 1.57; circ(g, ox + Math.cos(an) * 0.05, oy - 0.1 + Math.sin(an) * 0.03, 0.01, '#f0d8ff'); }
+    // the head: a halo of spikes, a hood, the skull mask with its horns
     const hx = x + 0.02, hy = -1.08 + b;
     for (let i = 0; i < 7; i++) {
-      const a = -Math.PI + 0.35 + i * (Math.PI - 0.7) / 6, ca = Math.cos(a), sa = Math.sin(a), r0 = 0.15, r1 = i === 3 ? 0.4 : i % 2 ? 0.3 : 0.34;
-      sP(g, [hx + ca * r0 - sa * 0.03, hy + sa * r0 + ca * 0.03, hx + ca * r1, hy + sa * r1, hx + ca * r0 + sa * 0.03, hy + sa * r0 - ca * 0.03], '#2d1b3d');
-      fC(g, hx + ca * r1, hy + sa * r1, 0.015, '#c46bff');
+      const an = -Math.PI + 0.35 + i * (Math.PI - 0.7) / 6, ca = Math.cos(an), sa = Math.sin(an), r0 = 0.15, r1 = i === 3 ? 0.42 : i % 2 ? 0.31 : 0.36;
+      part(g, [hx + ca * r0 - sa * 0.035, hy + sa * r0 + ca * 0.035, hx + ca * r1, hy + sa * r1, hx + ca * r0 + sa * 0.035, hy + sa * r0 - ca * 0.035], wood, true);
+      fG(g, hx + ca * r1, hy + sa * r1, 0.05, 'rgba(200,110,255,.6)');
+      fC(g, hx + ca * r1, hy + sa * r1, 0.016, '#e2b5ff');
     }
-    sO(g, hx, hy + 0.02, 0.17, 0.17, robe);
-    sQ(g, hx - 0.08, hy - 0.06, hx - 0.3, hy - 0.04, hx - 0.24, hy + 0.14, 0.05, bone);
-    sQ(g, hx + 0.08, hy - 0.06, hx + 0.3, hy - 0.04, hx + 0.24, hy + 0.14, 0.05, bone);
-    sP(g, [hx - 0.1, hy - 0.08, hx + 0.1, hy - 0.08, hx + 0.09, hy + 0.06, hx + 0.03, hy + 0.14, hx - 0.03, hy + 0.14, hx - 0.09, hy + 0.06], bone);
-    fP(g, [hx - 0.075, hy - 0.02, hx - 0.015, hy + 0.01, hx - 0.07, hy + 0.03], '#2a0f3a'); fP(g, [hx + 0.075, hy - 0.02, hx + 0.015, hy + 0.01, hx + 0.07, hy + 0.03], '#2a0f3a');
-    fEye(g, hx - 0.05, hy + 0.01, 0.014, '#f0c8ff', 'rgba(210,130,255,.6)'); fEye(g, hx + 0.05, hy + 0.01, 0.014, '#f0c8ff', 'rgba(210,130,255,.6)');
-    fP(g, [hx, hy - 0.07, hx + 0.02, hy - 0.04, hx, hy - 0.01, hx - 0.02, hy - 0.04], '#c46bff');
-    for (let i = 0; i < 4; i++) fL(g, hx - 0.03 + i * 0.02, hy + 0.09, hx - 0.03 + i * 0.02, hy + 0.13, 0.008, '#6a5a6a');
+    part(g, blob([hx - 0.17, hy + 0.06, hx - 0.15, hy - 0.08, hx, hy - 0.17, hx + 0.15, hy - 0.08, hx + 0.17, hy + 0.06, hx + 0.1, hy + 0.16, hx - 0.1, hy + 0.16]), robe);
+    for (const s of [-1, 1]) { const HS = qS(hx + s * 0.08, hy - 0.06, hx + s * 0.3, hy - 0.04, hx + s * 0.24, hy + 0.15, 0.045, 0.005); part(g, tubeP(HS), s < 0 ? boneD : bone); rings(g, HS, 1, 0.006, 'rgba(110,90,60,.55)'); }
+    const K = [hx - 0.1, hy - 0.08, hx, hy - 0.1, hx + 0.1, hy - 0.08, hx + 0.09, hy + 0.06, hx + 0.03, hy + 0.15, hx - 0.03, hy + 0.15, hx - 0.09, hy + 0.06];
+    part(g, K, bone);
+    inside(g, K, () => {
+      poly(g, [hx - 0.075, hy - 0.02, hx - 0.015, hy + 0.01, hx - 0.07, hy + 0.035], '#2a0f3a'); poly(g, [hx + 0.075, hy - 0.02, hx + 0.015, hy + 0.01, hx + 0.07, hy + 0.035], '#2a0f3a');
+      poly(g, [hx - 0.01, hy + 0.06, hx + 0.01, hy + 0.06, hx, hy + 0.04], '#2a0f3a');
+      strokes(g, [hx - 0.04, hy + 0.1, hx - 0.04, hy + 0.12, hx - 0.04, hy + 0.14, hx - 0.013, hy + 0.1, hx - 0.013, hy + 0.12, hx - 0.013, hy + 0.145, hx + 0.013, hy + 0.1, hx + 0.013, hy + 0.12, hx + 0.013, hy + 0.145, hx + 0.04, hy + 0.1, hx + 0.04, hy + 0.12, hx + 0.04, hy + 0.14], 0.006, '#6a5a6a');
+      strokes(g, [hx + 0.05, hy - 0.08, hx + 0.04, hy - 0.05, hx + 0.06, hy - 0.03], 0.005, 'rgba(90,70,60,.6)');
+    });
+    fEye(g, hx - 0.05, hy + 0.012, 0.015, '#f0c8ff', 'rgba(210,130,255,.6)'); fEye(g, hx + 0.05, hy + 0.012, 0.015, '#f0c8ff', 'rgba(210,130,255,.6)');
+    fP(g, [hx, hy - 0.075, hx + 0.02, hy - 0.045, hx, hy - 0.015, hx - 0.02, hy - 0.045], '#c46bff');
   } },
-  // a bat that is one big eye: a heavy lid that blinks now and then, a slit pupil, fangs and ragged wings
-  bat: { m: 0.6, box: [-0.4, -0.84, 0.4, -0.26], shadow: [0.12, 0.04, 0.2], draw(g, k) {
+  // a bat that is one big bloodshot eye in a knot of flesh: tall ears, a heavy lid that blinks now and then, a slit
+  // pupil, fangs under it, ragged wings with torn membranes, little claws dangling
+  bat: { m: 0.6, box: [-0.39, -0.89, 0.39, -0.2], shadow: [0.12, 0.04, 0.2], draw(g, k) {
     const { c, t, ph, W } = k, y = -(0.45 + Math.sin(ph * 0.6) * 0.05), flap = Math.sin(ph * 3);
-    const skin = c('#5e2438'), skin2 = c('#7c3349');
+    const skin = c('#5e2438'), skin2 = c('#7c3349'), bonec = c('#c47a88'), claw = c('#2a0a14');
     for (const s of [-1, 1]) {
-      sP(g, [s * 0.06, y - 0.03, s * 0.2, y - 0.16 - flap * 0.14, s * 0.35, y - 0.07 - flap * 0.12, s * 0.28, y - 0.01 - flap * 0.05, s * 0.23, y - 0.04, s * 0.18, y + 0.03, s * 0.13, y + 0.0, s * 0.08, y + 0.05], s > 0 ? skin2 : skin);
-      fL(g, s * 0.07, y - 0.03, s * 0.2, y - 0.15 - flap * 0.14, 0.012, 'rgba(255,170,170,.4)');
-      fL(g, s * 0.2, y - 0.15 - flap * 0.14, s * 0.23, y - 0.04, 0.008, 'rgba(255,170,170,.3)');
+      const wy = y - 0.17 - flap * 0.14;
+      const P = wingM(g, s * 0.07, y - 0.03, s * 0.2, wy, [s * 0.37, y - 0.1 - flap * 0.12, s * 0.34, y + 0.0 - flap * 0.06, s * 0.24, y + 0.05 - flap * 0.02], s * 0.08, y + 0.06, s > 0 ? skin2 : skin, bonec, 0.009, 0.35);
+      inside(g, P, () => { ell(g, s * 0.27, y - 0.04 - flap * 0.08, 0.018, 0.01, 'rgba(20,4,10,.7)'); ell(g, s * 0.21, y + 0.0 - flap * 0.04, 0.01, 0.007, 'rgba(20,4,10,.7)'); });
+      part(g, hornP(s * 0.2, wy, s * 0.205, wy - 0.03, s * 0.23, wy - 0.04, 0.008, 0.002, 4), bonec, true);
     }
-    sP(g, [-0.07, y - 0.07, -0.06, y - 0.18, -0.015, y - 0.1], skin); sP(g, [0.07, y - 0.07, 0.06, y - 0.18, 0.015, y - 0.1], skin);
-    fP(g, [-0.035, y + 0.08, -0.022, y + 0.125, -0.01, y + 0.085], '#fff4e8'); fP(g, [0.01, y + 0.085, 0.022, y + 0.125, 0.035, y + 0.08], '#fff4e8');
-    sO(g, 0, y, 0.1, 0.1, W ? '#fff6ee' : '#f3e8e0');
-    if (k.det) for (const a of [0.5, 2.2, 3.6, 5.2]) fQ(g, Math.cos(a) * 0.095, y + Math.sin(a) * 0.095, Math.cos(a + 0.3) * 0.07, y + Math.sin(a + 0.3) * 0.07, Math.cos(a) * 0.055, y + Math.sin(a) * 0.055, 0.007, 'rgba(200,40,40,.6)');
-    const ix = 0.025 + Math.sin(ph * 0.6) * 0.01;
-    fC(g, ix, y, 0.055, '#c4241a'); fC(g, ix, y, 0.043, '#ff6a2a');
-    fE(g, ix, y, 0.012, 0.036, '#14060a'); fC(g, ix - 0.018, y - 0.02, 0.012, '#ffffff');
+    // ears
+    for (const s of [-1, 1]) { part(g, [s * 0.025, y - 0.08, s * 0.075, y - 0.2, s * 0.09, y - 0.06], skin); fPart(g, [s * 0.045, y - 0.085, s * 0.072, y - 0.17, s * 0.078, y - 0.075], c('#b0566a'), true); }
+    // little feet dangling
+    for (const s of [-1, 1]) { strokes(g, [s * 0.03, y + 0.09, s * 0.035, y + 0.12, s * 0.03, y + 0.14], 0.012, skin); claws(g, s * 0.03, y + 0.14, 1.57, 2, 0.025, 0.006, claw, 0.6, 0.0); }
+    // the knot of flesh round the eye, fangs under it
+    const B = blob([-0.12, y + 0.0, -0.09, y - 0.09, 0.0, y - 0.125, 0.09, y - 0.09, 0.12, y + 0.0, 0.08, y + 0.09, 0.0, y + 0.11, -0.08, y + 0.09]);
+    part(g, B, skin);
+    part(g, hornP(-0.03, y + 0.09, -0.03, y + 0.12, -0.022, y + 0.14, 0.012, 0.002, 4), c('#fff4e8'), true);
+    part(g, hornP(0.03, y + 0.09, 0.03, y + 0.12, 0.022, y + 0.14, 0.012, 0.002, 4), c('#fff4e8'), true);
+    // the eye: a white ball with veins, an iris that glows, a slit pupil
+    const E = blob([-0.095, y, 0, y - 0.095, 0.095, y, 0, y + 0.095], 6);
+    if (!INK) {
+      hotP(g, E, -0.025, y - 0.03, 0.13, W ? '#fff6ee' : '#fffaf4', W ? '#fff6ee' : '#f3e4dc', W ? '#e8dcd6' : '#c9a4a0');
+      if (DFINE) strokes(g, [-0.09, y + 0.02, -0.07, y + 0.01, -0.055, y + 0.025, -0.07, y + 0.01, -0.065, y - 0.01, -0.055, y - 0.02, 0.09, y - 0.03, 0.075, y - 0.02, 0.065, y - 0.035, 0.075, y - 0.02, 0.07, y + 0.0, 0.06, y + 0.01, 0.0, y + 0.092, 0.01, y + 0.075, 0.0, y + 0.065, -0.06, y - 0.07, -0.05, y - 0.055, -0.04, y - 0.06], 0.005, 'rgba(200,30,40,.7)');
+      const ix = 0.025 + Math.sin(ph * 0.6) * 0.01;
+      hotP(g, blob([ix - 0.055, y, ix, y - 0.055, ix + 0.055, y, ix, y + 0.055], 5), ix, y, 0.055, '#ffd04a', '#ff6a2a', '#a8140e');
+      if (DFINE) { g.beginPath(); for (let i = 0; i < 10; i++) { const an = i * TAU / 10; g.moveTo(ix + Math.cos(an) * 0.018, y + Math.sin(an) * 0.018); g.lineTo(ix + Math.cos(an) * 0.05, y + Math.sin(an) * 0.05); } g.lineWidth = 0.004; g.strokeStyle = 'rgba(120,10,10,.5)'; g.stroke(); }
+      ell(g, ix, y, 0.012, 0.038, '#14060a'); circ(g, ix - 0.02, y - 0.022, 0.012, '#ffffff'); circ(g, ix + 0.018, y + 0.02, 0.005, 'rgba(255,255,255,.7)');
+    }
+    // the lids
     const blink = !k.spr && (t * 0.6 + ph * 0.37) % 4 < 0.14 ? 1 : 0, lid = blink ? 0.1 : -0.035;
-    fS(g, p => { p.moveTo(-0.104, y); p.arc(0, y, 0.104, Math.PI, TAU); p.quadraticCurveTo(0, y + lid * 2 + 0.02, -0.104, y); }, skin2);
-    fQ(g, -0.1, y + 0.0, 0, y + lid * 2 + 0.02, 0.1, y + 0.0, 0.012, c('#3a1220'));
+    const Ld = qPath([-0.104, y, -0.1, y - 0.11, 0, y - 0.104, 0.1, y - 0.11, 0.104, y, 0, y + lid * 2 + 0.02, -0.104, y]);
+    fPart(g, Ld, skin2);
+    fPart(g, qPath([-0.1, y + 0.03, 0, y + 0.13, 0.1, y + 0.03, 0, y + 0.075, -0.1, y + 0.03]), skin2, true);
+    if (!INK && DFINE) strokes(g, [-0.07, y + lid + 0.0, -0.075, y + lid + 0.02, -0.085, y + lid + 0.03, 0.0, y + lid + 0.017, 0.0, y + lid + 0.035, -0.005, y + lid + 0.05, 0.07, y + lid + 0.0, 0.075, y + lid + 0.02, 0.085, y + lid + 0.03], 0.005, c('#3a1220'));
   } },
-  // a goggled sapper imp hauling a bomb bigger than its head, the fuse already lit
-  bomber: { m: 1, box: [-0.31, -0.77, 0.18, 0.05], shadow: [0.19, 0.06], draw(g, k) {
-    const { c, t, ph } = k, x = k.atk * 0.08, y = -Math.abs(Math.sin(ph)) * 0.05, l = Math.sin(ph) * 0.05;
-    const skin = c('#e2702f'), dark = c('#9a3a14');
-    sL(g, x - 0.04, y - 0.1, x - 0.05 + l, -0.005, 0.04, dark); sL(g, x + 0.04, y - 0.1, x + 0.05 - l, -0.005, 0.04, dark);
+  // a goggled sapper imp with a bomb bigger than its head strapped to its back, a skull painted on it, the fuse
+  // already spitting sparks; two more bombs on its belt
+  bomber: { m: 1, box: [-0.31, -0.77, 0.32, 0.06], shadow: [0.19, 0.06], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, x = a * 0.08, y = -Math.abs(Math.sin(ph)) * 0.05, sw = Math.sin(ph), cw = Math.cos(ph);
+    const skin = c('#e2702f'), dark = c('#9a3a14'), claw = c('#2a1208'), iron = c('#2e2c36'), brass = c('#c8964a'), leather = c('#5e3b22'), horn = c('#f1dcb4');
+    const leg = s => {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.045, fx = x + 0.03 + q * 0.07, fy = -0.016 - lift;
+      part(g, tube([x - 0.01 + (s < 0 ? -0.02 : 0), y - 0.13, 0.036, x + 0.035 + q * 0.03, y - 0.085 - lift * 0.4, 0.024, x - 0.015 + q * 0.06, -0.045 - lift, 0.016, fx, fy, 0.015], 4), s < 0 ? dark : skin);
+      claws(g, fx + 0.006, fy + 0.003, 0.2, 3, 0.03, 0.007, claw, 0.45, 0.6);
+    };
+    leg(-1);
+    // the bomb on its back: iron, a band of rivets, a painted skull, a brass cap and the fuse
     const bx = x - 0.13, by = y - 0.28;
-    sQ(g, bx + 0.05, by - 0.12, bx + 0.11, by - 0.22, bx + 0.05, by - 0.28, 0.016, '#5a4630');
-    sO(g, bx, by, 0.14, 0.14, '#2e2c36');
-    fQ(g, bx - 0.13, by + 0.03, bx, by + 0.07, bx + 0.13, by + 0.03, 0.022, '#8a8a96');
-    fC(g, bx - 0.03, by - 0.03, 0.045, '#e8e2d0');
-    fC(g, bx - 0.047, by - 0.035, 0.012, '#2e2c36'); fC(g, bx - 0.013, by - 0.035, 0.012, '#2e2c36');
-    fP(g, [bx - 0.055, by - 0.005, bx - 0.005, by - 0.005, bx - 0.015, by + 0.025, bx - 0.045, by + 0.025], '#e8e2d0');
-    fE(g, bx - 0.06, by - 0.08, 0.035, 0.02, 'rgba(255,255,255,.22)');
+    const fq = qS(bx + 0.05, by - 0.12, bx + 0.11, by - 0.22, bx + 0.05, by - 0.28, 0.008, 0.007, 6);
+    part(g, tubeP(fq), c('#5a4630'), true);
+    part(g, blob([bx - 0.14, by, bx, by - 0.14, bx + 0.14, by, bx, by + 0.14], 6), iron);
+    if (!INK) {
+      part(g, tube([bx + 0.02, by - 0.15, 0.03, bx + 0.07, by - 0.13, 0.03]), brass, true);
+      strokes(g, [bx - 0.138, by + 0.02, bx, by + 0.075, bx + 0.135, by + 0.03], 0.026, '#6a6a76');
+      dots(g, [bx - 0.1, by + 0.05, 0.007, bx - 0.05, by + 0.067, 0.007, bx + 0.0, by + 0.073, 0.007, bx + 0.05, by + 0.067, 0.007, bx + 0.1, by + 0.05, 0.007], '#b4b4c0');
+      ell(g, bx - 0.03, by - 0.035, 0.045, 0.042, '#e8e2d0');
+      poly(g, [bx - 0.055, by - 0.005, bx - 0.005, by - 0.005, bx - 0.015, by + 0.03, bx - 0.045, by + 0.03], '#e8e2d0');
+      ell(g, bx - 0.047, by - 0.035, 0.013, 0.014, iron); ell(g, bx - 0.013, by - 0.035, 0.013, 0.014, iron);
+      poly(g, [bx - 0.03, by - 0.015, bx - 0.024, by - 0.003, bx - 0.036, by - 0.003], iron);
+      strokes(g, [bx - 0.045, by + 0.012, bx - 0.04, by + 0.03, bx - 0.035, by + 0.012, bx - 0.025, by + 0.012, bx - 0.02, by + 0.03, bx - 0.015, by + 0.012], 0.004, iron);
+      ell(g, bx - 0.065, by - 0.085, 0.04, 0.022, 'rgba(255,255,255,.25)');
+    }
     const sp = 0.06 + Math.abs(Math.sin(t * 20 + ph)) * 0.04, fx = bx + 0.05, fy = by - 0.29;
     fG(g, fx, fy, sp * 1.4, 'rgba(255,210,90,.9)');
-    for (let i = 0; i < 4; i++) { const a = t * 6 + i * 1.57; fL(g, fx, fy, fx + Math.cos(a) * sp * 0.8, fy + Math.sin(a) * sp * 0.8, 0.008, '#fff2a0'); }
+    if (!INK) { const L = []; for (let i = 0; i < 5; i++) { const an = t * 6 + i * 1.26; L.push(fx, fy, fx + Math.cos(an) * sp * 0.4, fy + Math.sin(an) * sp * 0.4, fx + Math.cos(an) * sp * 0.85, fy + Math.sin(an) * sp * 0.85); } strokes(g, L, 0.007, '#fff2a0'); }
     fC(g, fx, fy, 0.018, '#fff8d0');
-    sO(g, x, y - 0.14, 0.085, 0.085, skin);
-    fL(g, bx + 0.09, by - 0.09, x + 0.05, y - 0.09, 0.02, '#6a4422');
-    sL(g, x + 0.05, y - 0.16, x + 0.12, y - 0.12, 0.028, skin); sO(g, x + 0.125, y - 0.12, 0.022, 0.022, skin);
-    const hx = x + 0.035, hy = y - 0.28;
-    sP(g, [hx - 0.06, hy - 0.04, hx - 0.17, hy - 0.08, hx - 0.08, hy + 0.02], skin);
-    sQ(g, hx - 0.03, hy - 0.08, hx - 0.05, hy - 0.15, hx - 0.1, hy - 0.17, 0.022, '#f1dcb4');
-    sQ(g, hx + 0.04, hy - 0.08, hx + 0.07, hy - 0.15, hx + 0.03, hy - 0.18, 0.022, '#f1dcb4');
-    sO(g, hx, hy, 0.1, 0.095, skin);
-    fL(g, hx - 0.1, hy - 0.04, hx + 0.1, hy - 0.05, 0.022, '#4a2a18');
-    for (const ex of [0.005, 0.07]) { fC(g, hx + ex, hy - 0.035, 0.034, '#b0803c'); fC(g, hx + ex, hy - 0.035, 0.025, '#8ad8ff'); fC(g, hx + ex - 0.01, hy - 0.045, 0.008, '#ffffff'); }
-    fS(g, p => { p.moveTo(hx - 0.03, hy + 0.035); p.quadraticCurveTo(hx + 0.03, hy + 0.08, hx + 0.09, hy + 0.025); p.quadraticCurveTo(hx + 0.03, hy + 0.05, hx - 0.03, hy + 0.035); }, '#3a0e04');
-    fangs(g, hx - 0.01, hx + 0.07, hy + 0.04, 3, 0.016, '#fff4e0');
+    // the body, a strap across it, a belt with two little bombs
+    const T = blob([x - 0.07, y - 0.26, x - 0.085, y - 0.18, x - 0.06, y - 0.1, x + 0.02, y - 0.075, x + 0.08, y - 0.11, x + 0.085, y - 0.19, x + 0.05, y - 0.25]);
+    part(g, T, skin);
+    inside(g, T, () => {
+      g.globalAlpha = 0.85; ell(g, x + 0.04, y - 0.15, 0.05, 0.07, c('#f7a868')); g.globalAlpha = 1;
+      g.lineCap = 'round'; line(g, x + 0.05, y - 0.27, x - 0.09, y - 0.12, 0.024, leather); line(g, x - 0.09, y - 0.1, x + 0.09, y - 0.1, 0.022, leather); g.lineCap = 'butt';
+      dots(g, [x + 0.01, y - 0.215, 0.006, x - 0.04, y - 0.16, 0.006], brass);
+    });
+    for (const [ox, oy] of [[0.035, -0.085], [0.075, -0.09]]) { part(g, blob([x + ox - 0.02, y + oy, x + ox, y + oy - 0.02, x + ox + 0.02, y + oy, x + ox, y + oy + 0.02]), iron, true); fC(g, x + ox + 0.005, y + oy - 0.022, 0.005, '#ffcf60'); }
+    leg(1);
+    // the near arm holding the strap
+    part(g, tube([x + 0.04, y - 0.24, 0.026, x + 0.09, y - 0.17, 0.02, x + 0.12 + a * 0.06, y - 0.13 - a * 0.04, 0.016], 4), skin);
+    part(g, blob([x + 0.105 + a * 0.06, y - 0.14 - a * 0.04, x + 0.125 + a * 0.06, y - 0.155 - a * 0.04, x + 0.145 + a * 0.06, y - 0.13 - a * 0.04, x + 0.125 + a * 0.06, y - 0.11 - a * 0.04]), skin);
+    // the head: big pointed ears, little horns, goggles over the eyes, a grin
+    const hx = x + 0.035, hy = y - 0.33;
+    part(g, [hx - 0.06, hy - 0.035, hx - 0.18, hy - 0.08, hx - 0.13, hy - 0.025, hx - 0.15, hy + 0.0, hx - 0.07, hy + 0.025], skin);
+    fPart(g, [hx - 0.075, hy - 0.025, hx - 0.15, hy - 0.06, hx - 0.115, hy - 0.02, hx - 0.075, hy + 0.01], dark, true);
+    const H1 = qS(hx - 0.02, hy - 0.08, hx - 0.04, hy - 0.15, hx - 0.09, hy - 0.17, 0.018, 0.003), H2 = qS(hx + 0.045, hy - 0.08, hx + 0.075, hy - 0.15, hx + 0.035, hy - 0.18, 0.018, 0.003);
+    part(g, tubeP(H1), horn); part(g, tubeP(H2), horn); rings(g, H1, 2, 0.004, 'rgba(120,90,60,.6)'); rings(g, H2, 2, 0.004, 'rgba(120,90,60,.6)');
+    const H = blob([hx - 0.09, hy + 0.0, hx - 0.06, hy - 0.075, hx + 0.02, hy - 0.095, hx + 0.09, hy - 0.06, hx + 0.12, hy + 0.0, hx + 0.1, hy + 0.05, hx + 0.03, hy + 0.08, hx - 0.06, hy + 0.06]);
+    part(g, H, skin);
+    inside(g, H, () => {
+      hotP(g, qPath([hx - 0.02, hy + 0.035, hx + 0.035, hy + 0.08, hx + 0.1, hy + 0.025, hx + 0.035, hy + 0.05, hx - 0.02, hy + 0.035]), hx + 0.04, hy + 0.05, 0.06, '#ff9a4a', '#6a1006', '#3a0e04');
+      fangs(g, hx + 0.0, hx + 0.085, hy + 0.04, 4, 0.016, '#fff4e0');
+      dots(g, [hx + 0.115, hy + 0.0, 0.006], '#5a1a06');
+      g.lineCap = 'round'; line(g, hx - 0.1, hy - 0.035, hx + 0.12, hy - 0.045, 0.022, leather); g.lineCap = 'butt';
+    });
+    for (const ex of [0.01, 0.075]) { fC(g, hx + ex, hy - 0.035, 0.034, brass); fC(g, hx + ex, hy - 0.035, 0.025, '#5ab8e8'); fC(g, hx + ex + 0.004, hy - 0.03, 0.017, '#8ad8ff'); fC(g, hx + ex - 0.01, hy - 0.045, 0.008, '#ffffff'); }
   } },
-  // a wraith: a hooded cloak with nothing inside but two cold eyes, fraying away below, a lantern with a blue
-  // flame swinging from its bony hand, a chain trailing behind
-  wraith: { m: 0.6, box: [-0.42, -0.74, 0.45, 0.15], shadow: [0.14, 0.045, 0.18], draw(g, k) {
-    const { c, t, ph } = k, fl = Math.sin(ph * 0.6) * 0.03, y = -0.22 + fl;
-    const cloth = c('#9dbad4'), cloth2 = c('#c8deef'), dark = c('#6a86a2');
+  // a wraith: a hooded cloak with nothing inside it but two cold eyes, the cloth fraying away into strips below, a
+  // lantern with a blue flame swinging from a hand of bare bone, a broken chain trailing behind
+  wraith: { m: 0.6, box: [-0.39, -0.78, 0.53, 0.15], shadow: [0.14, 0.045, 0.18], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, fl = Math.sin(ph * 0.6) * 0.03, y = -0.22 + fl;
+    const cloth = c('#9dbad4'), cloth2 = c('#c8deef'), dark = c('#6a86a2'), bone = c('#e6eef4'), iron = c('#4a5462');
     fG(g, 0, y - 0.05, 0.4, 'rgba(150,210,255,.35)');
-    for (let i = 0; i < 4; i++) { const a = i * 0.06; fC(g, -0.14 - a * 1.4, y - 0.1 + Math.sin(t * 3 + i) * 0.02 + a * 0.6, 0.016, '#7c8ea0'); }
-    sS(g, p => {
-      p.moveTo(-0.12, y - 0.22); p.quadraticCurveTo(-0.2, y - 0.02, -0.16, y + 0.12);
-      for (let i = 0; i < 4; i++) { const tx = -0.16 + i * 0.08, w = Math.sin(t * 6 + i * 1.7) * 0.03; p.lineTo(tx + 0.04, y + 0.25 + w - (i % 2) * 0.05); p.lineTo(tx + 0.08, y + 0.12); }
-      p.quadraticCurveTo(0.2, y - 0.02, 0.12, y - 0.22); p.closePath();
-    }, cloth);
-    fL(g, -0.06, y - 0.12, -0.09, y + 0.15, 0.014, dark); fL(g, 0.03, y - 0.1, 0.04, y + 0.16, 0.014, dark);
-    sQ(g, 0.06, y - 0.16, 0.2, y - 0.14, 0.26, y - 0.07, 0.04, cloth2);
-    sL(g, 0.26, y - 0.07, 0.28, y - 0.05, 0.022, '#e6eef4');
-    const lx = 0.28 + Math.sin(ph * 1.2) * 0.02, ly = y + 0.07;
-    fL(g, 0.28, y - 0.05, lx, ly - 0.05, 0.008, '#3a4450');
-    fG(g, lx, ly, 0.14, 'rgba(120,240,255,.6)');
-    sP(g, [lx - 0.035, ly - 0.05, lx + 0.035, ly - 0.05, lx + 0.04, ly + 0.05, lx - 0.04, ly + 0.05], '#2e3a46');
-    fP(g, [lx - 0.022, ly - 0.035, lx + 0.022, ly - 0.035, lx + 0.026, ly + 0.035, lx - 0.026, ly + 0.035], '#9af6ff');
-    fC(g, lx, ly + 0.005, 0.014, '#ffffff');
-    sS(g, p => { p.moveTo(-0.13, y - 0.16); p.quadraticCurveTo(-0.15, y - 0.41, 0.02, y - 0.45); p.quadraticCurveTo(0.13, y - 0.43, 0.14, y - 0.28); p.quadraticCurveTo(0.15, y - 0.18, 0.1, y - 0.14); p.closePath(); }, cloth2);
-    fE(g, 0.035, y - 0.27, 0.07, 0.085, '#0b1622');
-    fEye(g, 0.008, y - 0.28, 0.016, '#9af6ff', 'rgba(120,240,255,.55)'); fEye(g, 0.06, y - 0.28, 0.016, '#9af6ff', 'rgba(120,240,255,.55)');
+    // the chain trailing behind it
+    if (!INK) { g.beginPath(); for (let i = 0; i < 6; i++) { const cx = -0.13 - i * 0.045, cy = y - 0.08 + Math.sin(t * 3 + i) * 0.015 + i * 0.02; g.moveTo(cx + (i % 2 ? 0.012 : 0.02), cy); g.ellipse(cx, cy, i % 2 ? 0.012 : 0.02, i % 2 ? 0.02 : 0.011, 0, 0, TAU); } g.lineWidth = 0.009; g.strokeStyle = '#6c7e92'; g.stroke(); }
+    // strips of the cloak fraying away
+    const S = [];
+    for (let i = 0; i < 5; i++) { const sx = -0.15 + i * 0.07, w = Math.sin(t * 6 + i * 1.7) * 0.03; S.push(sx, y + 0.08, 0.026, sx + w * 0.5, y + 0.17, 0.018, sx + w, y + 0.26 - (i % 2) * 0.05, 0.006); }
+    for (let i = 0; i < 5; i++) part(g, tube(S.slice(i * 9, i * 9 + 9), 4), i % 2 ? dark : cloth);
+    // the cloak
+    const C = qPath([-0.12, y - 0.22, -0.21, y - 0.02, -0.17, y + 0.12, null, null, 0.17, y + 0.12, 0.2, y - 0.02, 0.12, y - 0.22]);
+    part(g, C, cloth);
+    inside(g, C, () => strokes(g, [-0.06, y - 0.14, -0.09, y - 0.0, -0.1, y + 0.13, 0.03, y - 0.12, 0.05, y + 0.0, 0.04, y + 0.13, -0.14, y - 0.08, -0.16, y + 0.02, -0.15, y + 0.12], 0.016, 'rgba(70,100,140,.4)'));
+    // the arm: a sleeve, then bare bone, then the lantern on its chain
+    const lx = 0.3 + Math.sin(ph * 1.2) * 0.02 + a * 0.04, ly = y + 0.08;
+    part(g, tube([0.06, y - 0.16, 0.035, 0.16, y - 0.15, 0.04, 0.22, y - 0.1, 0.045], 4), cloth2);
+    strokes(g, [0.24, y - 0.09, 0.26, y - 0.08, 0.28, y - 0.06], 0.014, bone);
+    claws(g, 0.28, y - 0.06, 0.9, 3, 0.03, 0.006, bone, 0.5, 0.8);
+    if (!INK) strokes(g, [0.285, y - 0.045, (0.285 + lx) / 2, ly - 0.06, lx, ly - 0.055], 0.006, '#3a4450');
+    fG(g, lx, ly, 0.16, 'rgba(120,240,255,.6)');
+    part(g, [lx - 0.03, ly - 0.055, lx + 0.03, ly - 0.055, lx + 0.045, ly - 0.035, lx + 0.04, ly + 0.05, lx - 0.04, ly + 0.05, lx - 0.045, ly - 0.035], iron, true);
+    if (!INK) {
+      poly(g, [lx - 0.03, ly - 0.03, lx + 0.03, ly - 0.03, lx + 0.03, ly + 0.04, lx - 0.03, ly + 0.04], '#9af6ff');
+      dFlame(g, lx, ly + 0.035, 0.018, 0.06 + Math.abs(Math.sin(t * 12)) * 0.015, Math.sin(t * 8) * 0.008, '#40d8ff', '#ffffff');
+      strokes(g, [lx - 0.01, ly - 0.03, lx - 0.012, ly + 0.0, lx - 0.01, ly + 0.04, lx + 0.01, ly - 0.03, lx + 0.012, ly + 0.0, lx + 0.01, ly + 0.04], 0.006, iron);
+      part(g, [lx - 0.045, ly + 0.045, lx + 0.045, ly + 0.045, lx + 0.03, ly + 0.065, lx - 0.03, ly + 0.065], iron, true);
+      g.beginPath(); g.arc(lx, ly - 0.065, 0.014, 0, TAU); g.lineWidth = 0.006; g.strokeStyle = iron; g.stroke();
+    }
+    // the hood, empty but for two eyes
+    const Hd = qPath([-0.13, y - 0.16, -0.15, y - 0.41, 0.02, y - 0.45, 0.06, y - 0.47, 0.09, y - 0.5, 0.1, y - 0.44, 0.13, y - 0.43, 0.14, y - 0.28, 0.15, y - 0.18, 0.1, y - 0.14]);
+    part(g, Hd, cloth2);
+    inside(g, Hd, () => strokes(g, [-0.1, y - 0.2, -0.12, y - 0.32, -0.06, y - 0.4], 0.014, 'rgba(70,100,140,.35)'));
+    fE(g, 0.04, y - 0.27, 0.07, 0.088, '#0b1622');
+    fG(g, 0.035, y - 0.28, 0.1, 'rgba(120,240,255,.25)');
+    fEye(g, 0.012, y - 0.28, 0.015, '#9af6ff', 'rgba(120,240,255,.55)'); fEye(g, 0.064, y - 0.28, 0.015, '#9af6ff', 'rgba(120,240,255,.55)');
   } },
-  // a necromancer in a deer's skull with branching antlers, a soul burning green in the skull on its staff, two
-  // more souls circling it
-  necro: { m: 0.6, box: [-0.35, -0.91, 0.4, 0.1], shadow: [0.19, 0.06], draw(g, k) {
-    const { c, t, ph } = k, x = k.atk * 0.04, b = Math.sin(ph * 0.6) * 0.015;
-    const robe = c('#2f4632'), robe2 = c('#41603f'), bone = '#ece2c4';
+  // a necromancer in a deer's skull with branching antlers, a cloak of rags and a necklace of finger bones, a soul
+  // burning green in the skull on its staff, two more souls circling it
+  necro: { m: 0.6, box: [-0.35, -0.91, 0.44, 0.09], shadow: [0.19, 0.06], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, x = a * 0.04, b = Math.sin(ph * 0.6) * 0.015;
+    const robe = c('#2f4632'), robe2 = c('#41603f'), dark = c('#1c2a1e'), bone = c('#ece2c4'), boneD = c('#b8aa86'), wood = c('#5a4632');
+    // the staff
     const sx = x + 0.21;
-    sQ(g, sx, 0.0, sx + 0.04, -0.3, sx - 0.01, -0.6, 0.024, '#5a4632');
+    part(g, tube([sx, 0.0, 0.014, sx + 0.035, -0.3, 0.015, sx - 0.01, -0.6, 0.016], 4), wood, true);
+    if (!INK) strokes(g, [sx + 0.03, -0.25, sx + 0.035, -0.23, sx + 0.03, -0.21, sx + 0.02, -0.45, sx + 0.025, -0.43, sx + 0.018, -0.41], 0.006, 'rgba(20,10,5,.6)');
+    // the robe, ragged at the hem
     const hem = [];
-    for (let i = 0; i <= 6; i++) hem.push(x - 0.17 + i * 0.057, (i % 2 ? -0.02 : 0.05) + Math.sin(ph * 1.2 + i) * 0.01);
-    sS(g, p => { p.moveTo(x - 0.06, -0.45 + b); p.quadraticCurveTo(x - 0.2, -0.36, hem[0], hem[1]); for (let i = 2; i < hem.length; i += 2) p.lineTo(hem[i], hem[i + 1]); p.quadraticCurveTo(x + 0.17, -0.25, x + 0.1, -0.42 + b); p.closePath(); }, robe);
-    fP(g, [x - 0.01, -0.38, x + 0.07, -0.38, x + 0.08, -0.01, x - 0.03, -0.01], robe2);
-    for (let i = 0; i < 5; i++) fC(g, x - 0.06 + i * 0.035, -0.39 + Math.abs(i - 2) * -0.01 + 0.02, 0.014, '#e6dcc0');
-    sQ(g, x + 0.05, -0.38, x + 0.16, -0.33, sx - 0.003, -0.4, 0.055, robe); sO(g, sx, -0.4, 0.024, 0.024, bone);
+    for (let i = 0; i <= 8; i++) hem.push(x - 0.18 + i * 0.044, (i % 2 ? -0.03 : 0.05) + Math.sin(ph * 1.2 + i) * 0.01);
+    const R = qPath([x - 0.06, -0.46 + b, x - 0.21, -0.36, hem[0], hem[1]]).concat(hem.slice(2), qPath([hem[16], hem[17], x + 0.18, -0.25, x + 0.1, -0.43 + b]).slice(2));
+    part(g, R, robe);
+    inside(g, R, () => {
+      poly(g, [x - 0.01, -0.4, x + 0.07, -0.4, x + 0.09, 0.05, x - 0.04, 0.05], robe2);
+      strokes(g, [x - 0.12, -0.3, x - 0.14, -0.15, x - 0.12, 0.02, x + 0.12, -0.3, x + 0.14, -0.15, x + 0.12, 0.02, x - 0.06, -0.35, x - 0.07, -0.18, x - 0.06, 0.0], 0.012, 'rgba(10,20,10,.4)');
+      strokes(g, [x - 0.14, -0.2, x - 0.12, -0.18, x - 0.1, -0.2, x + 0.08, -0.12, x + 0.1, -0.1, x + 0.12, -0.12], 0.005, 'rgba(160,190,150,.5)');
+    });
+    // a necklace of finger bones
+    for (let i = 0; i < 6; i++) { const nx = x - 0.065 + i * 0.03, ny = -0.4 + b + Math.abs(i - 2.5) * -0.008 + 0.025; fPart(g, tube([nx, ny - 0.01, 0.007, nx + 0.003, ny + 0.025, 0.006]), bone, true); }
+    // the arm on the staff, a hand of bone
+    part(g, tube([x + 0.05, -0.38 + b, 0.03, x + 0.14, -0.34, 0.034, sx - 0.01, -0.39, 0.042], 4), robe);
+    part(g, blob([sx - 0.025, -0.4, sx + 0.0, -0.42, sx + 0.025, -0.4, sx + 0.015, -0.375, sx - 0.02, -0.38]), bone, true);
+    strokes(g, [sx - 0.02, -0.4, sx - 0.03, -0.38, sx - 0.022, -0.36, sx + 0.02, -0.405, sx + 0.03, -0.385, sx + 0.024, -0.365], 0.008, boneD);
+    // the deer's skull and its antlers
     const hx = x + 0.04, hy = -0.52 + b;
     for (const s of [-1, 1]) {
-      sQ(g, hx + s * 0.035, hy - 0.06, hx + s * 0.13, hy - 0.18, hx + s * 0.09, hy - 0.31, 0.022, bone);
-      sL(g, hx + s * 0.105, hy - 0.17, hx + s * 0.2, hy - 0.22, 0.017, bone);
-      sL(g, hx + s * 0.1, hy - 0.25, hx + s * 0.03, hy - 0.33, 0.015, bone);
-      sL(g, hx + s * 0.112, hy - 0.215, hx + s * 0.19, hy - 0.31, 0.015, bone);
+      const A1 = qS(hx + s * 0.035, hy - 0.06, hx + s * 0.13, hy - 0.18, hx + s * 0.09, hy - 0.31, 0.02, 0.008);
+      part(g, tubeP(A1), s < 0 ? boneD : bone);
+      part(g, hornP(hx + s * 0.105, hy - 0.17, hx + s * 0.15, hy - 0.18, hx + s * 0.2, hy - 0.22, 0.013, 0.004, 4), s < 0 ? boneD : bone, true);
+      part(g, hornP(hx + s * 0.1, hy - 0.25, hx + s * 0.07, hy - 0.3, hx + s * 0.03, hy - 0.33, 0.012, 0.004, 4), s < 0 ? boneD : bone, true);
+      part(g, hornP(hx + s * 0.112, hy - 0.215, hx + s * 0.16, hy - 0.26, hx + s * 0.19, hy - 0.31, 0.012, 0.004, 4), s < 0 ? boneD : bone, true);
+      rings(g, A1, 2, 0.004, 'rgba(110,90,60,.5)');
     }
-    sO(g, hx - 0.02, hy + 0.02, 0.1, 0.1, robe);
-    sP(g, [hx - 0.06, hy - 0.065, hx + 0.06, hy - 0.065, hx + 0.072, hy + 0.02, hx + 0.028, hy + 0.13, hx - 0.008, hy + 0.13, hx - 0.05, hy + 0.02], bone);
-    fE(g, hx - 0.028, hy - 0.015, 0.024, 0.02, '#0a120a'); fE(g, hx + 0.042, hy - 0.015, 0.024, 0.02, '#0a120a');
+    part(g, blob([hx - 0.12, hy + 0.02, hx - 0.09, hy - 0.06, hx - 0.02, hy - 0.08, hx + 0.08, hy - 0.04, hx + 0.08, hy + 0.08, hx - 0.06, hy + 0.1]), dark);
+    const K = blob([hx - 0.06, hy - 0.065, hx + 0.0, hy - 0.08, hx + 0.06, hy - 0.065, hx + 0.072, hy + 0.02, hx + 0.03, hy + 0.13, hx - 0.008, hy + 0.13, hx - 0.05, hy + 0.02]);
+    part(g, K, bone);
+    inside(g, K, () => {
+      ell(g, hx - 0.028, hy - 0.015, 0.024, 0.02, '#0a120a'); ell(g, hx + 0.042, hy - 0.015, 0.024, 0.02, '#0a120a');
+      strokes(g, [hx + 0.006, hy - 0.075, hx + 0.012, hy - 0.04, hx + 0.008, hy + 0.0, hx - 0.03, hy + 0.03, hx + 0.012, hy + 0.06, hx + 0.05, hy + 0.03], 0.005, 'rgba(110,90,60,.6)');
+      dots(g, [hx + 0.0, hy + 0.105, 0.007, hx + 0.02, hy + 0.105, 0.007], '#3a3020');
+    });
     fEye(g, hx - 0.026, hy - 0.015, 0.011, '#9aff7a', 'rgba(120,255,110,.6)'); fEye(g, hx + 0.04, hy - 0.015, 0.011, '#9aff7a', 'rgba(120,255,110,.6)');
-    fC(g, hx + 0.0, hy + 0.1, 0.007, '#3a3020'); fC(g, hx + 0.02, hy + 0.1, 0.007, '#3a3020');
+    // the skull on the staff with a soul burning in it
     const tx = sx - 0.01, ty = -0.62, fh = 0.12 + Math.abs(Math.sin(t * 9)) * 0.05;
     fG(g, tx, ty - 0.04, 0.2, 'rgba(110,255,110,.5)');
     dFlame(g, tx, ty - 0.02, 0.045, fh + 0.06, Math.sin(t * 7) * 0.02, '#6aff5a', '#d8ffc8');
-    sO(g, tx, ty, 0.042, 0.04, bone); fC(g, tx - 0.014, ty - 0.004, 0.01, '#1a3a12'); fC(g, tx + 0.014, ty - 0.004, 0.01, '#1a3a12');
-    for (let i = 0; i < 2; i++) { const a = ph * 1.2 + i * Math.PI, ox = x + Math.cos(a) * 0.26, oy = -0.3 + Math.sin(a * 2) * 0.08; fG(g, ox, oy, 0.08, 'rgba(140,255,130,.55)'); fC(g, ox, oy, 0.02, '#c8ffc0'); }
+    const SK = blob([tx - 0.042, ty, tx - 0.03, ty - 0.035, tx + 0.03, ty - 0.035, tx + 0.042, ty, tx + 0.02, ty + 0.045, tx - 0.02, ty + 0.045]);
+    part(g, SK, bone);
+    if (!INK) { ell(g, tx - 0.016, ty - 0.004, 0.012, 0.011, '#1a3a12'); ell(g, tx + 0.016, ty - 0.004, 0.012, 0.011, '#1a3a12'); circ(g, tx - 0.016, ty - 0.004, 0.005, '#9aff7a'); circ(g, tx + 0.016, ty - 0.004, 0.005, '#9aff7a'); strokes(g, [tx - 0.015, ty + 0.03, tx - 0.015, ty + 0.04, tx - 0.015, ty + 0.045, tx, ty + 0.03, tx, ty + 0.04, tx, ty + 0.045, tx + 0.015, ty + 0.03, tx + 0.015, ty + 0.04, tx + 0.015, ty + 0.045], 0.004, '#3a3020'); }
+    // two souls circling, each with a wisp of a tail
+    for (let i = 0; i < 2; i++) {
+      const an = ph * 1.2 + i * Math.PI, ox = x + Math.cos(an) * 0.26, oy = -0.3 + Math.sin(an * 2) * 0.08, tx2 = ox - Math.sin(an) * 0.06, ty2 = oy + 0.03;
+      fG(g, ox, oy, 0.08, 'rgba(140,255,130,.55)');
+      if (!INK) { strokes(g, [ox, oy, (ox + tx2) / 2, oy + 0.03, tx2, ty2 + 0.02], 0.014, 'rgba(160,255,150,.5)'); circ(g, ox, oy, 0.022, '#c8ffc0'); circ(g, ox - 0.007, oy - 0.003, 0.004, '#1a3a12'); circ(g, ox + 0.007, oy - 0.003, 0.004, '#1a3a12'); }
+    }
   } },
-  // a skeleton raised by the demons: horns on its skull, red sparks for eyes, a notched rusty sword and a shield
-  skeleton: { m: 1, box: [-0.2, -0.6, 0.3, 0.04], shadow: [0.15, 0.05], draw(g, k) {
-    const { c, t, ph } = k, x = k.atk * 0.08, y = -Math.abs(Math.sin(ph)) * 0.035, l = Math.sin(ph) * 0.05;
-    const bone = c('#ece5d0'), bone2 = c('#cfc6aa');
-    sL(g, x - 0.035, y - 0.13, x - 0.045 + l, -0.01, 0.024, bone); sL(g, x + 0.035, y - 0.13, x + 0.045 - l, -0.01, 0.024, bone);
-    sO(g, x - 0.09, y - 0.22, 0.075, 0.075, '#6a4a2c'); fA(g, x - 0.09, y - 0.22, 0.06, 0, TAU, 0.012, '#8a6a44');
-    fC(g, x - 0.09, y - 0.22, 0.02, '#a8aeb6'); fL(g, x - 0.13, y - 0.26, x - 0.05, y - 0.18, 0.012, '#9a2a24');
-    sL(g, x, y - 0.15, x + 0.005, y - 0.3, 0.022, bone);
-    sP(g, [x - 0.06, y - 0.155, x + 0.065, y - 0.155, x + 0.04, y - 0.07, x - 0.035, y - 0.085], '#7a2e2a');
-    sO(g, x + 0.005, y - 0.25, 0.065, 0.055, bone2);
-    for (let i = 0; i < 3; i++) fL(g, x - 0.045, y - 0.27 + i * 0.025, x + 0.055, y - 0.27 + i * 0.025, 0.01, 'rgba(60,40,30,.55)');
-    const sa = -0.9 + k.atk * 1.2, hx = x + 0.11, hy = y - 0.21, ca = Math.cos(sa), sn = Math.sin(sa);
-    sL(g, x + 0.03, y - 0.28, hx, hy, 0.02, bone);
-    sP(g, [hx + ca * 0.03 - sn * 0.02, hy + sn * 0.03 + ca * 0.02, hx + ca * 0.26, hy + sn * 0.26, hx + ca * 0.03 + sn * 0.02, hy + sn * 0.03 - ca * 0.02], '#aeaca6');
-    fC(g, hx + ca * 0.14, hy + sn * 0.14, 0.012, '#8a5a3a');
-    sL(g, hx - sn * 0.04, hy + ca * 0.04, hx + sn * 0.04, hy - ca * 0.04, 0.018, '#6a4a2c');
+  // a skeleton raised by the demons: real bones held together by nothing, horns on its skull, red sparks for eyes,
+  // a rag of a loincloth, a notched rusty sword and a round shield with a demon's mark on it
+  skeleton: { m: 1, box: [-0.2, -0.61, 0.46, 0.03], shadow: [0.15, 0.05], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, x = a * 0.06, y = -Math.abs(Math.sin(ph)) * 0.035, sw = Math.sin(ph), cw = Math.cos(ph);
+    const bone = c('#ece5d0'), bone2 = c('#cfc6aa'), joint = c('#b8ad8e'), wood = c('#6a4a2c'), rust = c('#9a8a7c');
+    // a bone: a shaft with knobs at both ends
+    const B = (x0, y0, x1, y1, r, col) => { part(g, tube([x0, y0, r * 1.25, (x0 + x1) / 2, (y0 + y1) / 2, r * 0.8, x1, y1, r * 1.2], 3), col, true); };
+    const leg = s => {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.035, kx = x + 0.015 + q * 0.035, ky = y - 0.085 - lift * 0.5, fx = x - 0.005 + q * 0.07, fy = -0.025 - lift, col = s < 0 ? bone2 : bone;
+      B(x + s * 0.02, y - 0.15, kx, ky, 0.012, col); B(kx, ky, fx, fy, 0.011, col);
+      part(g, [fx - 0.02, fy - 0.006, fx + 0.045, fy + 0.0, fx + 0.05, fy + 0.02, fx - 0.02, fy + 0.02], col, true);
+    };
+    leg(-1);
+    // the shield on the far arm
+    const shx = x - 0.09, shy = y - 0.24;
+    B(x - 0.03, y - 0.31, x - 0.07, y - 0.24, 0.011, bone2);
+    part(g, blob([shx - 0.075, shy, shx, shy - 0.075, shx + 0.075, shy, shx, shy + 0.075], 6), wood);
+    if (!INK) {
+      g.beginPath(); g.arc(shx, shy, 0.062, 0, TAU); g.lineWidth = 0.012; g.strokeStyle = c('#8a6a44'); g.stroke();
+      strokes(g, [shx - 0.07, shy - 0.02, shx, shy - 0.025, shx + 0.07, shy - 0.02, shx - 0.07, shy + 0.025, shx, shy + 0.02, shx + 0.07, shy + 0.025], 0.004, 'rgba(30,15,5,.5)');
+      strokes(g, [shx - 0.04, shy - 0.04, shx, shy, shx + 0.04, shy + 0.04, shx + 0.04, shy - 0.04, shx, shy, shx - 0.04, shy + 0.04], 0.012, c('#9a2a24'));
+      part(g, blob([shx - 0.02, shy, shx, shy - 0.02, shx + 0.02, shy, shx, shy + 0.02]), c('#a8aeb6'), true);
+    }
+    // pelvis, loincloth, spine, ribs
+    part(g, blob([x - 0.045, y - 0.16, x + 0.0, y - 0.175, x + 0.045, y - 0.16, x + 0.03, y - 0.13, x - 0.03, y - 0.13]), bone2);
+    part(g, [x - 0.05, y - 0.155, x + 0.05, y - 0.155, x + 0.04, y - 0.09 + Math.sin(ph * 2) * 0.008, x + 0.01, y - 0.105, x - 0.02, y - 0.08, x - 0.04, y - 0.1], c('#7a2e2a'), true);
+    if (!INK) { const L = []; for (let i = 0; i < 5; i++) { const vy = y - 0.175 - i * 0.028; L.push(x - 0.01, vy, x + 0.0, vy - 0.006, x + 0.012, vy); } strokes(g, L, 0.016, bone); }
+    part(g, tube([x + 0.002, y - 0.17, 0.009, x + 0.006, y - 0.31, 0.009]), bone, true);
+    const RC = blob([x - 0.05, y - 0.3, x - 0.01, y - 0.32, x + 0.05, y - 0.3, x + 0.06, y - 0.24, x + 0.03, y - 0.205, x - 0.035, y - 0.215]);
+    if (INK) part(g, RC, bone);
+    else { const L = []; for (let i = 0; i < 4; i++) { const ry = y - 0.29 + i * 0.023, w = 0.055 - Math.abs(i - 1) * 0.006; L.push(x + 0.005, ry, x - w, ry - 0.005, x - w * 0.7, ry + 0.02, x + 0.005, ry, x + w + 0.005, ry - 0.005, x + w * 0.75, ry + 0.02); } strokes(g, L, 0.012, bone); strokes(g, [x + 0.004, y - 0.3, x + 0.008, y - 0.26, x + 0.006, y - 0.22], 0.016, bone2); }
+    leg(1);
+    // the sword arm
+    const sa = -0.9 + a * 1.2, hx = x + 0.11, hy = y - 0.21, ca = Math.cos(sa), sn = Math.sin(sa);
+    B(x + 0.03, y - 0.3, x + 0.075, y - 0.24, 0.011, bone);
+    B(x + 0.075, y - 0.24, hx, hy, 0.01, bone);
+    const U = (u, v) => [hx + ca * u - sn * v, hy + sn * u + ca * v];
+    part(g, [...U(0.03, -0.018), ...U(0.12, -0.022), ...U(0.13, -0.012), ...U(0.15, -0.02), ...U(0.24, -0.012), ...U(0.28, 0), ...U(0.24, 0.016), ...U(0.03, 0.018)], rust, true);
+    if (!INK) { strokes(g, [...U(0.04, 0), ...U(0.14, 0.002), ...U(0.24, 0)], 0.005, 'rgba(60,40,30,.5)'); dots(g, [...U(0.08, 0.008), 0.008, ...U(0.19, -0.006), 0.007], 'rgba(150,70,30,.6)'); }
+    part(g, tube([...U(-0.03, 0), 0.01, ...U(0.03, 0), 0.01]), wood, true);
+    part(g, tube([...U(0.03, -0.045), 0.009, ...U(0.03, 0.045), 0.009]), c('#6a5a4a'), true);
+    part(g, blob([hx - 0.015, hy, hx, hy - 0.015, hx + 0.015, hy, hx, hy + 0.015]), bone, true);
+    // the skull: horns, a hinged jaw that chatters, eyes like coals
     const sx = x + 0.015, sy = y - 0.38, chat = Math.max(0, Math.sin(t * 10 + ph)) * 0.015;
-    sQ(g, sx - 0.04, sy - 0.05, sx - 0.06, sy - 0.11, sx - 0.1, sy - 0.12, 0.018, '#3a2a2a');
-    sQ(g, sx + 0.04, sy - 0.055, sx + 0.07, sy - 0.11, sx + 0.04, sy - 0.14, 0.018, '#3a2a2a');
-    sP(g, [sx - 0.035, sy + 0.035 + chat, sx + 0.06, sy + 0.035 + chat, sx + 0.05, sy + 0.085 + chat, sx - 0.025, sy + 0.075 + chat], bone);
-    sO(g, sx, sy, 0.075, 0.072, bone);
-    fE(g, sx - 0.012, sy - 0.005, 0.022, 0.022, '#1a0808'); fE(g, sx + 0.045, sy - 0.005, 0.022, 0.022, '#1a0808');
+    part(g, hornP(sx - 0.035, sy - 0.05, sx - 0.06, sy - 0.11, sx - 0.11, sy - 0.12, 0.016, 0.003, 5), c('#3a2a2a'));
+    part(g, hornP(sx + 0.04, sy - 0.055, sx + 0.07, sy - 0.11, sx + 0.035, sy - 0.15, 0.016, 0.003, 5), c('#3a2a2a'));
+    part(g, [sx - 0.035, sy + 0.035 + chat, sx + 0.06, sy + 0.035 + chat, sx + 0.05, sy + 0.085 + chat, sx - 0.025, sy + 0.075 + chat], bone);
+    const K = blob([sx - 0.075, sy + 0.0, sx - 0.05, sy - 0.06, sx + 0.02, sy - 0.075, sx + 0.07, sy - 0.04, sx + 0.08, sy + 0.02, sx + 0.06, sy + 0.05, sx + 0.0, sy + 0.05, sx - 0.05, sy + 0.04]);
+    part(g, K, bone);
+    inside(g, K, () => {
+      ell(g, sx - 0.012, sy - 0.005, 0.022, 0.022, '#1a0808'); ell(g, sx + 0.045, sy - 0.005, 0.022, 0.022, '#1a0808');
+      poly(g, [sx + 0.015, sy + 0.02, sx + 0.027, sy + 0.04, sx + 0.004, sy + 0.04], '#2a1010');
+      strokes(g, [sx - 0.04, sy - 0.05, sx - 0.02, sy - 0.035, sx - 0.025, sy - 0.015], 0.004, 'rgba(60,40,30,.6)');
+    });
     fEye(g, sx - 0.01, sy - 0.003, 0.009, '#ff5a3a', 'rgba(255,80,50,.6)'); fEye(g, sx + 0.045, sy - 0.003, 0.009, '#ff5a3a', 'rgba(255,80,50,.6)');
-    fP(g, [sx + 0.015, sy + 0.025, sx + 0.025, sy + 0.04, sx + 0.005, sy + 0.04], '#2a1010');
-    for (let i = 0; i < 4; i++) fL(g, sx - 0.02 + i * 0.02, sy + 0.04, sx - 0.02 + i * 0.02, sy + 0.06, 0.006, 'rgba(60,40,30,.6)');
-    if (k.det) fL(g, sx - 0.02, sy - 0.07, sx + 0.0, sy - 0.03, 0.006, 'rgba(60,40,30,.6)');
+    if (!INK) { const L = []; for (let i = 0; i < 4; i++) L.push(sx - 0.02 + i * 0.022, sy + 0.04, sx - 0.02 + i * 0.022, sy + 0.05, sx - 0.02 + i * 0.022, sy + 0.06); strokes(g, L, 0.005, 'rgba(60,40,30,.6)'); }
   } },
-  // a siege behemoth: a bulk in iron plates, a ram of iron with a spike on its head, a wooden tower on its back with
-  // demon archers' eyes glowing in the loophole and a banner on top
-  ram: { m: 0.7, box: [-0.42, -1.13, 0.73, 0.05], shadow: [0.44, 0.11], draw(g, k) {
-    const { c, t, ph } = k, sw = Math.sin(ph * 0.7), x = k.atk * 0.06, y = -Math.abs(sw) * 0.02, l = sw * 0.05;
-    const hide = c('#6e3c2e'), hide2 = c('#8a4e3c'), dark = c('#3f2219'), iron = '#6f7580', wood = '#7a5432', wood2 = '#5e3f24';
-    for (const [dx, s] of [[-0.24, 1], [-0.1, -1], [0.12, 1], [0.26, -1]]) sL(g, x + dx, y - 0.2, x + dx + s * l, -0.035, 0.09, dark);
-    sO(g, x, y - 0.3, 0.38, 0.2, hide);
-    fO(g, x + 0.02, y - 0.22, 0.28, 0.1, hide2);
-    sP(g, [x - 0.32, y - 0.4, x - 0.14, y - 0.5, x + 0.12, y - 0.5, x + 0.3, y - 0.4, x + 0.22, y - 0.36, x - 0.24, y - 0.35], iron);
-    for (let i = 0; i < 5; i++) fC(g, x - 0.22 + i * 0.11, y - 0.42, 0.014, '#aab0b8');
+  // a siege behemoth: a shaggy bulk in riveted iron plates, an iron ram's helm with a spike on its head, a tower of
+  // planks lashed to its back with demon archers' eyes glowing in the loophole and a banner on top
+  ram: { m: 0.7, box: [-0.42, -1.14, 0.79, 0.04], shadow: [0.44, 0.11], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, sw = Math.sin(ph * 0.7), cw = Math.cos(ph * 0.7), x = a * 0.06, y = -Math.abs(sw) * 0.02;
+    const hide = c('#6e3c2e'), hide2 = c('#8a4e3c'), dark = c('#3f2219'), iron = c('#6f7580'), wood = c('#7a5432'), wood2 = c('#5e3f24'), hoof = c('#241410'), rope = c('#b09060');
+    // four legs, the far pair darker
+    for (const [dx, s, far] of [[-0.21, 1, 1], [0.15, -1, 1], [-0.27, -1, 0], [0.09, 1, 0]]) {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.035, lx = x + dx + (far ? 0.05 : 0), fx = lx + q * 0.06;
+      part(g, tube([lx, y - 0.24, 0.07, lx + 0.015 + q * 0.03, y - 0.12, 0.055, fx, -0.045 - lift, 0.045], 4), far ? dark : hide);
+      part(g, [fx - 0.05, -0.04 - lift, fx + 0.05, -0.045 - lift, fx + 0.06, -lift, fx - 0.055, -lift], hoof, true);
+      if (!far && DFINE && !INK) strokes(g, [lx - 0.04, y - 0.18, lx - 0.03, y - 0.15, lx - 0.04, y - 0.12, lx + 0.04, y - 0.17, lx + 0.05, y - 0.14, lx + 0.04, y - 0.11], 0.006, 'rgba(30,10,5,.45)');
+    }
+    // the body, shaggy, under plates of riveted iron
+    const B = blob([x - 0.38, y - 0.3, x - 0.3, y - 0.45, x - 0.05, y - 0.5, x + 0.25, y - 0.46, x + 0.38, y - 0.3, x + 0.28, y - 0.15, x + 0.0, y - 0.12, x - 0.3, y - 0.16]);
+    part(g, B, hide);
+    inside(g, B, () => {
+      g.globalAlpha = 0.6; ell(g, x + 0.02, y - 0.2, 0.28, 0.08, hide2); g.globalAlpha = 1;
+      if (DFINE) { const L = []; for (let i = 0; i < 14; i++) { const fx = x - 0.33 + i * 0.05, fy = y - 0.2 + Math.sin(i * 2.3) * 0.03; L.push(fx, fy, fx + 0.01, fy + 0.03, fx - 0.005, fy + 0.06); } strokes(g, L, 0.007, 'rgba(40,15,8,.45)'); }
+      poly(g, [x - 0.33, y - 0.4, x - 0.14, y - 0.52, x + 0.12, y - 0.52, x + 0.31, y - 0.4, x + 0.23, y - 0.34, x - 0.25, y - 0.33], iron);
+      strokes(g, [x - 0.3, y - 0.39, x - 0.05, y - 0.46, x + 0.28, y - 0.39, x - 0.1, y - 0.5, x - 0.12, y - 0.42, x - 0.1, y - 0.34, x + 0.08, y - 0.5, x + 0.1, y - 0.42, x + 0.08, y - 0.34], 0.007, 'rgba(20,20,28,.5)');
+      dots(g, [x - 0.22, y - 0.38, 0.012, x - 0.15, y - 0.4, 0.012, x + 0.02, y - 0.415, 0.012, x + 0.16, y - 0.4, 0.012, x + 0.23, y - 0.38, 0.012], '#b4bac2');
+    });
+    // the tower lashed to its back
     const tx = x - 0.06;
-    fL(g, tx - 0.15, y - 0.5, x - 0.3, y - 0.3, 0.012, '#3a2a1a'); fL(g, tx + 0.15, y - 0.5, x + 0.26, y - 0.32, 0.012, '#3a2a1a');
+    if (!INK) strokes(g, [tx - 0.15, y - 0.5, x - 0.28, y - 0.4, x - 0.3, y - 0.28, tx + 0.15, y - 0.5, x + 0.24, y - 0.42, x + 0.26, y - 0.32], 0.012, rope);
     const bw = Math.sin(t * 5 + ph) * 0.025;
-    sL(g, tx + 0.1, y - 0.8, tx + 0.1, y - 1.06, 0.016, '#3a2a1a');
-    sP(g, [tx + 0.1, y - 1.05, tx + 0.29, y - 1.02 + bw, tx + 0.25, y - 0.97, tx + 0.3, y - 0.92 - bw, tx + 0.1, y - 0.92], '#b8282e');
-    fC(g, tx + 0.18, y - 0.985, 0.022, '#f0e6d0');
-    sP(g, [tx - 0.15, y - 0.47, tx + 0.15, y - 0.47, tx + 0.13, y - 0.74, tx - 0.13, y - 0.74], wood);
-    sP(g, [tx - 0.15, y - 0.74, tx - 0.15, y - 0.82, tx - 0.085, y - 0.82, tx - 0.085, y - 0.775, tx - 0.03, y - 0.775, tx - 0.03, y - 0.82, tx + 0.03, y - 0.82, tx + 0.03, y - 0.775, tx + 0.085, y - 0.775, tx + 0.085, y - 0.82, tx + 0.15, y - 0.82, tx + 0.15, y - 0.74], wood2);
-    for (let i = 1; i < 4; i++) fL(g, tx - 0.14, y - 0.47 - i * 0.068, tx + 0.14, y - 0.47 - i * 0.068, 0.008, 'rgba(40,25,10,.5)');
-    fP(g, [tx - 0.06, y - 0.66, tx + 0.06, y - 0.66, tx + 0.06, y - 0.6, tx - 0.06, y - 0.6], '#1a0e06');
+    part(g, tube([tx + 0.1, y - 0.8, 0.009, tx + 0.1, y - 1.07, 0.009]), c('#3a2a1a'), true);
+    part(g, [tx + 0.1, y - 1.05, tx + 0.29, y - 1.02 + bw, tx + 0.25, y - 0.97, tx + 0.3, y - 0.92 - bw, tx + 0.1, y - 0.92], c('#b8282e'));
+    if (!INK) { circ(g, tx + 0.18, y - 0.985, 0.024, '#f0e6d0'); poly(g, [tx + 0.165, y - 0.99, tx + 0.18, y - 1.0, tx + 0.195, y - 0.99, tx + 0.18, y - 0.97], '#b8282e'); }
+    const Tw = [tx - 0.15, y - 0.47, tx + 0.15, y - 0.47, tx + 0.13, y - 0.74, tx - 0.13, y - 0.74];
+    part(g, Tw, wood);
+    part(g, [tx - 0.15, y - 0.74, tx - 0.15, y - 0.82, tx - 0.085, y - 0.82, tx - 0.085, y - 0.775, tx - 0.03, y - 0.775, tx - 0.03, y - 0.82, tx + 0.03, y - 0.82, tx + 0.03, y - 0.775, tx + 0.085, y - 0.775, tx + 0.085, y - 0.82, tx + 0.15, y - 0.82, tx + 0.15, y - 0.74], wood2);
+    inside(g, Tw, () => {
+      const L = [], N = [];
+      for (let i = 1; i < 4; i++) L.push(tx - 0.15, y - 0.47 - i * 0.068, tx, y - 0.47 - i * 0.068 + 0.003, tx + 0.15, y - 0.47 - i * 0.068);
+      for (let i = 0; i < 4; i++) for (const d of [-0.1, 0.1]) N.push(tx + d, y - 0.5 - i * 0.068, 0.006);
+      strokes(g, L, 0.007, 'rgba(40,25,10,.55)'); dots(g, N, '#2a2a30');
+      strokes(g, [tx - 0.05, y - 0.55, tx - 0.03, y - 0.56, tx - 0.0, y - 0.555, tx + 0.04, y - 0.69, tx + 0.07, y - 0.7, tx + 0.1, y - 0.69], 0.004, 'rgba(40,25,10,.5)');
+      poly(g, [tx - 0.06, y - 0.66, tx + 0.06, y - 0.66, tx + 0.06, y - 0.6, tx - 0.06, y - 0.6], '#1a0e06');
+    });
     fEye(g, tx - 0.025, y - 0.63, 0.009, '#ffb431', 'rgba(255,160,40,.6)'); fEye(g, tx + 0.015, y - 0.63, 0.009, '#ffb431', 'rgba(255,160,40,.6)');
+    // the head in its iron helm, curled horns, a spike for butting, a tusk
     const hx = x + 0.34, hy = y - 0.3;
-    sO(g, hx - 0.02, hy + 0.03, 0.14, 0.13, hide);
-    sQ(g, hx - 0.05, hy - 0.1, hx - 0.06, hy - 0.27, hx + 0.08, hy - 0.27, 0.042, '#e8d7b0');
-    sP(g, [hx - 0.08, hy - 0.14, hx + 0.12, hy - 0.12, hx + 0.18, hy - 0.02, hx + 0.16, hy + 0.1, hx - 0.06, hy + 0.08], iron);
-    sP(g, [hx + 0.17, hy - 0.06, hx + 0.37, hy - 0.01, hx + 0.17, hy + 0.05], '#c8ced6');
-    fL(g, hx - 0.06, hy - 0.02, hx + 0.16, hy - 0.01, 0.012, '#4a4f58');
-    fG(g, hx + 0.08, hy - 0.06, 0.08, 'rgba(255,120,40,.6)'); fL(g, hx + 0.04, hy - 0.06, hx + 0.13, hy - 0.06, 0.018, '#ff8a3a');
-    fP(g, [hx + 0.05, hy + 0.08, hx + 0.08, hy + 0.17, hx + 0.1, hy + 0.08], '#fff4e0');
-    for (const [px, py] of [[-0.04, -0.1], [0.1, -0.09], [-0.04, 0.05], [0.13, 0.06]]) fC(g, hx + px, hy + py, 0.012, '#aab0b8');
+    part(g, blob([hx - 0.15, hy + 0.02, hx - 0.1, hy - 0.1, hx + 0.02, hy - 0.12, hx + 0.14, hy - 0.05, hx + 0.16, hy + 0.08, hx + 0.05, hy + 0.14, hx - 0.1, hy + 0.12]), hide);
+    const HS = crPts([hx - 0.05, hy - 0.1, 0.035, hx - 0.07, hy - 0.22, 0.03, hx + 0.03, hy - 0.28, 0.024, hx + 0.1, hy - 0.22, 0.016, hx + 0.08, hy - 0.16, 0.008], 3, false, 4);
+    part(g, tubeP(HS), c('#e8d7b0'));
+    rings(g, HS, 2, 0.006, 'rgba(120,95,60,.6)');
+    const Hm = [hx - 0.08, hy - 0.14, hx + 0.12, hy - 0.12, hx + 0.18, hy - 0.02, hx + 0.16, hy + 0.1, hx - 0.06, hy + 0.08];
+    part(g, Hm, iron);
+    part(g, [hx + 0.17, hy - 0.06, hx + 0.37, hy - 0.01, hx + 0.17, hy + 0.05], c('#c8ced6'));
+    if (!INK) {
+      strokes(g, [hx - 0.06, hy - 0.02, hx + 0.05, hy - 0.015, hx + 0.16, hy - 0.01], 0.012, '#4a4f58');
+      fG(g, hx + 0.08, hy - 0.06, 0.08, 'rgba(255,120,40,.6)');
+      strokes(g, [hx + 0.04, hy - 0.06, hx + 0.085, hy - 0.065, hx + 0.13, hy - 0.06], 0.018, '#ff8a3a');
+      dots(g, [hx - 0.04, hy - 0.1, 0.012, hx + 0.1, hy - 0.09, 0.012, hx - 0.04, hy + 0.05, 0.012, hx + 0.13, hy + 0.06, 0.012], '#b4bac2');
+      strokes(g, [hx + 0.2, hy - 0.04, hx + 0.28, hy - 0.02, hx + 0.34, hy - 0.01], 0.004, 'rgba(255,255,255,.6)');
+    }
+    part(g, hornP(hx + 0.06, hy + 0.08, hx + 0.08, hy + 0.14, hx + 0.12, hy + 0.15, 0.016, 0.003, 4), c('#fff4e0'), true);
   } },
-  // a war drummer: an ogre of a demon whose great belly is itself a drum; it beats it with two bones, and the
-  // booms roll out in rings; a crest of horns and war paint
-  drummer: { m: 0.8, box: [-0.28, -1.05, 0.51, 0.05], shadow: [0.28, 0.08], draw(g, k) {
-    const { c, t, ph } = k, sw = Math.sin(ph * 0.8), x = k.atk * 0.04, y = -Math.abs(sw) * 0.03, l = sw * 0.05;
-    const hide = c('#9e2f27'), dark = c('#6a1c16'), bone = '#efe3c6', b1 = Math.max(0, Math.sin(ph * 2.4)), b2 = Math.max(0, -Math.sin(ph * 2.4));
-    sL(g, x - 0.1, y - 0.2, x - 0.11 + l, -0.03, 0.09, dark); sL(g, x + 0.1, y - 0.2, x + 0.11 - l, -0.03, 0.09, dark);
-    sL(g, x - 0.18, y - 0.5, x - 0.06, y - 0.43 - b2 * 0.14, 0.065, dark);
-    sL(g, x - 0.05, y - 0.43 - b2 * 0.14, x + 0.04, y - 0.36 - b2 * 0.2, 0.026, bone); sO(g, x + 0.045, y - 0.36 - b2 * 0.2, 0.026, 0.026, bone);
-    sO(g, x, y - 0.38, 0.24, 0.25, hide);
-    const dx = x + 0.05, dy = y - 0.33, hit = Math.max(b1, b2);
-    fE(g, dx, dy, 0.175, 0.175, '#5a3418');
-    fE(g, dx, dy, 0.15, 0.15, hit > 0.85 ? '#fff0cc' : '#ecd6ac');
-    if (k.det) for (let i = 0; i < 12; i++) { const a = i * TAU / 12, a2 = a + TAU / 24; fL(g, dx + Math.cos(a) * 0.15, dy + Math.sin(a) * 0.15, dx + Math.cos(a2) * 0.172, dy + Math.sin(a2) * 0.172, 0.008, '#c8a060'); }
-    fC(g, dx, dy, 0.06, '#b02a20'); fC(g, dx, dy, 0.032, '#ecd6ac'); fE(g, dx, dy, 0.01, 0.028, '#b02a20');
-    if (!INK) for (let i = 0; i < 2; i++) { const p = ((ph * 2.4 / Math.PI) % 1 + 1 + i * 0.5) % 1; fA(g, dx, dy, 0.2 + p * 0.28, -0.7, 0.7, 0.022 * (1 - p), `rgba(255,190,90,${0.7 * (1 - p)})`); }
-    sL(g, x + 0.2, y - 0.5, x + 0.16, y - 0.42 - b1 * 0.14, 0.07, hide);
-    sL(g, x + 0.15, y - 0.43 - b1 * 0.14, x + 0.07, y - 0.36 - b1 * 0.2, 0.026, bone); sO(g, x + 0.065, y - 0.36 - b1 * 0.2, 0.026, 0.026, bone);
-    const hx = x + 0.03, hy = y - 0.66;
-    for (const [d, h, col] of [[-0.04, 0.2, '#ff7a2a'], [0.0, 0.26, '#ffc24a'], [0.04, 0.2, '#ff7a2a']]) sP(g, [hx + d - 0.025, hy - 0.08, hx + d * 2, hy - 0.08 - h, hx + d + 0.025, hy - 0.08], col);
-    sQ(g, hx - 0.07, hy - 0.05, hx - 0.22, hy - 0.08, hx - 0.2, hy - 0.26, 0.04, '#e8d7b0');
-    sQ(g, hx + 0.08, hy - 0.05, hx + 0.23, hy - 0.08, hx + 0.21, hy - 0.26, 0.04, '#e8d7b0');
-    sO(g, hx, hy, 0.1, 0.095, hide);
-    fL(g, hx - 0.07, hy - 0.03, hx + 0.1, hy - 0.035, 0.018, '#f4ead4');
+  // a war drummer: an ogre of a demon whose great belly is itself a drum, laced tight; it beats it with two thigh
+  // bones and the booms roll out in rings; a crest of horns, war paint, a skirt of hide
+  drummer: { m: 0.8, box: [-0.26, -1.04, 0.55, 0.04], shadow: [0.28, 0.08], draw(g, k) {
+    const { c, t, ph } = k, a = k.atk, sw = Math.sin(ph * 0.8), cw = Math.cos(ph * 0.8), x = a * 0.04, y = -Math.abs(sw) * 0.03;
+    const hide = c('#9e2f27'), dark = c('#6a1c16'), bone = c('#efe3c6'), boneD = c('#c4b48e'), horn = c('#e8d7b0'), skin = c('#ecd6ac'), rim = c('#6a4020'), paint = '#f4ead4';
+    const b1 = Math.max(0, Math.sin(ph * 2.4)), b2 = Math.max(0, -Math.sin(ph * 2.4));
+    // a stick: a thigh bone with knobs
+    const stick = (x0, y0, x1, y1) => part(g, tube([x0, y0, 0.018, (x0 + x1) / 2, (y0 + y1) / 2, 0.011, x1, y1, 0.022], 3), bone, true);
+    for (const s of [-1, 1]) {
+      const q = sw * s, lift = Math.max(0, cw * s) * 0.04, lx = x + s * 0.1, fx = lx + q * 0.05;
+      part(g, tube([lx, y - 0.22, 0.07, lx + 0.02 + q * 0.02, y - 0.12, 0.058, fx, -0.045 - lift, 0.045], 4), s < 0 ? dark : hide);
+      part(g, [fx - 0.05, -0.05 - lift, fx + 0.04, -0.055 - lift, fx + 0.08, -lift, fx - 0.055, -lift], c('#3a1410'), true);
+    }
+    // the far arm and its stick
+    part(g, tube([x - 0.17, y - 0.52, 0.055, x - 0.15, y - 0.44 - b2 * 0.08, 0.048, x - 0.06, y - 0.43 - b2 * 0.14, 0.04], 4), dark);
+    stick(x - 0.06, y - 0.44 - b2 * 0.14, x + 0.045, y - 0.36 - b2 * 0.2);
+    // the body, a skirt of hide below
+    const T = blob([x - 0.22, y - 0.32, x - 0.2, y - 0.52, x - 0.05, y - 0.64, x + 0.12, y - 0.6, x + 0.24, y - 0.46, x + 0.22, y - 0.25, x + 0.08, y - 0.15, x - 0.12, y - 0.16]);
+    part(g, T, hide);
+    part(g, [x - 0.19, y - 0.22, x + 0.21, y - 0.22, x + 0.2, y - 0.1, x + 0.12, y - 0.14, x + 0.06, y - 0.08, x - 0.0, y - 0.13, x - 0.07, y - 0.08, x - 0.13, y - 0.13, x - 0.2, y - 0.1], c('#7a5a3a'), true);
+    inside(g, T, () => strokes(g, [x - 0.16, y - 0.5, x - 0.1, y - 0.44, x - 0.12, y - 0.36, x + 0.04, y - 0.58, x + 0.1, y - 0.55, x + 0.16, y - 0.5], 0.012, 'rgba(60,8,8,.4)'));
+    // the drum in its belly: a wooden rim, a laced hide, a painted mark
+    const dx = x + 0.05, dy = y - 0.35, hit = Math.max(b1, b2);
+    part(g, blob([dx - 0.175, dy, dx, dy - 0.175, dx + 0.175, dy, dx, dy + 0.175], 6), rim);
+    if (!INK) {
+      hotP(g, blob([dx - 0.15, dy, dx, dy - 0.15, dx + 0.15, dy, dx, dy + 0.15], 6), dx - 0.04, dy - 0.05, 0.2, hit > 0.85 ? '#fffaf0' : '#fff4dc', hit > 0.85 ? '#fff0cc' : skin, '#c8a878');
+      if (DFINE) { const L = []; for (let i = 0; i < 12; i++) { const an = i * TAU / 12, a2 = an + TAU / 24; L.push(dx + Math.cos(an) * 0.15, dy + Math.sin(an) * 0.15, dx + Math.cos(an + 0.13) * 0.162, dy + Math.sin(an + 0.13) * 0.162, dx + Math.cos(a2) * 0.173, dy + Math.sin(a2) * 0.173); } strokes(g, L, 0.008, '#c8a060'); }
+      circ(g, dx, dy, 0.06, c('#b02a20')); circ(g, dx, dy, 0.035, skin); poly(g, [dx, dy - 0.03, dx + 0.012, dy, dx, dy + 0.03, dx - 0.012, dy], c('#b02a20'));
+      for (let i = 0; i < 2; i++) { const p = ((ph * 2.4 / Math.PI) % 1 + 1 + i * 0.5) % 1; fA(g, dx, dy, 0.2 + p * 0.28, -0.7, 0.7, 0.022 * (1 - p), `rgba(255,190,90,${0.7 * (1 - p)})`); }
+    }
+    // the near arm and its stick
+    part(g, tube([x + 0.2, y - 0.52, 0.06, x + 0.22, y - 0.44 - b1 * 0.08, 0.052, x + 0.16, y - 0.43 - b1 * 0.14, 0.044], 4), hide);
+    if (!INK) strokes(g, [x + 0.19, y - 0.5, x + 0.21, y - 0.47, x + 0.22, y - 0.44 - b1 * 0.08], 0.01, paint);
+    stick(x + 0.15, y - 0.44 - b1 * 0.14, x + 0.065, y - 0.36 - b1 * 0.2);
+    // the head: a crest of horns, war paint, tusks
+    const hx = x + 0.04, hy = y - 0.68;
+    for (const [d, h] of [[-0.05, 0.16], [0.0, 0.22], [0.05, 0.16]]) part(g, hornP(hx + d, hy - 0.07, hx + d * 1.6 - 0.02, hy - 0.07 - h * 0.6, hx + d * 2.2 - 0.05, hy - 0.07 - h, 0.022, 0.003, 5), horn, true);
+    const HL = qS(hx - 0.07, hy - 0.05, hx - 0.22, hy - 0.08, hx - 0.2, hy - 0.26, 0.04, 0.004), HR = qS(hx + 0.08, hy - 0.05, hx + 0.23, hy - 0.08, hx + 0.21, hy - 0.26, 0.04, 0.004);
+    part(g, tubeP(HL), horn); part(g, tubeP(HR), horn); rings(g, HL, 1, 0.006, 'rgba(120,95,60,.55)'); rings(g, HR, 1, 0.006, 'rgba(120,95,60,.55)');
+    const H = blob([hx - 0.1, hy + 0.02, hx - 0.08, hy - 0.07, hx + 0.02, hy - 0.1, hx + 0.1, hy - 0.06, hx + 0.12, hy + 0.02, hx + 0.08, hy + 0.08, hx - 0.05, hy + 0.08]);
+    part(g, H, hide);
+    inside(g, H, () => {
+      strokes(g, [hx - 0.08, hy - 0.03, hx + 0.01, hy - 0.04, hx + 0.11, hy - 0.035, hx - 0.03, hy + 0.0, hx - 0.04, hy + 0.03, hx - 0.03, hy + 0.06, hx + 0.09, hy + 0.0, hx + 0.1, hy + 0.03, hx + 0.09, hy + 0.06], 0.012, paint);
+      hotP(g, blob([hx + 0.0, hy + 0.04, hx + 0.035, hy + 0.025 - hit * 0.005, hx + 0.07, hy + 0.04, hx + 0.035, hy + 0.055 + hit * 0.02]), hx + 0.035, hy + 0.045, 0.04, '#ff8a3a', '#5a0a04', '#3a0804');
+    });
     fEye(g, hx - 0.005, hy - 0.03, 0.014, '#ffd04a', 'rgba(255,200,60,.5)'); fEye(g, hx + 0.06, hy - 0.035, 0.014, '#ffd04a', 'rgba(255,200,60,.5)');
-    fE(g, hx + 0.035, hy + 0.04, 0.035, 0.012 + hit * 0.022, '#3a0804');
-    fL(g, hx - 0.02, hy + 0.0, hx - 0.03, hy + 0.05, 0.01, '#f4ead4'); fL(g, hx + 0.09, hy - 0.005, hx + 0.1, hy + 0.045, 0.01, '#f4ead4');
+    part(g, [hx - 0.04, hy - 0.06, hx + 0.03, hy - 0.075, hx + 0.1, hy - 0.06, hx + 0.03, hy - 0.05], dark, true);
+    part(g, hornP(hx + 0.0, hy + 0.06, hx - 0.01, hy + 0.02, hx - 0.025, hy + 0.0, 0.012, 0.003, 4), c('#fff4e0'), true);
+    part(g, hornP(hx + 0.075, hy + 0.06, hx + 0.085, hy + 0.02, hx + 0.1, hy + 0.0, 0.012, 0.003, 4), c('#fff4e0'), true);
   } },
 };
 // one demon in its own frame (feet at 0,0, facing right): the ink silhouette, unless it is a ghost, then the body
 function demonBody(g, A, k, ink) {
   DFINE = k.det;
+  if (A.sc) { g.save(); g.scale(A.sc, A.sc); }
   if (ink) try { INK = 0.022; INKP = new Path2D(); A.draw(g, k); inkFlush(g); } finally { INK = 0; INKP = null; }
   A.draw(g, k);
+  if (A.sc) g.restore();
   DFINE = true;
 }
-// Cached walk cycles. In battle a demon is not drawn shape by shape each frame: its walk cycle is cut into frames
-// (one every 0.3 of its phase, so that legs, wings and flames still move smoothly), each frame is drawn once at the
-// screen's scale into a small canvas, and every demon of that kind and colour reuses them. Demons that flash, strike,
-// fade into shadow or are bosses are drawn live. The frames are dropped when the screen or quality changes.
-const DSPR = new Map();
-let dsprPx = 0;
+// Cached frames. In battle a demon is not painted shape by shape each frame: its walk cycle is cut into frames (one
+// every 0.3 of its phase, so that legs, wings and flames still move smoothly), each frame is painted once at the
+// screen's scale into a small canvas, and every demon of that kind, colour and size reuses them. A demon flashing white
+// when hit and one striking have frames of their own, fewer of them (both last a fraction of a second). Only a few new
+// frames are painted per screen frame; past that a demon borrows the nearest frame it already has. The sets least
+// recently used are dropped when they grow too big, and all of them when the screen or quality changes.
+const DSPR = new Map(), ATK_LV = [0.4, 0.75, 1];
+let dsprPx = 0, dsprBudget = 2;
 function clearDemonSprites() { DSPR.clear(); dsprPx = 0; }
-function demonSprite(A, key, tk, ph) {
+// mode: '' walking, 'W' flashing white, 0…2 striking at that strength
+function demonSprite(A, key, tk, ph, sc, mode) {
   if (!A.box) return null;
-  const P = TAU / A.m, F = Math.max(8, Math.round(P / 0.3)), i = Math.floor((((ph % P) + P) % P) / P * F) % F;
-  let set = DSPR.get(key);
-  if (!set) DSPR.set(key, set = []);
+  const P = TAU / A.m, F0 = Math.max(8, Math.round(P / 0.3)), F = mode === '' ? F0 : Math.max(6, Math.round(F0 / 3));
+  const i = Math.floor((((ph % P) + P) % P) / P * F) % F, id = key + '|' + sc + '|' + mode;
+  let set = DSPR.get(id);
+  if (!set) { set = []; Object.assign(set, { px: 0, A, key, tk, sc, mode, F }); }
+  else DSPR.delete(id);
+  DSPR.set(id, set);
   let s = set[i];
-  if (!s) {
-    const kp = WT.k * DEMON_SC, [x0, y0, x1, y1] = A.box, w = Math.ceil((x1 - x0) * kp) + 2, h = Math.ceil((y1 - y0) * kp) + 2;
-    if (w * h > 300000) return null;
-    if ((dsprPx += w * h) > 8e6) { clearDemonSprites(); dsprPx = w * h; DSPR.set(key, set = []); }
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const g = cv.getContext('2d');
-    g.setTransform(kp, 0, 0, kp, 1 - x0 * kp, 1 - y0 * kp);
-    const p = i * P / F;
-    demonBody(g, A, { c: col => tk ? tinted(col, tk) : col, W: false, t: p / 7, ph: p, det: QL > 0, atk: 0, spr: true }, true);
-    s = set[i] = { cv, x: x0 - 1 / kp, y: y0 - 1 / kp, w: w / kp, h: h / kp };
-  }
+  if (s) return s;
+  if (dsprBudget <= 0) for (let d = 1; d < F; d++) { const n = set[(i + d) % F] || set[(i - d + F) % F]; if (n) return n; }
+  const kp = WT.k * DEMON_SC * sc, [x0, y0, x1, y1] = A.box, w = Math.ceil((x1 - x0) * kp) + 2, h = Math.ceil((y1 - y0) * kp) + 2;
+  if (w * h > 300000) return null;
+  dsprBudget--;
+  dsprPx += w * h; set.px += w * h;
+  for (const [k0, s0] of DSPR) { if (dsprPx <= 12e6 || s0 === set) break; DSPR.delete(k0); dsprPx -= s0.px; }
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  g.setTransform(kp, 0, 0, kp, 1 - x0 * kp, 1 - y0 * kp);
+  const p = i * P / F, W = mode === 'W';
+  demonBody(g, A, { c: W ? () => '#fff6ee' : col => tk ? tinted(col, tk) : col, W, t: p / 7, ph: p, det: QL > 0 && !W, atk: W || mode === '' ? 0 : ATK_LV[mode], spr: true }, true);
+  s = set[i] = { cv, x: x0 - 1 / kp, y: y0 - 1 / kp, w: w / kp, h: h / kp };
   return s;
+}
+// what is left of a frame's budget goes to filling in the walk cycles that demons on the field have begun
+function warmDemonSprites() {
+  if (dsprBudget <= 0) return;
+  const todo = [];
+  for (const set of DSPR.values()) if (set.mode === '' && set.filter(Boolean).length < set.F) todo.push(set);
+  for (const set of todo) for (let i = 0; i < set.F && dsprBudget > 0; i++) if (!set[i]) demonSprite(set.A, set.key, set.tk, (i + 0.5) * TAU / set.A.m / set.F, set.sc, '');
 }
 // fast: the battle may use the cached walk cycle
 function drawDemon(g, e, time, fast) {
@@ -3070,12 +3831,13 @@ function drawDemon(g, e, time, fast) {
   }
   const [srx, sry, sa = 0.35] = A.shadow;
   shadow(g, e.x, e.y + 0.08, srx, sry, sa);
-  const spr = fast && !W && !ghost && !D.boss && !(e.atk > 0) ? demonSprite(A, type + (tk || ''), tk, e.phase) : null;
+  const av = e.atk > 0 ? Math.sin((e.atk / 0.22) * Math.PI) : 0, mode = W ? 'W' : av < 0.2 ? '' : av < 0.55 ? 0 : av < 0.85 ? 1 : 2;
+  const spr = fast ? demonSprite(A, type + (tk || ''), tk, e.phase, D.scale || 1, mode) : null;
   g.save(); g.translate(e.x, e.y); if (f < 0) g.scale(-1, 1);
   if (spr) g.drawImage(spr.cv, spr.x, spr.y, spr.w, spr.h);
   else {
     const c = col => W ? '#fff6ee' : tk ? tinted(col, tk) : col;
-    demonBody(g, A, { c, W, t: time, ph: e.phase, det: QL > 0 && !W, atk: e.atk > 0 ? Math.sin((e.atk / 0.22) * Math.PI) : 0 }, !ghost);
+    demonBody(g, A, { c, W, t: time, ph: e.phase, det: QL > 0 && !W, atk: av }, !ghost);
   }
   g.restore();
   if (tk || e.skin > 0) variantAura(g, e, time, true);
@@ -5526,6 +6288,7 @@ function drawWorld(g, time) {
   for (const e of S.enemies) { if (e.poisonT > 0) poisonBubbles(g, e, time); if (e.frozen > 0) frostCover(g, e); }
   const fl = S.enemies.filter(e => e.flying).sort((a, b) => a.y - b.y);
   for (const e of fl) breathe(g, e, DEMON_SC * (e.D.scale || 1), time, () => drawDemon(g, e, time, true));
+  warmDemonSprites();
   for (const t of S.towers) if (t && t.griffins) for (const b of t.griffins) scaled(g, b, 1.1, () => drawGriffinBird(g, b.x, b.y, b.face, time + t.si, b.state === 'dive'));
   for (const f of S.fx) if (!f.ground) drawFx(g, f);
   // health bars
@@ -5661,6 +6424,7 @@ function drawAir(g, kind, time) {
   }
 }
 function render(time) {
+  dsprBudget = 2;
   const li = S ? S.li : menuLi;
   if (bgFor !== li) renderBg(li);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
