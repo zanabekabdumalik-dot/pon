@@ -4118,11 +4118,12 @@ document.addEventListener('pointerdown', () => Snd.init(), { capture: true });
 /* ================= music ================= */
 // Three pieces, each with its own place. The theme — a lilting 6/8 hook in D minor that fits the words
 // «О-бо-ро-на Силь-ве-но-ра» — plays on the title and on the kingdom map (with a clip-clop while the wagon drives),
-// with horns, a choir and war drums, and the victory fanfare is the same hook in D major. The town has a quiet
+// with horns, a choir and war drums. The town has a quiet
 // lullaby in 3/4: a music box over a harp, then a cello takes the tune. Battles have a dramatic piano piece in
 // D minor over a falling bass: between waves the piano plays alone and softly; when a wave comes strings, a cello
 // and drums join it, the tune climbs and comes back in octaves, and a boss brings a choir and pounding octaves in
-// the bass. Everything is synthesised with WebAudio, no audio files.
+// the bass. When a boss falls the drums strike; when the battle is won the music breaks at once into D major and
+// the theme's hook rings out on the piano. Everything is synthesised with WebAudio, no audio files.
 const MUS_VOL = 0.25;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 const PITCH = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
@@ -4268,25 +4269,32 @@ TRACKS.war = (() => {
   tr.loop = 0; tr.group = 'battle'; tr.vol = 0.9;
   return tr;
 })();
-// the hook in D major for a victory, slow and falling for a defeat
+// the endings, in the battle's own sound. A victory breaks the minor: a blow with a D-major chord over low
+// octaves, then the hook of the theme in D major on the piano in octaves over the left hand, landing with a harp
+// sweep, the choir and a cymbal. A defeat: the hook's last phrase falls slowly on the piano.
 TRACKS.win = (() => {
-  const tr = mtr(0.15);
-  notes(tr, 4, 'hook', 'A3 D4'); notes(tr, 4, 'hookHi', 'A3 D4', 12);
+  const tr = mtr(0.17); tr.mix = 'coda';
+  for (const [n, g] of [['taiko', 1], ['cym', 0.8], ['tom', 0.6]]) put(tr, 0, 'drum', n, 1, g);
+  put(tr, 0, 'low', [26, 38], 6, 1); put(tr, 0, 'chord', [62, 66, 69, 74], 6, 1); put(tr, 0, 'pad', chordOf('D').voice(50), 6, 1);
+  notes(tr, 4, 'mel', 'A4 D5', 12); notes(tr, 4, 'oct', 'A4 D5');
   tr.len = 6;
-  const s = sect(tr, 'D A7/D D D', [PART.chord('pad', 1), PART.bass('bass', 1)]);
-  notes(tr, s, 'hook', 'F#4:2 G4 A4:2 B4 | A4:3 D5:9'); notes(tr, s, 'hookHi', 'F#4:2 G4 A4:2 B4 | A4:3 D5:9', 12);
-  // the top note lands with a harp sweep, the choir and a cymbal
+  const s = sect(tr, 'D A7/D D', [PART.lh('lh', 1), PART.chord('pad', 1, 50)]);
+  notes(tr, s, 'mel', 'F#4:2 G4 A4:2 B4 | A4:3 D5:9', 12); notes(tr, s, 'oct', 'F#4:2 G4 A4:2 B4 | A4:3 D5:9');
   put(tr, s + 9, 'strum', [50, 54, 57, 62, 66, 69, 74], 15, 1);
   put(tr, s + 9, 'choir', chordOf('D').voice(57), 15, 1);
-  for (const [n, k, g] of [['taiko', 0, 0.7], ['taiko', 6, 0.6], ['tom', 7, 0.5], ['tom', 8, 0.65], ['taiko', 9, 1], ['cym', 9, 0.7]]) put(tr, s + k, 'drum', n, 1, g);
+  for (const [n, k, g] of [['taiko', 6, 0.6], ['tom', 7, 0.5], ['tom', 8, 0.65], ['taiko', 9, 1], ['cym', 9, 0.7]]) put(tr, s + k, 'drum', n, 1, g);
+  // the last chord, softly, as the arpeggio stops
+  put(tr, s + 18, 'low', [26, 38], 15, 0.6); put(tr, s + 18, 'chord', [62, 66, 69, 74], 15, 0.55);
+  tr.len = s + 20;
   return tr;
 })();
 TRACKS.lose = (() => {
-  const tr = mtr(0.3);
-  notes(tr, 4, 'call', 'A3 D4');
+  const tr = mtr(0.3); tr.mix = 'lament';
+  put(tr, 0, 'drum', 'taiko', 1, 0.7); put(tr, 0, 'low', [26, 38], 6, 0.8);
+  notes(tr, 4, 'call', 'A4 D5'); notes(tr, 4, 'callLo', 'A3 D4');
   tr.len = 6;
-  const s = sect(tr, 'Bb/A Dm Dm', [PART.chord('pad', 1), PART.bass('bass', 1)]);
-  notes(tr, s, 'call', 'F4:3 E4:3 | D4:2 C#4 D4:9');
+  const s = sect(tr, 'Bb/A Dm Dm', [PART.chord('pad', 1, 50), PART.lh('lh', 1)]);
+  notes(tr, s, 'call', 'F5:3 E5:3 | D5:2 C#5 D5:9'); notes(tr, s, 'callLo', 'F4:3 E4:3 | D4:2 C#4 D4:9');
   put(tr, s + 6, 'drum', 'taiko', 1, 0.5);
   return tr;
 })();
@@ -4301,7 +4309,8 @@ const MIX = {
   town: { bell: ['bell', 0.7], cello: ['cello', 0.6], harp: ['harp', 0.8], pad: ['warm', 0.4], bass: ['warm', 0.35], spark: ['bell', 0.3] },
   prep: { lh: ['piano', 0.4], mel: ['piano', 0.95], pad: ['pad', 0.25], heart: ['drum', 0.45] },
   war: { lh: ['piano', 0.45], mel: ['piano', 1.15], oct: ['piano', 0.6], cello: ['cello', 0.45], pad: ['pad', 0.55], choirB: ['choir', 0.6], drum: ['drum', 0.8] },
-  full: { hook: ['horn', 1], hookHi: ['flute', 0.8], call: ['flute', 0.9], pad: ['pad', 0.8], bass: ['bass', 0.9], choir: ['choir', 0.8], strum: ['strum', 1], drum: ['drum', 1] },
+  coda: { mel: ['piano', 1.15], oct: ['piano', 0.65], lh: ['piano', 0.45], low: ['piano', 0.6], chord: ['piano', 0.6], pad: ['pad', 0.9], choir: ['choir', 0.8], strum: ['strum', 0.9], drum: ['drum', 0.95] },
+  lament: { call: ['piano', 1], callLo: ['piano', 0.55], lh: ['piano', 0.35], low: ['piano', 0.6], pad: ['pad', 0.7], drum: ['drum', 0.8] },
 };
 MIX.trot = Object.assign({ trot: ['drum', 0.8] }, MIX.epic);
 MIX.boss = Object.assign({ choir: ['choir', 0.6], boss: ['drum', 0.9], pbass: ['piano', 0.45] }, MIX.war);
@@ -4517,16 +4526,30 @@ function musGraph(ac) {
     const y = ir.getChannelData(c); let lp = 0;
     for (let i = Math.floor(sr * 0.012); i < n; i++) { const t = i / sr; lp += (Math.random() * 2 - 1 - lp) * (0.12 + 0.6 * Math.exp(-t * 2.5)); y[i] = lp * Math.exp(-t * 3.1); }
   }
-  const rev = ac.createConvolver(); rev.buffer = ir; rev.connect(G.out);
-  for (const [k, w] of [['lead', 0.3], ['harp', 0.4], ['pad', 0.45], ['choir', 0.6], ['bass', 0.05], ['drum', 0.18], ['piano', 0.38]]) {
-    const b = ac.createGain(), s = ac.createGain();
-    s.gain.value = w; b.connect(G.out); b.connect(s); s.connect(rev); G.bus[k] = b;
-  }
+  G.rev = ac.createConvolver(); G.rev.buffer = ir; G.rev.connect(G.out);
+  G.bus = musBuses(G);
   // a flute tone: the fundamental with a few soft overtones
   G.fluteWave = ac.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, 0.16, 0.11, 0.035, 0.02, 0.01]));
   G.noise = ac.createBuffer(1, sr, sr);
   const nd = G.noise.getChannelData(0); for (let i = 0; i < sr; i++) nd[i] = Math.random() * 2 - 1;
   return G;
+}
+// a bus per instrument with its send to the hall
+function musBuses(G) {
+  const bus = {};
+  for (const [k, w] of [['lead', 0.3], ['harp', 0.4], ['pad', 0.45], ['choir', 0.6], ['bass', 0.05], ['drum', 0.18], ['piano', 0.38]]) {
+    const b = G.ac.createGain(), s = G.ac.createGain();
+    s.gain.value = w; b.connect(G.out); b.connect(s); s.connect(G.rev); bus[k] = b;
+  }
+  return bus;
+}
+// the battle stops at once for its ending: everything still ringing or already scheduled is damped, and the ending
+// plays on fresh buses (a minor chord ringing under the victory's major one would clash)
+function musCut(G, t) {
+  const old = G.bus;
+  for (const k in old) old[k].gain.setTargetAtTime(0, t, 0.05);
+  G.bus = musBuses(G); G.held = new Map();
+  if (G.ac.constructor !== OfflineAudioContext) setTimeout(() => { for (const k in old) old[k].disconnect(); }, 2000);
 }
 // on the economy graphics level (a slow phone) the choir rests
 const MUS_LITE = { choir: 1, choirB: 1 };
@@ -4536,11 +4559,10 @@ function musStep(G, tr, pos, t, mix) {
 }
 // picks what should be playing from the game's state, schedules ~0.3 s ahead on the audio clock
 const Mus = {
-  on: store.get('silvenor.music', true), G: null, cur: null, vol: -1, muff: -1, hushUntil: 0,
-  want(now) {
+  on: store.get('silvenor.music', true), G: null, cur: null, vol: -1, muff: -1, restUntil: 0,
+  want() {
     if (!Snd.on || !this.on) return null;
     if (this.cur && this.cur.jingle) return this.cur;
-    if (this.hushUntil > now) return null;
     if (UI.intro) return { key: 'theme', mix: 'epic' };
     if (S && !S.over) {
       const boss = stage.classList.contains('boss-on'), fight = boss || S.waveActive || S.enemies.length > 0;
@@ -4553,7 +4575,7 @@ const Mus = {
     const ac = Snd.ac;
     if (!ac || ac.state !== 'running') return;
     if (!this.G) musWarm(this.G = musGraph(ac));
-    const G = this.G, now = ac.currentTime, w = this.want(now);
+    const G = this.G, now = ac.currentTime, w = this.want();
     // silent when off; each piece at its own level; softer and muffled behind the pause screen
     const paused = !!(S && !S.over) && UI.paused, vol = w ? MUS_VOL * (TRACKS[w.key].vol || 1) * (paused ? 0.6 : 1) : 0, muff = paused ? 700 : 16000;
     if (vol !== this.vol) { G.out.gain.setTargetAtTime(vol, now, vol ? 0.08 : 0.25); this.vol = vol; }
@@ -4563,25 +4585,36 @@ const Mus = {
     if (!c || (c.key !== w.key && !(c.tr.group && c.tr.group === TRACKS[w.key].group))) {
       // another piece (the town and the map): the old one fades for a moment before the new one starts
       if (c && !c.jingle) { G.out.gain.cancelScheduledValues(now); G.out.gain.setTargetAtTime(0, now, 0.06); G.out.gain.setTargetAtTime(vol, now + 0.45, 0.05); }
-      c = this.cur = { key: w.key, tr: TRACKS[w.key], pos: 0, t: now + (c && !c.jingle ? 0.5 : 0.1) };
+      // after an ending its last chord rings out before the next piece begins
+      c = this.cur = { key: w.key, tr: TRACKS[w.key], pos: 0, t: Math.max(now + (c && !c.jingle ? 0.5 : 0.1), this.restUntil) };
     }
     if (c.t < now - 0.25) c.t = now + 0.05;   // timers slept: skip what was missed rather than play it all at once
     while (c.t < now + 0.3) {
       // the battle moves between the build-up and the fight at a bar line, on the same beat
       if (c.key !== w.key && c.pos % c.tr.bar === 0) { c.key = w.key; c.tr = TRACKS[w.key]; c.pos = 0; }
-      try { musStep(G, c.tr, c.pos, c.t, c.jingle ? 'full' : w.mix); } catch (e) { /* audio is optional */ }
+      try { musStep(G, c.tr, c.pos, c.t, c.jingle ? c.tr.mix : w.mix); } catch (e) { /* audio is optional */ }
       c.t += c.tr.step; c.pos++;
-      if (c.pos >= c.tr.len) { if (c.tr.loop == null) { this.cur = null; return; } c.pos = c.tr.loop; }
+      if (c.pos >= c.tr.len) { if (c.tr.loop == null) { if (c.jingle) this.restUntil = c.t + 2.6; this.cur = null; return; } c.pos = c.tr.loop; }
     }
   },
-  // the end of a battle: a moment of quiet, then the fanfare (false when music is off, so the plain sound plays)
-  hush(sec) { if (Snd.ac) this.hushUntil = Snd.ac.currentTime + sec; },
+  // the end of a battle, the moment it is decided: the battle music stops and the ending starts at once
+  // (false when music is off, so the plain sound plays)
   jingle(name) {
     const ac = Snd.ac;
     if (!this.on || !Snd.on || !ac || ac.state !== 'running') return false;
-    this.hushUntil = 0; this.cur = { key: name, tr: TRACKS[name], pos: 0, t: ac.currentTime + 0.06, jingle: true };
+    if (!this.G) musWarm(this.G = musGraph(ac));
+    const t = ac.currentTime + 0.05;
+    musCut(this.G, t);
+    this.cur = { key: name, tr: TRACKS[name], pos: 0, t, jingle: true };
     this.tick();
     return true;
+  },
+  // a boss falls: a blow of the drums and a cymbal over whatever is playing
+  sting() {
+    const ac = Snd.ac, c = this.cur;
+    if (!this.G || !c || c.jingle || !ac || ac.state !== 'running') return;
+    const t = ac.currentTime + 0.03;
+    try { for (const [n, g] of [['taiko', 1.1], ['cym', 0.8], ['tom', 0.6]]) VOICE.drum(this.G, t, n, 1, g); } catch (e) { /* audio is optional */ }
   },
 };
 setInterval(() => Mus.tick(), 80);
@@ -4599,11 +4632,12 @@ function musicRender(plan, sec, sr = 44100) {
   let t = 0.05, i = 0;
   for (const [key, mix, reps = 1] of plan) {
     const tr = TRACKS[key];
+    if (tr.mix) steps.push(['cut', 0, t]);
     for (let r = 0; r < reps; r++) for (let p = r ? tr.loop || 0 : 0; p < tr.len && t < sec; p++) { steps.push([tr, p, t, mix]); t += tr.step; }
   }
   const feed = upTo => {
     const t0 = performance.now();
-    while (i < steps.length && steps[i][2] < upTo) { const [tr, p, at, mix] = steps[i++]; musStep(G, tr, p, at, mix); }
+    while (i < steps.length && steps[i][2] < upTo) { const [tr, p, at, mix] = steps[i++]; if (tr === 'cut') musCut(G, at); else musStep(G, tr, p, at, mix); }
     musicRender.feedMs += performance.now() - t0;
   };
   musicRender.feedMs = 0;
@@ -5070,7 +5104,7 @@ function kill(e) {
     }
   }
   if (e.D.split) for (let k = 0; k < e.D.split; k++) { const s = spawnEnemy('spark', e.pi, Math.max(0, e.d - k * 0.18), e.v); s.off = rand(-0.25, 0.25); }
-  if (e.D.boss) { S.shake = reduceMotion ? 0 : 0.6; banner(e.D.title, '+' + e.D.bounty + ' монет'); }
+  if (e.D.boss) { S.shake = reduceMotion ? 0 : 0.6; banner(e.D.title, '+' + e.D.bounty + ' монет'); Mus.sting(); }
   Snd.play('coin');
 }
 // a demon at the gate strikes the walls with the health it has left (siege beasts twice as hard); a boss takes the city
@@ -5840,7 +5874,7 @@ function startLevel(li, mode = 'story', loadout = null) {
 }
 function finish(win) {
   S.over = true; S.waveActive = false; clearResume();
-  closeSheets(); cancelRally(); setFooter(); Mus.hush(1.6);
+  closeSheets(); cancelRally(); setFooter();
   const li = S.li;
   let stars = 0, best = 0, record = false;
   if (S.L.endless) {
@@ -5857,6 +5891,9 @@ function finish(win) {
     if (!prevStars) UI.mapWin = li;
   }
   const snap = { win, li, stars, kills: S.kills, lives: S.lives, max: S.maxLives, wave: S.wave, total: S.L.waves.length, name: S.L.name, bossIn: S.bossIn, endless: !!S.L.endless, best, record };
+  // the ending music starts the moment the battle is decided; without music the plain sound plays with the end screen
+  snap.ending = (S.L.endless ? record : win) ? 'win' : 'lose';
+  snap.sang = Mus.jingle(snap.ending);
   // the battle pays into the town
   snap.reward = battleReward(snap, prevStars);
   town.gold += snap.reward.gold; town.gems += snap.reward.gems; saveTown();
@@ -5875,7 +5912,7 @@ function showEnd(r) {
     $('endText').textContent = `${r.bossIn ? r.bossIn + ' ' : ''}Вы продержались ${r.wave} ${plural(r.wave, 'волну', 'волны', 'волн')} и одолели ${r.kills} ${plural(r.kills, 'демона', 'демонов', 'демонов')}. Рекорд на этой карте: ${r.best} ${plural(r.best, 'волна', 'волны', 'волн')}.`;
     $('nextBtn').hidden = true;
     el.end.hidden = false;
-    if (!Mus.jingle(r.record ? 'win' : 'lose')) Snd.play(r.record ? 'win' : 'lose');
+    if (!r.sang) Snd.play(r.ending);
     return;
   }
   $('endEyebrow').textContent = r.win ? 'Демоны отброшены' : 'Ворота пробиты';
@@ -5888,7 +5925,7 @@ function showEnd(r) {
   const hasNext = r.win && r.li < LEVELS.length - 1;
   $('nextBtn').hidden = !hasNext;
   el.end.hidden = false;
-  if (!Mus.jingle(r.win ? 'win' : 'lose')) Snd.play(r.win ? 'win' : 'lose');
+  if (!r.sang) Snd.play(r.ending);
 }
 
 /* ---------- menu screens ---------- */
