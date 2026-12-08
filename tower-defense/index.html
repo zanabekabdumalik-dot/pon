@@ -525,6 +525,7 @@ details.howto li::marker{color:var(--gold)}
       <div class="scr-head"><button class="back-btn" data-back aria-label="Назад">‹</button><h2>Настройки</h2></div>
       <div class="col">
         <button class="ghost sky" id="setSoundBtn">Звук: вкл</button>
+        <button class="ghost sky" id="setMusicBtn">Музыка: вкл</button>
         <button class="ghost sky" id="setGfxBtn">Графика: авто</button>
       </div>
       <p class="note">В режиме «авто» игра сама снижает качество, если телефон не успевает рисовать бой плавно.</p>
@@ -550,6 +551,7 @@ details.howto li::marker{color:var(--gold)}
         <button class="primary wide" id="resumeBtn">Продолжить</button>
         <button class="ghost" id="restartBtn">Начать город заново</button>
         <button class="ghost sky" id="soundBtn">Звук: вкл</button>
+        <button class="ghost sky" id="musicBtn">Музыка: вкл</button>
         <button class="ghost sky" id="gfxBtn">Графика: авто</button>
         <button class="ghost" id="menuBtn">На карту королевства</button>
       </div>
@@ -4113,6 +4115,394 @@ const Snd = {
 };
 document.addEventListener('pointerdown', () => Snd.init(), { capture: true });
 
+/* ================= music ================= */
+// One tune runs through the whole game so that it sticks: a lilting 6/8 hook in D minor that fits the words
+// «О-бо-ро-на Силь-ве-но-ра» — a rising fourth, a step up to the fifth and back down to the tonic. The town and the
+// map play it softly on a wooden flute over a harp (a clip-clop joins in while the wagon drives), the title adds
+// horns, a choir and war drums; in battle it comes back as a gallop that waits quietly between waves, grows when a
+// wave comes and again when a boss walks out, and the victory fanfare is the same hook in D major. Everything is
+// synthesised with WebAudio, no audio files.
+const MUS_VOL = 0.25;
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const PITCH = { C: 0, 'C#': 1, D: 2, Eb: 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, Bb: 10, B: 11 };
+const midi = s => { const m = /^([A-G][#b]?)(\d)$/.exec(s); return PITCH[m[1]] + 12 * (+m[2] + 1); };
+// a chord name ("Dm", "Bb", "A7") → its root for the harp and the bass (G2…F#3) and voicings in a given window
+function chordOf(name) {
+  const m = /^([A-G][#b]?)(m|7)?$/.exec(name), r = PITCH[m[1]], ints = m[2] === 'm' ? [0, 3, 7] : m[2] === '7' ? [0, 4, 7, 10] : [0, 4, 7];
+  let root = r + 36; while (root < 43) root += 12;
+  return { root, third: ints[1], voice: lo => ints.map(i => lo + (((r + i - lo) % 12) + 12) % 12).sort((a, b) => a - b) };
+}
+
+/* the score: events on a grid of eighth notes, six to a bar */
+const mtr = step => ({ step, len: 0, ev: [], loop: null, at: null });
+const put = (tr, s, l, n, d, g) => tr.ev.push({ s, l, n, d, g });
+// a line of notes "F4:2 G4 A4:2 | - D4:5" (length in eighths, 1 by default; "-" is a rest)
+function notes(tr, s, l, str, sh = 0, g = 1) {
+  for (const tok of str.split(/\s+/)) {
+    if (!tok || tok === '|') continue;
+    const [nm, dd] = tok.split(':'), d = dd ? +dd : 1;
+    if (nm !== '-') put(tr, s, l, midi(nm) + sh, d, g);
+    s += d;
+  }
+  return s;
+}
+// a section: one chord a bar ("Gm/A7" splits the bar in two) and the parts that play under them
+function sect(tr, chords, parts) {
+  const s0 = tr.len, bars = chords.split(' ');
+  bars.forEach((b, i) => {
+    const hs = b.split('/'), len = 6 / hs.length;
+    hs.forEach((nm, h) => { const c = chordOf(nm); for (const p of parts) p(tr, s0 + i * 6 + h * len, c, len); });
+  });
+  tr.len = s0 + bars.length * 6;
+  return s0;
+}
+const PART = {
+  harp: (l, g) => (tr, s, c, len) => (len === 6 ? [0, 7, 12, 12 + c.third, 12, 7] : [0, 7, 12]).forEach((o, k) => put(tr, s + k, l, c.root + o, 1, g * (k ? 0.8 : 1))),
+  bass: (l, g, beat) => (tr, s, c, len) => { if (beat && len === 6) { put(tr, s, l, c.root - 12, 3, g); put(tr, s + 3, l, c.root - 12, 3, g * 0.8); } else put(tr, s, l, c.root - 12, len, g); },
+  chord: (l, g, lo = 52) => (tr, s, c, len) => put(tr, s, l, c.voice(lo), len, g),
+  root: (l, g) => (tr, s, c, len) => put(tr, s, l, c.root, len, g),
+  stac: (l, g) => (tr, s, c, len) => (len === 6 ? [0, 0, 12, 0, 0, 7] : [0, 0, 12]).forEach((o, k) => put(tr, s + k, l, c.root + o, 1, g * (k % 3 ? 0.7 : 1))),
+};
+// a drum pattern [[drum, eighth, gain], …] for each bar; `fill` takes every `every`-th bar
+function beat(tr, s0, bars, l, pat, fill, every = 4) {
+  for (let i = 0; i < bars; i++) for (const [n, k, g] of (fill && i % every === every - 1 ? fill : pat)) put(tr, s0 + i * 6 + k, l, n, 1, g);
+}
+// the hook, the bridge that answers it in F major, and a slow inner line for the last round
+const HOOK = 'F4:2 G4 A4:2 G4 | F4:3 D4:3 | C5:2 A4 F4:2 A4 | G4:3 - A3 D4 | F4:2 G4 A4:2 G4 | F4:3 D4:3 | Bb4:2 A4 G4:2 E4 | D4:6';
+const BRIDGE = 'D5:2 C5 Bb4:2 C5 | A4:3 F4:2 A4 | C5:2 Bb4 G4:2 E4 | F4:3 A4:2 C5 | D5:2 C5 Bb4:2 C5 | A4:2 C5 F5:3 | D5:2 Bb4 C#5:2 E5 | E5:3 - A4 D5';
+const COUNTER = 'D4:6 | D4:6 | C4:6 | E4:6 | F4:6 | F4:6 | D4:3 C#4:3 | D4:6';
+const CH_HOOK = 'Dm Bb F C Dm Bb Gm/A7 Dm', CH_BRIDGE = 'Bb F C F Bb F Gm/A A';
+const TROT = [['block', 0, 0.55], ['block2', 1, 0.4], ['block', 3, 0.5], ['block2', 4, 0.4]];
+const GALLOP = [['taiko', 0, 1], ['tom', 1, 0.3], ['tom', 2, 0.45], ['taiko', 3, 0.7], ['tom', 4, 0.3], ['tom', 5, 0.45]];
+const GALLOP_FILL = [['taiko', 0, 1], ['tom', 1, 0.35], ['tom', 2, 0.5], ['tom', 3, 0.6], ['tom', 4, 0.7], ['taiko', 5, 0.85]];
+const SHAKE = [['shaker', 0, 0.3], ['shaker', 1, 0.15], ['shaker', 2, 0.2], ['shaker', 3, 0.28], ['shaker', 4, 0.15], ['shaker', 5, 0.2]];
+const TRACKS = {};
+// town, map and title: intro, hook, bridge, the hook an octave up with an inner line, a two-bar turn back
+TRACKS.theme = (() => {
+  const tr = mtr(0.28), acc = [PART.harp('harp', 1), PART.bass('bass', 1)], full = [...acc, PART.chord('pad', 0.8), PART.chord('padB', 0.8), PART.chord('choir', 0.8, 57)];
+  let s = sect(tr, 'Dm Dm', acc);
+  notes(tr, s + 10, 'hook', 'A3 D4');
+  beat(tr, s, 2, 'drum', [['taiko', 0, 0.9]], [['tom', 3, 0.45], ['tom', 4, 0.55], ['tom', 5, 0.7]], 2);
+  tr.loop = tr.len;
+  s = sect(tr, CH_HOOK, [...acc, PART.chord('pad', 0.8)]);
+  notes(tr, s, 'hook', HOOK);
+  beat(tr, s, 8, 'drum', [['taiko', 0, 0.75], ['taiko', 3, 0.45]], [['taiko', 0, 0.75], ['tom', 3, 0.45], ['tom', 4, 0.55], ['tom', 5, 0.7]]);
+  s = sect(tr, CH_BRIDGE, full);
+  notes(tr, s, 'bridge', BRIDGE);
+  beat(tr, s, 8, 'drum', [['taiko', 0, 0.8], ['taiko', 3, 0.5], ['tom', 5, 0.35]], [['taiko', 0, 0.8], ['tom', 3, 0.5], ['tom', 4, 0.6], ['tom', 5, 0.75]]);
+  beat(tr, s, 8, 'perc', [['tom', 0, 0.4], ['shaker', 2, 0.2], ['shaker', 3, 0.28], ['shaker', 5, 0.18]]);
+  s = sect(tr, CH_HOOK, full);
+  notes(tr, s, 'hookHi', HOOK, 12); notes(tr, s, 'hookLo', HOOK); notes(tr, s, 'counter', COUNTER);
+  beat(tr, s, 8, 'drum', [['taiko', 0, 1], ['tom', 2, 0.3], ['taiko', 3, 0.6], ['tom', 5, 0.45]], [['taiko', 0, 1], ['tom', 3, 0.55], ['tom', 4, 0.65], ['tom', 5, 0.8]]);
+  beat(tr, s, 8, 'perc', [['tom', 0, 0.45], ['shaker', 2, 0.2], ['tom', 3, 0.25], ['shaker', 5, 0.2]]);
+  s = sect(tr, 'Bb A', [...acc, PART.chord('pad', 0.8)]);
+  notes(tr, s + 10, 'hook', 'A3 D4');
+  beat(tr, s, 2, 'drum', [['taiko', 0, 0.8]], [['taiko', 0, 0.7], ['tom', 3, 0.5], ['tom', 4, 0.6]], 2);
+  beat(tr, 0, tr.len / 6, 'trot', TROT);
+  return tr;
+})();
+// battle: a gallop, the hook on horns, the bridge with a choir, the hook up an octave — and a quiet build-up between
+// waves with a heartbeat drum where the flute only hints at the hook. Both run on the same beat, so the music
+// moves between them at the next bar line.
+TRACKS.war = (() => {
+  const tr = mtr(0.2), base = [PART.stac('stac', 1), PART.bass('bass', 1, true), PART.chord('choir', 1, 57), PART.root('bossLo', 1)];
+  let s = sect(tr, 'Dm Dm Bb C Dm Dm Bb A', [...base, PART.chord('pad', 0.7)]);
+  beat(tr, s, 8, 'drum', GALLOP, GALLOP_FILL); beat(tr, s, 8, 'drum', SHAKE);
+  notes(tr, s + 46, 'hook', 'A3 D4');
+  s = sect(tr, CH_HOOK, [...base, PART.chord('pad', 0.7)]);
+  notes(tr, s, 'hook', HOOK);
+  beat(tr, s, 8, 'drum', GALLOP, GALLOP_FILL); beat(tr, s, 8, 'drum', [['snare', 3, 0.45]]);
+  s = sect(tr, CH_BRIDGE, [...base, PART.harp('harp', 0.8), PART.chord('choirB', 0.8, 57)]);
+  notes(tr, s, 'bridge', BRIDGE);
+  beat(tr, s, 8, 'drum', [['taiko', 0, 0.8], ['tom', 3, 0.45], ['shaker', 2, 0.2], ['shaker', 5, 0.2]], [['taiko', 0, 0.8], ['tom', 3, 0.5], ['tom', 4, 0.6], ['tom', 5, 0.75]]);
+  s = sect(tr, CH_HOOK, [...base, PART.chord('pad', 0.7), PART.chord('choirB', 0.8, 57)]);
+  notes(tr, s, 'hookHi', HOOK, 12); notes(tr, s, 'hookLo', HOOK);
+  beat(tr, s, 8, 'drum', GALLOP, GALLOP_FILL); beat(tr, s, 8, 'drum', [['snare', 3, 0.45]]); beat(tr, s, 8, 'drum', SHAKE);
+  beat(tr, 0, tr.len / 6, 'boss', [['taiko', 2, 0.55], ['snare', 4, 0.35], ['taiko', 5, 0.65]]);
+  tr.loop = 0; tr.group = 'battle';
+  return tr;
+})();
+TRACKS.prep = (() => {
+  const tr = mtr(0.2);
+  sect(tr, 'Dm Bb Dm A Dm Bb Gm A Dm Bb Dm A Gm Bb Gm A', [PART.harp('harp', 1), PART.chord('pad', 1), PART.bass('bass', 1)]);
+  beat(tr, 0, 16, 'heart', [['taiko', 0, 0.6], ['taiko', 1, 0.35]]);
+  notes(tr, 0, 'call', 'F4:2 G4 A4:2 G4 | F4:3 D4:3'); notes(tr, 94, 'call', 'A3 D4');
+  notes(tr, 46, 'call2', 'A3 D4 | F4:2 G4 A4:2 G4 | F4:3 D4:3', 12);
+  tr.loop = 0; tr.group = 'battle';
+  return tr;
+})();
+// the hook in D major for a victory, slow and falling for a defeat
+TRACKS.win = (() => {
+  const tr = mtr(0.15);
+  notes(tr, 4, 'hook', 'A3 D4'); notes(tr, 4, 'hookHi', 'A3 D4', 12);
+  tr.len = 6;
+  const s = sect(tr, 'D A7/D D D', [PART.chord('pad', 1), PART.bass('bass', 1)]);
+  notes(tr, s, 'hook', 'F#4:2 G4 A4:2 B4 | A4:3 D5:9'); notes(tr, s, 'hookHi', 'F#4:2 G4 A4:2 B4 | A4:3 D5:9', 12);
+  // the top note lands with a harp sweep, the choir and a cymbal
+  put(tr, s + 9, 'strum', [50, 54, 57, 62, 66, 69, 74], 15, 1);
+  put(tr, s + 9, 'choir', chordOf('D').voice(57), 15, 1);
+  for (const [n, k, g] of [['taiko', 0, 0.7], ['taiko', 6, 0.6], ['tom', 7, 0.5], ['tom', 8, 0.65], ['taiko', 9, 1], ['cym', 9, 0.7]]) put(tr, s + k, 'drum', n, 1, g);
+  return tr;
+})();
+TRACKS.lose = (() => {
+  const tr = mtr(0.3);
+  notes(tr, 4, 'call', 'A3 D4');
+  tr.len = 6;
+  const s = sect(tr, 'Bb/A Dm Dm', [PART.chord('pad', 1), PART.bass('bass', 1)]);
+  notes(tr, s, 'call', 'F4:3 E4:3 | D4:2 C#4 D4:9');
+  put(tr, s + 6, 'drum', 'taiko', 1, 0.5);
+  return tr;
+})();
+for (const k in TRACKS) {
+  const tr = TRACKS[k];
+  tr.at = Array.from({ length: tr.len }, () => []);
+  for (const e of tr.ev) tr.at[e.s].push(e);
+}
+// which instrument plays each part, and how loud, in each arrangement
+const MIX = {
+  calm: { hook: ['flute', 0.85], bridge: ['flute', 0.85], hookHi: ['flute', 0.7], counter: ['cello', 0.6], harp: ['harp', 0.9], bass: ['bass', 0.55], padB: ['pad', 0.45], perc: ['drum', 1.4] },
+  epic: { hook: ['horn', 0.9], bridge: ['flute', 0.85], hookHi: ['flute', 0.7], hookLo: ['horn', 0.75], counter: ['horn', 0.35], harp: ['harp', 0.6], bass: ['bass', 0.9], pad: ['pad', 0.7], choir: ['choir', 0.75], drum: ['drum', 1] },
+  prep: { harp: ['harp', 0.85], pad: ['pad', 0.5], bass: ['bass', 0.6], heart: ['drum', 0.8], call: ['flute', 0.75], call2: ['harp', 0.75] },
+  war: { hook: ['horn', 0.9], bridge: ['flute', 0.85], hookHi: ['flute', 0.7], hookLo: ['horn', 0.7], stac: ['stac', 0.8], bass: ['bass', 1], pad: ['pad', 0.55], harp: ['harp', 0.55], choirB: ['choir', 0.6], drum: ['drum', 1] },
+  full: { hook: ['horn', 1], hookHi: ['flute', 0.8], call: ['flute', 0.9], pad: ['pad', 0.8], bass: ['bass', 0.9], choir: ['choir', 0.8], strum: ['strum', 1], drum: ['drum', 1] },
+};
+MIX.trot = Object.assign({ trot: ['drum', 0.8] }, MIX.calm);
+MIX.boss = Object.assign({ choir: ['choir', 0.7], boss: ['drum', 1], bossLo: ['horn', 0.2] }, MIX.war);
+
+/* the instruments */
+function envGain(ac, t, att, v, end, rel) {
+  const g = ac.createGain(), top = Math.max(t + att, end);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + att); g.gain.setValueAtTime(v, top); g.gain.setTargetAtTime(0, top, rel);
+  return g;
+}
+function oscs(ac, type, f, dets, dest, t, stop) {
+  return dets.map(dt => { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = dt; o.connect(dest); o.start(t); o.stop(stop); return o; });
+}
+// Filters keep a fixed cutoff and pitches a fixed detune: in WebAudio a moving one is recomputed every sample, and the
+// music must stay light next to the battle on a cheap phone. The short notes of the gallop are synthesised once
+// per pitch, like the harp.
+const VOICE = {
+  // a wooden flute: one oscillator with a soft flute spectrum, a breath at the start, vibrato that grows on long notes
+  flute(G, t, m, d, v) {
+    const ac = G.ac, f = mtof(m), end = t + d, g = envGain(ac, t, 0.045, v * 0.32, end, 0.06), o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain();
+    o.setPeriodicWave(G.fluteWave); o.frequency.value = f;
+    lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.setValueAtTime(0, t + 0.16); lg.gain.linearRampToValueAtTime(f * 0.007, t + 0.55);
+    lfo.connect(lg).connect(o.frequency); o.connect(g);
+    o.start(t); o.stop(end + 0.3); lfo.start(t); lfo.stop(end + 0.3);
+    const nz = ac.createBufferSource(), bp = ac.createBiquadFilter(), ng = ac.createGain();
+    nz.buffer = G.noise; bp.type = 'bandpass'; bp.frequency.value = Math.min(6000, f * 3); bp.Q.value = 1.2;
+    ng.gain.setValueAtTime(v * 0.05, t); ng.gain.setTargetAtTime(0, t + 0.02, 0.04);
+    nz.connect(bp).connect(ng).connect(G.bus.lead); nz.start(t, Math.random() * 0.5); nz.stop(t + 0.2);
+    g.connect(G.bus.lead);
+  },
+  // a horn section: two sawtooths through a warm filter, a slower swell than the flute
+  horn(G, t, m, d, v) {
+    const ac = G.ac, end = t + d, g = envGain(ac, t, 0.06, v * 0.3, end, 0.08), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.Q.value = 0.9; lp.frequency.value = 1500 + 600 * v;
+    oscs(ac, 'sawtooth', mtof(m), [-6, 6], lp, t, end + 0.35);
+    lp.connect(g).connect(G.bus.lead);
+  },
+  // strings: a soft swell of detuned sawtooths
+  pad(G, t, ms, d, v, att = 0.45) {
+    const ac = G.ac, end = t + d, list = Array.isArray(ms) ? ms : [ms], g = envGain(ac, t, att, v * 0.16 / Math.sqrt(list.length), end, 0.3), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 1500; lp.Q.value = 0.5;
+    for (const m of list) oscs(ac, 'sawtooth', mtof(m), [-9, 7], lp, t, end + 1.2);
+    lp.connect(g).connect(G.bus.pad);
+  },
+  cello(G, t, m, d, v) { VOICE.pad(G, t, [m], d, v * 1.3, 0.15); },
+  // a choir singing "a": detuned sawtooths through three vowel formants
+  choir(G, t, ms, d, v) {
+    const ac = G.ac, end = t + d, g = envGain(ac, t, 0.6, v * 1.8, end, 0.4), src = ac.createGain();
+    src.gain.value = 0.5 / ms.length;
+    ms.forEach((m, k) => oscs(ac, 'sawtooth', mtof(m), [k % 2 ? 9 : -9], src, t, end + 1.6));
+    for (const [fq, q, a] of [[650, 5, 1], [1080, 7, 0.6], [2650, 9, 0.3]]) {
+      const bp = ac.createBiquadFilter(), ga = ac.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = fq; bp.Q.value = q; ga.gain.value = a;
+      src.connect(bp).connect(ga).connect(g);
+    }
+    g.connect(G.bus.choir);
+  },
+  // short bowed strings for the gallop
+  stac(G, t, m, d, v) {
+    const b = stacBuf(G, m), src = G.ac.createBufferSource(), g = G.ac.createGain();
+    src.buffer = b; g.gain.value = v * 0.18;
+    src.connect(g).connect(G.bus.stac); src.start(t);
+  },
+  // the bass: a filtered sawtooth, its overtones carry it on phone speakers
+  bass(G, t, m, d, v) {
+    const ac = G.ac, f = mtof(m), end = t + d * 0.95, g = envGain(ac, t, 0.012, v * 0.2, end, 0.08), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.Q.value = 2.5; lp.frequency.value = 480;
+    oscs(ac, 'sawtooth', f, [0], lp, t, end + 0.35);
+    lp.connect(g).connect(G.bus.bass);
+  },
+  // a harp string (Karplus–Strong), each pitch synthesised once
+  harp(G, t, m, d, v) {
+    const b = ksBuf(G, m), src = G.ac.createBufferSource(), g = G.ac.createGain();
+    src.buffer = b; src.playbackRate.value = b.rate; g.gain.value = v * 0.6;
+    src.connect(g).connect(G.bus.harp); src.start(t);
+  },
+  strum(G, t, ms, d, v) { ms.forEach((m, k) => VOICE.harp(G, t + k * 0.035, m, d, v)); },
+  drum(G, t, n, d, v) {
+    const src = G.ac.createBufferSource(), g = G.ac.createGain();
+    src.buffer = G.drums[n]; g.gain.value = v * 0.5;
+    src.connect(g).connect(G.bus.drum); src.start(t);
+  },
+};
+// a bowed staccato note: two slightly detuned band-limited sawtooths, softened above ~2 kHz, a quick decay.
+// One period is summed from its harmonics into a table, then the note is read from it.
+function stacBuf(G, m) {
+  const key = 's' + m; let b = G.ks.get(key); if (b) return b;
+  const ac = G.ac, sr = ac.sampleRate, f = mtof(m), L = Math.floor(sr * 0.32), K = Math.min(30, Math.floor(5000 / f)), P = 1024, tab = new Float32Array(P + 1);
+  for (let i = 0; i <= P; i++) { let x = 0; for (let k = 1; k <= K; k++) x += Math.sin(TAU * k * i / P) / k / (1 + Math.pow(f * k / 2200, 2)); tab[i] = x; }
+  b = ac.createBuffer(1, L, sr);
+  const y = b.getChannelData(0), incs = [-7, 7].map(c => P * f * Math.pow(2, c / 1200) / sr), ph = [0, P / 3];
+  let pk = 1e-6;
+  for (let i = 0; i < L; i++) {
+    const t = i / sr; let x = 0;
+    for (let v = 0; v < 2; v++) { const q = ph[v], j = q | 0; x += tab[j] + (tab[j + 1] - tab[j]) * (q - j); ph[v] = (q + incs[v]) % P; }
+    y[i] = x * Math.min(1, t / 0.006) * (t < 0.02 ? 1 : Math.exp(-(t - 0.02) / 0.06));
+    pk = Math.max(pk, Math.abs(y[i]));
+  }
+  for (let i = 0; i < L; i++) y[i] /= pk;
+  G.ks.set(key, b);
+  return b;
+}
+function ksBuf(G, m) {
+  let b = G.ks.get(m); if (b) return b;
+  const ac = G.ac, sr = ac.sampleRate, f = mtof(m), N = Math.max(2, Math.floor(sr / f - 0.5)), T = clamp(3.4 - (m - 48) * 0.06, 1.2, 3.4), L = Math.floor(sr * Math.min(T, 2.4));
+  b = ac.createBuffer(1, L, sr);
+  const y = b.getChannelData(0), rho = Math.pow(0.001, 1 / (f * T));
+  let lp = 0, pk = 1e-6;
+  for (let i = 0; i <= N && i < L; i++) { lp += (Math.random() * 2 - 1 - lp) * 0.45; y[i] = lp; }
+  for (let i = N + 1; i < L; i++) y[i] = rho * 0.5 * (y[i - N] + y[i - N - 1]);
+  for (let i = 0; i < Math.min(L, N * 4); i++) pk = Math.max(pk, Math.abs(y[i]));
+  const k = 0.8 / pk, fade = Math.floor(sr * 0.08);
+  for (let i = 0; i < L; i++) y[i] *= k * (i > L - fade ? (L - i) / fade : 1);
+  b.rate = f * (N + 0.5) / sr;   // the loop of N samples with a two-point average rings at sr / (N + ½)
+  G.ks.set(m, b);
+  return b;
+}
+function drumKit(ac) {
+  const sr = ac.sampleRate, mk = (dur, fn) => {
+    const n = Math.floor(sr * dur), b = ac.createBuffer(1, n, sr), y = b.getChannelData(0), st = { ph: 0, lp: 0 }, fade = Math.floor(sr * 0.01);
+    let pk = 1e-6;
+    for (let i = 0; i < n; i++) { y[i] = fn(i / sr, st); pk = Math.max(pk, Math.abs(y[i])); }
+    for (let i = 0; i < n; i++) y[i] *= 0.9 / pk * (i >= n - fade ? (n - i) / fade : 1);
+    return b;
+  };
+  const low = (st, a) => (st.lp += (Math.random() * 2 - 1 - st.lp) * a), high = (st, a) => { const r = Math.random() * 2 - 1; st.lp += (r - st.lp) * a; return r - st.lp; };
+  return {
+    taiko: mk(0.7, (t, st) => { st.ph += TAU * (48 + 90 * Math.exp(-t * 16)) / sr; return Math.sin(st.ph) * Math.exp(-t * 6) + Math.sin(st.ph * 2.3) * 0.15 * Math.exp(-t * 14) + low(st, 0.08) * Math.exp(-t * 40) * 1.4; }),
+    tom: mk(0.4, (t, st) => { st.ph += TAU * (92 + 70 * Math.exp(-t * 22)) / sr; return Math.sin(st.ph) * Math.exp(-t * 11) + low(st, 0.25) * Math.exp(-t * 45) * 0.6; }),
+    snare: mk(0.3, (t, st) => high(st, 0.3) * Math.exp(-t * 15) * 0.8 + Math.sin(TAU * 190 * t) * Math.exp(-t * 26) * 0.5),
+    shaker: mk(0.09, (t, st) => high(st, 0.6) * Math.min(1, t / 0.012) * Math.exp(-Math.max(0, t - 0.012) * 50)),
+    block: mk(0.12, t => (Math.sin(TAU * 820 * t) + 0.5 * Math.sin(TAU * 1310 * t)) * Math.exp(-t * 48)),
+    block2: mk(0.12, t => (Math.sin(TAU * 610 * t) + 0.5 * Math.sin(TAU * 990 * t)) * Math.exp(-t * 48)),
+    cym: mk(1.8, (t, st) => high(st, 0.5) * Math.exp(-t * 2.4) * Math.min(1, t / 0.005)),
+  };
+}
+// the music's own mix: a bus per instrument, a small hall, a muffle filter for the pause screen and a gentle limiter
+function musGraph(ac) {
+  const sr = ac.sampleRate, G = { ac, ks: new Map(), bus: {}, drums: drumKit(ac) };
+  G.out = ac.createGain(); G.out.gain.value = 0;
+  G.muff = ac.createBiquadFilter(); G.muff.type = 'lowpass'; G.muff.frequency.value = 16000; G.muff.Q.value = 0.4;
+  const comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 3; comp.attack.value = 0.008; comp.release.value = 0.3;
+  G.out.connect(G.muff); G.muff.connect(comp); comp.connect(ac.destination);
+  const n = Math.floor(sr * 1.8), ir = ac.createBuffer(2, n, sr);
+  for (let c = 0; c < 2; c++) {
+    const y = ir.getChannelData(c); let lp = 0;
+    for (let i = Math.floor(sr * 0.012); i < n; i++) { const t = i / sr; lp += (Math.random() * 2 - 1 - lp) * (0.12 + 0.6 * Math.exp(-t * 2.5)); y[i] = lp * Math.exp(-t * 3.1); }
+  }
+  const rev = ac.createConvolver(); rev.buffer = ir; rev.connect(G.out);
+  for (const [k, w] of [['lead', 0.3], ['harp', 0.4], ['pad', 0.45], ['choir', 0.6], ['bass', 0.05], ['drum', 0.18], ['stac', 0.2]]) {
+    const b = ac.createGain(), s = ac.createGain();
+    s.gain.value = w; b.connect(G.out); b.connect(s); s.connect(rev); G.bus[k] = b;
+  }
+  // a flute tone: the fundamental with a few soft overtones
+  G.fluteWave = ac.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, 0.16, 0.11, 0.035, 0.02, 0.01]));
+  G.noise = ac.createBuffer(1, sr, sr);
+  const nd = G.noise.getChannelData(0); for (let i = 0; i < sr; i++) nd[i] = Math.random() * 2 - 1;
+  return G;
+}
+// on the economy graphics level (a slow phone) the choir and the bowed gallop rest
+const MUS_LITE = { choir: 1, choirB: 1, stac: 1 };
+function musStep(G, tr, pos, t, mix) {
+  const mx = MIX[mix], lite = QL === 0 && G.ac.constructor !== OfflineAudioContext;
+  for (const e of tr.at[pos]) { const v = mx[e.l]; if (v && !(lite && MUS_LITE[e.l])) VOICE[v[0]](G, t, e.n, e.d * tr.step, e.g * v[1]); }
+}
+// picks what should be playing from the game's state, schedules ~0.3 s ahead on the audio clock
+const Mus = {
+  on: store.get('silvenor.music', true), G: null, cur: null, vol: -1, muff: -1, hushUntil: 0,
+  want(now) {
+    if (!Snd.on || !this.on) return null;
+    if (this.cur && this.cur.jingle) return this.cur;
+    if (this.hushUntil > now) return null;
+    if (UI.intro) return { key: 'theme', mix: 'epic' };
+    if (S && !S.over) {
+      const boss = stage.classList.contains('boss-on'), fight = boss || S.waveActive || S.enemies.length > 0;
+      return { key: fight ? 'war' : 'prep', mix: boss ? 'boss' : fight ? 'war' : 'prep' };
+    }
+    return { key: 'theme', mix: UI.screen === 'story' && !mapEl.hidden && M.trip ? 'trot' : 'calm' };
+  },
+  tick() {
+    const ac = Snd.ac;
+    if (!ac || ac.state !== 'running') return;
+    const G = this.G || (this.G = musGraph(ac)), now = ac.currentTime, w = this.want(now);
+    // silent when off; softer and muffled behind the pause screen
+    const fight = !!(S && !S.over), paused = fight && UI.paused, vol = w ? MUS_VOL * (fight ? 0.8 : 1) * (paused ? 0.6 : 1) : 0, muff = paused ? 700 : 16000;
+    if (vol !== this.vol) { G.out.gain.setTargetAtTime(vol, now, vol ? 0.08 : 0.25); this.vol = vol; }
+    if (muff !== this.muff) { G.muff.frequency.setTargetAtTime(muff, now, 0.15); this.muff = muff; }
+    if (!w) { this.cur = null; return; }
+    let c = this.cur;
+    if (!c || (c.key !== w.key && !(c.tr.group && c.tr.group === TRACKS[w.key].group))) c = this.cur = { key: w.key, tr: TRACKS[w.key], pos: 0, t: now + 0.1 };
+    if (c.t < now - 0.25) c.t = now + 0.05;   // timers slept: skip what was missed rather than play it all at once
+    while (c.t < now + 0.3) {
+      // the battle moves between the build-up and the fight at a bar line, on the same beat
+      if (c.key !== w.key && c.pos % 6 === 0) { c.key = w.key; c.tr = TRACKS[w.key]; c.pos = 0; }
+      try { musStep(G, c.tr, c.pos, c.t, c.jingle ? 'full' : w.mix); } catch (e) { /* audio is optional */ }
+      c.t += c.tr.step; c.pos++;
+      if (c.pos >= c.tr.len) { if (c.tr.loop == null) { this.cur = null; return; } c.pos = c.tr.loop; }
+    }
+  },
+  // the end of a battle: a moment of quiet, then the fanfare (false when music is off, so the plain sound plays)
+  hush(sec) { if (Snd.ac) this.hushUntil = Snd.ac.currentTime + sec; },
+  jingle(name) {
+    const ac = Snd.ac;
+    if (!this.on || !Snd.on || !ac || ac.state !== 'running') return false;
+    this.hushUntil = 0; this.cur = { key: name, tr: TRACKS[name], pos: 0, t: ac.currentTime + 0.06, jingle: true };
+    this.tick();
+    return true;
+  },
+};
+setInterval(() => Mus.tick(), 80);
+// a hidden app keeps quiet; the Android app may start sound before the first touch, so the title has its music
+document.addEventListener('visibilitychange', () => {
+  const ac = Snd.ac; if (!ac) return;
+  if (document.hidden) { if (ac.state === 'running') ac.suspend().catch(() => {}); } else if (ac.state === 'suspended') ac.resume().catch(() => {});
+});
+if (window.SilvenorAndroid) Snd.init();
+// renders a run of tracks offline (tests and the soundtrack file): [[track, arrangement, rounds], …]. Notes are fed
+// a quarter second ahead, as in the game, so the render also shows what the music costs the audio thread.
+function musicRender(plan, sec, sr = 44100) {
+  const oac = new OfflineAudioContext(2, Math.ceil(sr * sec), sr), G = musGraph(oac), steps = [];
+  G.out.gain.value = MUS_VOL;
+  let t = 0.05, i = 0;
+  for (const [key, mix, reps = 1] of plan) {
+    const tr = TRACKS[key];
+    for (let r = 0; r < reps; r++) for (let p = r ? tr.loop || 0 : 0; p < tr.len && t < sec; p++) { steps.push([tr, p, t, mix]); t += tr.step; }
+  }
+  const feed = upTo => {
+    const t0 = performance.now();
+    while (i < steps.length && steps[i][2] < upTo) { const [tr, p, at, mix] = steps[i++]; musStep(G, tr, p, at, mix); }
+    musicRender.feedMs += performance.now() - t0;
+  };
+  musicRender.feedMs = 0;
+  feed(0.55);
+  for (let w = 0.25; w < sec - 0.05; w += 0.25) { const at = w; oac.suspend(at).then(() => { feed(at + 0.55); oac.resume(); }); }
+  return oac.startRendering();
+}
+
 /* ================= state ================= */
 let S = null;
 let menuLi = 0;
@@ -5341,7 +5731,7 @@ function startLevel(li, mode = 'story', loadout = null) {
 }
 function finish(win) {
   S.over = true; S.waveActive = false; clearResume();
-  closeSheets(); cancelRally(); setFooter();
+  closeSheets(); cancelRally(); setFooter(); Mus.hush(1.6);
   const li = S.li;
   let stars = 0, best = 0, record = false;
   if (S.L.endless) {
@@ -5376,7 +5766,7 @@ function showEnd(r) {
     $('endText').textContent = `${r.bossIn ? r.bossIn + ' ' : ''}Вы продержались ${r.wave} ${plural(r.wave, 'волну', 'волны', 'волн')} и одолели ${r.kills} ${plural(r.kills, 'демона', 'демонов', 'демонов')}. Рекорд на этой карте: ${r.best} ${plural(r.best, 'волна', 'волны', 'волн')}.`;
     $('nextBtn').hidden = true;
     el.end.hidden = false;
-    Snd.play(r.record ? 'win' : 'lose');
+    if (!Mus.jingle(r.record ? 'win' : 'lose')) Snd.play(r.record ? 'win' : 'lose');
     return;
   }
   $('endEyebrow').textContent = r.win ? 'Демоны отброшены' : 'Ворота пробиты';
@@ -5389,7 +5779,7 @@ function showEnd(r) {
   const hasNext = r.win && r.li < LEVELS.length - 1;
   $('nextBtn').hidden = !hasNext;
   el.end.hidden = false;
-  Snd.play(r.win ? 'win' : 'lose');
+  if (!Mus.jingle(r.win ? 'win' : 'lose')) Snd.play(r.win ? 'win' : 'lose');
 }
 
 /* ---------- menu screens ---------- */
@@ -5425,8 +5815,14 @@ function renderEndless() {
 }
 function soundLabel() { return 'Звук: ' + (Snd.on ? 'вкл' : 'выкл'); }
 function gfxLabel() { return 'Графика: ' + (GFX.mode === 'auto' ? `авто (${GFX_NAMES[QL]})` : GFX_NAMES[QL]); }
-function refreshSettings() { $('setSoundBtn').textContent = soundLabel(); $('setGfxBtn').textContent = gfxLabel(); el.soundBtn.textContent = soundLabel(); el.gfxBtn.textContent = gfxLabel(); }
+function musicLabel() { return 'Музыка: ' + (Mus.on ? 'вкл' : 'выкл'); }
+function refreshSettings() {
+  $('setSoundBtn').textContent = el.soundBtn.textContent = soundLabel();
+  $('setMusicBtn').textContent = $('musicBtn').textContent = musicLabel();
+  $('setGfxBtn').textContent = el.gfxBtn.textContent = gfxLabel();
+}
 function toggleSound() { Snd.on = !Snd.on; store.set('silvenor.sound', Snd.on); refreshSettings(); Snd.play('tap'); }
+function toggleMusic() { Mus.on = !Mus.on; store.set('silvenor.music', Mus.on); refreshSettings(); Snd.play('tap'); Mus.tick(); }
 // auto → high → medium → economy → auto (choosing auto again retries high quality)
 function cycleGfx() {
   GFX.mode = GFX.mode === 'auto' ? 2 : GFX.mode === 0 ? 'auto' : GFX.mode - 1;
@@ -6224,6 +6620,8 @@ el.gfxBtn.addEventListener('click', cycleGfx);
 el.soundBtn.addEventListener('click', toggleSound);
 $('setGfxBtn').addEventListener('click', cycleGfx);
 $('setSoundBtn').addEventListener('click', toggleSound);
+$('setMusicBtn').addEventListener('click', toggleMusic);
+$('musicBtn').addEventListener('click', toggleMusic);
 $('settingsBtn').addEventListener('click', () => { showScreen('settings'); Snd.play('tap'); });
 $('storyBtn').addEventListener('click', () => { showScreen('story'); Snd.play('tap'); });
 $('endlessBtn').addEventListener('click', () => { showScreen('endless'); Snd.play('tap'); });
@@ -7005,7 +7403,7 @@ function start(data) {
   requestAnimationFrame(t => { lastT = t; frame(t); });
 }
 window.__silvenor = {
-  get S() { return S; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, mapFrame, selectCity, openMap, finish, mapPick, get M() { return M; }, get MV() { return MV; }, MAP_NODES, ROAD, roadAtD, drawWagon, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen,
+  get S() { return S; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, mapFrame, selectCity, openMap, finish, mapPick, Mus, TRACKS, MIX, musicRender, get M() { return M; }, get MV() { return MV; }, MAP_NODES, ROAD, roadAtD, drawWagon, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen,
   build(si, type) { UI.sel = { si }; UI.buildType = type; doBuild(); return !!S.towers[si]; },
   upgrade(si) { UI.sel = { si }; upgrade(); closeSheets(); },
   upCost(t) { const nx = TOWERS[t.type].levels[t.lvl + 1]; return nx ? nx.up : 0; },
