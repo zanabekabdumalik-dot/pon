@@ -4119,11 +4119,12 @@ document.addEventListener('pointerdown', () => Snd.init(), { capture: true });
 // Three pieces, each with its own place. The theme — a lilting 6/8 hook in D minor that fits the words
 // «О-бо-ро-на Силь-ве-но-ра» — plays on the title and on the kingdom map (with a clip-clop while the wagon drives),
 // with horns, a choir and war drums. The town has a quiet lullaby in 3/4: a music box over a harp, then a cello
-// takes the tune. Battles have a fast song in D minor: a piano ostinato, galloping strings and a pumping bass under
-// war drums, a verse and an anthem of a chorus on horns and strings. Between waves only the groove runs, quietly;
-// a boss brings a choir and pounding octaves in the bass. When a boss falls the drums strike; when the battle is won
-// the music breaks at once into D major and the theme's hook rings out on horns over the piano. Everything is
-// synthesised with WebAudio, no audio files.
+// takes the tune. Battles have a fast epic song in D minor: a piano ostinato, galloping strings and a pumping bass
+// under war drums with cinematic booms, an elven verse in D Dorian on strings and piano, an anthem of a chorus on the
+// piano in octaves and full chords, an elven choir and harp glissandi. Between waves only the groove runs, quietly;
+// a boss brings a low choir and pounding octaves in the bass. When a boss falls the drums
+// strike; when the battle is won the music breaks at once into D major and the theme's hook rings out on the piano.
+// Everything is synthesised with WebAudio, no audio files.
 const MUS_VOL = 0.25;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 const PITCH = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
@@ -4197,9 +4198,32 @@ const PART = {
   pump: (l, g) => (tr, s, c, len) => {
     for (let k = 0; k * 2 < len; k++) put(tr, s + k * 2, l, c.lo + [0, 0, 12, 0, 0, 12, 0, 12][k % 8], 1.6, g * (k ? 0.75 : 1));
   },
+  // a harp glissando up the chord into the next bar line, on every other bar (`all` on every bar)
+  gliss: (l, g, all) => (tr, s, c, len) => {
+    if (len < 16 || (!all && Math.floor(s / tr.bar) % 2 === 0)) return;
+    c.above(c.lo + 24, 8, true).forEach((m, k) => put(tr, s + 8 + k, l, m, 1, g * (0.45 + k * 0.06)));
+  },
+  // high celesta notes twinkling over the chord
+  twinkle: (l, g) => (tr, s, c, len) => { const t = c.above(86, 2, true); put(tr, s + 2, l, t[0], 2, g); if (len > 8) put(tr, s + 10, l, t[1], 2, g * 0.8); },
+  // the left hand in octaves on every beat (the chorus)
+  octs: (l, g) => (tr, s, c, len) => { for (let k = 0; k < len; k += 4) put(tr, s + k, l, [c.lo, c.lo + 12], 3, g * (k % 8 ? 0.75 : 1)); },
   // octaves pounding in the bass on every beat (a boss)
   pbass: (l, g) => (tr, s, c, len) => { for (let k = 0; k < len; k += 4) put(tr, s + k, l, [c.lo - 12, c.lo], 4, g * (k ? 0.7 : 1)); },
 };
+// full chords for the right hand under the long notes of a tune that fall on a beat: the two chord tones just below
+function chordsUnder(tr, s0, l, str, chords, g = 1) {
+  const bars = chords.split(' ').map(b => b.split('/').map(chordOf));
+  let s = s0;
+  for (const tok of str.split(/\s+/)) {
+    if (!tok || tok === '|') continue;
+    const [nm, dd] = tok.split(':'), d = dd ? +dd : 1, k = s - s0;
+    if (nm !== '-' && k % 4 === 0 && d >= 2) {
+      const bar = bars[Math.floor(k / tr.bar)], c = bar[Math.floor((k % tr.bar) / (tr.bar / bar.length))], m = midi(nm);
+      put(tr, s, l, c.above(m - 10, 4, true).filter(x => x < m && x % 12 !== m % 12).slice(-2), d, g);
+    }
+    s += d;
+  }
+}
 // a drum pattern [[drum, step, gain], …] for each bar; `fill` takes every `every`-th bar
 function beat(tr, s0, bars, l, pat, fill, every = 4) {
   for (let i = 0; i < bars; i++) for (const [n, k, g] of (fill && i % every === every - 1 ? fill : pat)) put(tr, s0 + i * tr.bar + k, l, n, 1, g);
@@ -4215,14 +4239,16 @@ const CH_TOWN = 'Fmaj7 Fmaj7 Bbmaj7 Bbmaj7 Gm7 Gm7 C7sus4 C Fmaj7 Fmaj7 Dm7 Dm7 
 const LULLABY = 'A4:4 G4:2 | A4:2 C5:4 | D5:6 | C5:2 Bb4:2 A4:2 | Bb4:4 A4:2 | G4:2 F4:2 G4:2 | F4:6 | E4:6 | A4:4 G4:2 | A4:2 C5:2 F5:2 | E5:4 D5:2 | C5:2 A4:4 | D5:4 C5:2 | Bb4:2 A4:2 G4:2 | Db5:4 C5:2 | F4:6';
 // the battle song, sixteenths in 4/4 at 140 beats a minute. A verse of short punchy phrases on horns, a chorus that
 // climbs down the Andalusian steps D minor – C – Bb – A in arpeggios and soars back up, a bridge that builds.
-const CH_VERSE = 'Dm Dm Bb Bb Gm Gm A A', CH_CHORUS = 'Dm C Bb A Dm C Bb A';
-const VERSE = 'D4:3 D4:3 F4:2 A4:6 -:2 | A4:3 G4:3 F4:2 D4:6 -:2 | D4:3 D4:3 F4:2 Bb4:6 -:2 | Bb4:3 A4:3 G4:2 F4:6 -:2 | G4:3 G4:3 Bb4:2 D5:6 -:2 | D5:3 C5:3 Bb4:2 G4:6 -:2 | A4:3 A4:3 C#5:2 E5:6 -:2 | A4:4 C#5:4 E5:4 G5:4';
+const CH_VERSE = 'Dm Dm G G Bb Bb A A', CH_CHORUS = 'Dm C Bb A Dm C Bb A';
+// the verse is elven: D Dorian, its raised sixth B ringing over the G-major chord
+const VERSE = 'D5:6 E5:2 F5:4 E5:4 | D5:6 A4:2 C5:4 A4:4 | B4:6 C5:2 D5:4 G5:4 | D5:12 B4:4 | F5:6 G5:2 F5:4 D5:4 | D5:6 C5:2 Bb4:4 D5:4 | C#5:6 D5:2 E5:4 A5:4 | G5:4 F5:4 E5:4 C#5:4';
 const CHORUS = 'D5:4 F5:4 A5:6 G5:2 | G5:6 E5:2 C5:4 E5:4 | F5:6 D5:2 Bb4:4 D5:4 | E5:8 C#5:4 A4:4 | D5:4 F5:4 A5:6 Bb5:2 | C6:6 Bb5:2 G5:4 E5:4 | D6:6 C6:2 Bb5:4 F5:4 | A5:8 C#6:4 E6:4';
-const SWELL = 'D5:16 | D5:16 | E5:16 | E5:8 F5:4 G5:4';
+const ELF_SONG = 'F5:8 D5:8 | F5:6 G5:2 F5:8 | E5:8 G5:8 | E5:8 F5:4 G5:4';
 const HATS = [0, 2, 4, 6, 8, 10, 12, 14].map(k => ['shaker', k, k % 4 ? 0.16 : 0.26]);
 const GROOVE = [['taiko', 0, 1], ['taiko', 3, 0.45], ['snare', 4, 0.7], ['taiko', 7, 0.4], ['taiko', 8, 0.85], ['taiko', 10, 0.5], ['snare', 12, 0.75], ['tom', 14, 0.35], ['tom', 15, 0.45]];
-const DRIVE = [['taiko', 0, 1], ['tom', 2, 0.4], ['snare', 4, 0.8], ['taiko', 6, 0.6], ['taiko', 8, 0.9], ['tom', 10, 0.45], ['snare', 12, 0.85], ['taiko', 14, 0.6], ['tom', 15, 0.5]];
 const FILL = [['taiko', 0, 1], ['snare', 4, 0.7], ['taiko', 8, 0.8], ['tom', 10, 0.5], ['tom', 11, 0.55], ['tom', 12, 0.6], ['tom', 13, 0.65], ['snare', 14, 0.75], ['snare', 15, 0.85]];
+const POWER = [['taiko', 0, 1], ['tom', 2, 0.5], ['snare', 4, 0.9], ['taiko', 6, 0.75], ['taiko', 7, 0.5], ['taiko', 8, 1], ['tom', 10, 0.55], ['snare', 12, 0.95], ['taiko', 14, 0.75], ['tom', 15, 0.6]];
+const HATS16 = Array.from({ length: 16 }, (_, k) => ['shaker', k, k % 4 ? k % 2 ? 0.11 : 0.18 : 0.28]);
 const BOSS_DRUMS = [['taiko', 2, 0.5], ['taiko', 6, 0.55], ['taiko', 10, 0.5], ['tom', 11, 0.4], ['taiko', 14, 0.6]];
 const TRACKS = {};
 // title and map: intro, hook, bridge, the hook an octave up with an inner line, a two-bar turn back
@@ -4257,47 +4283,55 @@ TRACKS.town = (() => {
   tr.loop = 0; tr.vol = 0.75;
   return tr;
 })();
-// battle: a fast song. Between waves only its groove runs, quietly, with a heartbeat on the drums and a hint of the
-// verse on a horn; when a wave comes the song itself starts. Both run on the same beat and a bar is 1.7 s, so the
-// music moves between them at the next bar line. The choir, the boss drums and the bass octaves wait for a boss.
+// battle: a fast song in the manner of an epic trailer, with elves in it. Between waves only its groove runs,
+// quietly, with a heartbeat on the drums, a harp and a hint of the verse on a cello; when a wave comes the song
+// itself starts. Both run on the same beat and a bar is 1.7 s, so the music moves between them at the next bar
+// line. The low choir, the boss drums and the bass octaves wait for a boss: the demons sing low, the elves high.
 TRACKS.prep = (() => {
   const tr = mtr(0.107, 16);
-  sect(tr, 'Dm Dm Bb A Dm Dm Gm A', [PART.ost('ost', 1), PART.pump('bass', 1), PART.chord('pad', 1, 50)]);
+  sect(tr, 'Dm Dm G G Dm Dm Bb A', [PART.ost('ost', 1), PART.pump('bass', 1), PART.chord('pad', 1, 50), PART.gliss('gliss', 1), PART.twinkle('twinkle', 1)]);
   beat(tr, 0, 8, 'heart', [['taiko', 0, 1], ['taiko', 3, 0.5], ['taiko', 8, 0.7]]);
   beat(tr, 0, 8, 'hat', HATS);
-  notes(tr, 64, 'call', 'D4:3 D4:3 F4:2 A4:8 | A4:3 G4:3 F4:2 D4:8');
+  notes(tr, 64, 'call', 'D5:6 E5:2 F5:4 E5:4 | D5:6 A4:2 C5:4 A4:4');
   tr.loop = 0; tr.group = 'battle'; tr.vol = 0.85;
   return tr;
 })();
 TRACKS.war = (() => {
   const tr = mtr(0.107, 16), boss = [PART.chord('choir', 1, 57), PART.pbass('pbass', 1)], low = [PART.ost('ost', 1), PART.pump('bass', 1), ...boss];
-  // intro: the groove, the drums gathering into a roll
-  let s = sect(tr, 'Dm Dm Bb A', [...low, PART.gallop('stac', 0.8)]);
-  beat(tr, s, 3, 'drum', [['taiko', 0, 1], ['taiko', 8, 0.7], ['tom', 14, 0.4]]); beat(tr, s, 4, 'hat', HATS);
+  // intro: the elves sing over the piano and a harp; the drums come in and gather into a roll
+  let s = sect(tr, 'Dm Dm Bb C', [low[0], ...boss, PART.chord('elf', 1, 69), PART.gliss('gliss', 1, true), PART.twinkle('twinkle', 1)]);
+  for (let i = 2; i < 4; i++) for (const p of [PART.pump('bass', 1), PART.gallop('stac', 0.8)]) p(tr, s + i * 16, chordOf(['Bb', 'C'][i - 2]), 16);
+  put(tr, s, 'drum', 'boom', 1, 0.8); put(tr, s, 'drum', 'cym', 1, 0.4);
+  beat(tr, s + 32, 1, 'drum', [['taiko', 0, 1], ['taiko', 8, 0.7], ['tom', 14, 0.45]]); beat(tr, s + 32, 2, 'hat', HATS);
   put(tr, s + 48, 'drum', 'taiko', 1, 1);
   for (let k = 8; k < 16; k++) put(tr, s + 48 + k, 'drum', 'snare', 1, 0.35 + (k - 8) * 0.08);
+  put(tr, s + 33, 'drum', 'rise', 1, 0.6);
   tr.loop = tr.len;
-  // verse
-  s = sect(tr, CH_VERSE, [...low, PART.gallop('stac', 1), PART.chord('pad', 0.6, 50)]);
-  notes(tr, s, 'lead', VERSE);
-  beat(tr, s, 8, 'drum', GROOVE, FILL); beat(tr, s, 8, 'hat', HATS); put(tr, s, 'drum', 'cym', 1, 0.5);
-  // chorus: the ostinato an octave up, horns in two octaves with the strings
+  // verse: the elven tune on strings with the piano, a harp glissando into every other bar
+  s = sect(tr, CH_VERSE, [...low, PART.gallop('stac', 1), PART.chord('pad', 0.6, 50), PART.gliss('gliss', 1)]);
+  notes(tr, s, 'vmel', VERSE); notes(tr, s, 'vpno', VERSE);
+  beat(tr, s, 8, 'drum', GROOVE, FILL); beat(tr, s, 8, 'hat', HATS); put(tr, s, 'drum', 'boom', 1, 0.7); put(tr, s, 'drum', 'cym', 1, 0.5);
+  put(tr, s + 113, 'drum', 'rise', 1, 0.7);
+  // chorus: the tune on the piano in octaves with full chords under its long notes, the left hand in octaves on every
+  // beat, strings, the elven choir, harp glissandi and the heaviest drums, a boom and a cymbal at its start and halfway
   const chorus = extra => {
-    const s = sect(tr, CH_CHORUS, [PART.ost('ost', 1, true), PART.pump('bass', 1), ...boss, PART.gallop('stac', 1), PART.chord('pad', 1, 50), ...extra]);
-    notes(tr, s, 'lead', CHORUS); notes(tr, s, 'leadLo', CHORUS, -12); notes(tr, s, 'leadS', CHORUS);
-    beat(tr, s, 8, 'drum', DRIVE, FILL); beat(tr, s, 8, 'hat', HATS);
-    put(tr, s, 'drum', 'cym', 1, 0.75); put(tr, s + 64, 'drum', 'cym', 1, 0.5);
+    const s = sect(tr, CH_CHORUS, [low[0], low[1], ...boss, PART.octs('lhOct', 1), PART.gallop('stac', 1), PART.chord('pad', 1, 50), PART.chord('elf', 1, 69), PART.gliss('gliss', 1), ...extra]);
+    notes(tr, s, 'mel', CHORUS); notes(tr, s, 'oct', CHORUS, -12); notes(tr, s, 'leadS', CHORUS); chordsUnder(tr, s, 'rhc', CHORUS, CH_CHORUS);
+    beat(tr, s, 8, 'drum', POWER, FILL); beat(tr, s, 8, 'hat', HATS16);
+    for (const k of [0, 64]) { put(tr, s + k, 'drum', 'boom', 1, k ? 0.8 : 1); put(tr, s + k, 'drum', 'cym', 1, k ? 0.6 : 0.85); }
   };
   chorus([]);
-  // bridge: the horns rest, the strings swell, the drums build to the last chorus
-  s = sect(tr, 'Bb Bb C C', [...low, PART.chord('pad', 0.8, 50)]);
-  notes(tr, s, 'swell', SWELL);
-  beat(tr, s, 2, 'drum', [['taiko', 0, 0.9], ['tom', 6, 0.4], ['taiko', 8, 0.6], ['tom', 14, 0.45]]);
+  // bridge: the drums fall back and the elven choir sings alone over the harp; then a roll into the last chorus
+  s = sect(tr, 'Bb Bb C C', [...low, PART.chord('pad', 0.8, 50), PART.gliss('gliss', 1, true), PART.twinkle('twinkle', 1)]);
+  for (const [i, m] of ['Bb4', 'Bb4', 'C5', 'C5'].entries()) put(tr, s + i * 16, 'elfLo', midi(m), 16, 1);
+  notes(tr, s, 'elfMel', ELF_SONG); notes(tr, s, 'swell', ELF_SONG, -12);
+  beat(tr, s, 2, 'drum', [['taiko', 0, 0.8], ['taiko', 8, 0.5]]);
   for (let k = 0; k < 16; k += 2) put(tr, s + 32 + k, 'drum', 'snare', 1, 0.3 + k * 0.025);
   put(tr, s + 48, 'drum', 'taiko', 1, 1);
   for (let k = 0; k < 16; k++) put(tr, s + 48 + k, 'drum', k < 12 ? 'snare' : 'tom', 1, 0.35 + k * 0.04);
-  // the last chorus with the choir
-  chorus([PART.chord('choirB', 1, 57)]);
+  put(tr, s + 49, 'drum', 'rise', 1, 0.8);
+  // the last chorus: the low choir joins the elves
+  chorus([PART.chord('choirB', 1, 50)]);
   beat(tr, 0, tr.len / 16, 'boss', BOSS_DRUMS);
   tr.group = 'battle'; tr.vol = 0.8;
   return tr;
@@ -4340,9 +4374,9 @@ for (const k in TRACKS) {
 const MIX = {
   epic: { hook: ['horn', 0.9], bridge: ['flute', 0.85], hookHi: ['flute', 0.7], hookLo: ['horn', 0.75], counter: ['horn', 0.35], harp: ['harp', 0.6], bass: ['bass', 0.9], pad: ['pad', 0.7], choir: ['choir', 0.75], drum: ['drum', 1] },
   town: { bell: ['bell', 0.7], cello: ['cello', 0.6], harp: ['harp', 0.8], pad: ['warm', 0.4], bass: ['warm', 0.35], spark: ['bell', 0.3] },
-  prep: { ost: ['piano', 0.5], bass: ['bass', 0.5], pad: ['pad', 0.3], heart: ['drum', 0.6], hat: ['drum', 2], call: ['horn', 0.5] },
-  war: { ost: ['piano', 0.55], bass: ['bass', 0.8], stac: ['stac', 1.3], pad: ['pad', 0.5], lead: ['horn', 0.8], leadLo: ['horn', 0.5], leadS: ['cello', 0.55], swell: ['cello', 0.7], choirB: ['choir', 0.6], drum: ['drum', 1.25], hat: ['drum', 2.2] },
-  coda: { mel: ['horn', 1], oct: ['piano', 0.7], lh: ['piano', 0.45], low: ['piano', 0.6], chord: ['piano', 0.6], pad: ['pad', 0.9], choir: ['choir', 0.8], strum: ['strum', 0.9], drum: ['drum', 0.95] },
+  prep: { ost: ['piano', 0.5], bass: ['bass', 0.5], pad: ['pad', 0.3], heart: ['drum', 0.6], hat: ['drum', 2], call: ['cello', 0.5], gliss: ['harp', 0.8], twinkle: ['bell', 0.4] },
+  war: { ost: ['piano', 0.55], bass: ['bass', 0.8], stac: ['stac', 1.3], pad: ['pad', 0.5], vmel: ['cello', 0.8], vpno: ['piano', 0.7], mel: ['piano', 1.5], oct: ['piano', 0.9], rhc: ['piano', 0.45], lhOct: ['piano', 0.4], leadS: ['cello', 0.4], elf: ['elf', 0.75], elfMel: ['elf', 0.8], elfLo: ['elf', 0.4], swell: ['cello', 0.55], choirB: ['choir', 0.5], gliss: ['harp', 1.1], twinkle: ['bell', 0.5], drum: ['drum', 1.1], hat: ['drum', 2.2] },
+  coda: { mel: ['piano', 1.15], oct: ['piano', 0.65], lh: ['piano', 0.45], low: ['piano', 0.6], chord: ['piano', 0.6], pad: ['pad', 0.9], choir: ['choir', 0.8], strum: ['strum', 0.9], drum: ['drum', 0.95] },
   lament: { call: ['piano', 1], callLo: ['piano', 0.55], lh: ['piano', 0.35], low: ['piano', 0.6], pad: ['pad', 0.7], drum: ['drum', 0.8] },
 };
 MIX.trot = Object.assign({ trot: ['drum', 0.8] }, MIX.epic);
@@ -4405,17 +4439,19 @@ const VOICE = {
     lp.connect(g).connect(G.bus.pad);
   },
   // a choir singing "a": detuned sawtooths through three vowel formants
-  choir(G, t, ms, d, v) {
-    const ac = G.ac, end = t + d, g = envGain(ac, t, 0.6, v * 1.8, end, 0.4), src = ac.createGain();
-    src.gain.value = 0.5 / ms.length;
-    ms.forEach((m, k) => oscs(ac, 'sawtooth', mtof(m), [k % 2 ? 9 : -9], src, t, end + 1.6));
-    for (const [fq, q, a] of [[650, 5, 1], [1080, 7, 0.6], [2650, 9, 0.3]]) {
+  choir(G, t, ms, d, v, forms = [[650, 5, 1], [1080, 7, 0.6], [2650, 9, 0.3]], att = 0.6) {
+    const ac = G.ac, end = t + d, list = [].concat(ms), g = envGain(ac, t, att, v * 1.8, end, 0.4), src = ac.createGain();
+    src.gain.value = 0.5 / list.length;
+    list.forEach((m, k) => oscs(ac, 'sawtooth', mtof(m), [k % 2 ? 9 : -9], src, t, end + 1.6));
+    for (const [fq, q, a] of forms) {
       const bp = ac.createBiquadFilter(), ga = ac.createGain();
       bp.type = 'bandpass'; bp.frequency.value = fq; bp.Q.value = q; ga.gain.value = a;
       src.connect(bp).connect(ga).connect(g);
     }
     g.connect(G.bus.choir);
   },
+  // the elves: high voices on a bright open "a", swelling in slowly
+  elf(G, t, ms, d, v) { VOICE.choir(G, t, ms, d, v, [[850, 4, 1], [1250, 6, 0.55], [2900, 8, 0.35]], 0.8); },
   // a grand piano: the note rings until the chord changes (the pedal) and is damped then; striking a string that is
   // still ringing stops its old sound, as on a real piano
   piano(G, t, ms, d, v) {
@@ -4571,6 +4607,10 @@ function drumKit(ac) {
     block: mk(0.12, t => (Math.sin(TAU * 820 * t) + 0.5 * Math.sin(TAU * 1310 * t)) * Math.exp(-t * 48)),
     block2: mk(0.12, t => (Math.sin(TAU * 610 * t) + 0.5 * Math.sin(TAU * 990 * t)) * Math.exp(-t * 48)),
     cym: mk(1.8, (t, st) => high(st, 0.5) * Math.exp(-t * 2.4) * Math.min(1, t / 0.005)),
+    // a cinematic impact: a deep falling thud with a body that phone speakers can still carry
+    boom: mk(1.6, (t, st) => { st.ph += TAU * (40 + 70 * Math.exp(-t * 9)) / sr; return Math.sin(st.ph) * Math.exp(-t * 2.2) + Math.sin(st.ph * 2) * 0.35 * Math.exp(-t * 4) + low(st, 0.06) * Math.exp(-t * 14) * 1.3; }),
+    // noise rising for 1.6 s into a downbeat
+    rise: mk(1.6, (t, st) => high(st, 0.45) * Math.pow(t / 1.6, 2.6)),
   };
 }
 // the music's own mix: a bus per instrument, a small hall, a muffle filter for the pause screen and a gentle limiter
@@ -4611,8 +4651,8 @@ function musCut(G, t) {
   G.bus = musBuses(G); G.held = new Map();
   if (G.ac.constructor !== OfflineAudioContext) setTimeout(() => { for (const k in old) old[k].disconnect(); }, 2000);
 }
-// on the economy graphics level (a slow phone) the choir and the strings doubling the battle's tune rest
-const MUS_LITE = { choir: 1, choirB: 1, leadS: 1 };
+// on the economy graphics level (a slow phone) the choirs and the strings doubling the battle's tune rest
+const MUS_LITE = { choir: 1, choirB: 1, elf: 1, elfMel: 1, elfLo: 1, leadS: 1 };
 function musStep(G, tr, pos, t, mix) {
   const mx = MIX[mix], lite = QL === 0 && G.ac.constructor !== OfflineAudioContext;
   for (const e of tr.at[pos]) { const v = mx[e.l]; if (v && !(lite && MUS_LITE[e.l])) VOICE[v[0]](G, t, e.n, e.d * tr.step, e.g * v[1]); }
