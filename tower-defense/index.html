@@ -4118,12 +4118,12 @@ document.addEventListener('pointerdown', () => Snd.init(), { capture: true });
 /* ================= music ================= */
 // Three pieces, each with its own place. The theme — a lilting 6/8 hook in D minor that fits the words
 // «О-бо-ро-на Силь-ве-но-ра» — plays on the title and on the kingdom map (with a clip-clop while the wagon drives),
-// with horns, a choir and war drums. The town has a quiet
-// lullaby in 3/4: a music box over a harp, then a cello takes the tune. Battles have a dramatic piano piece in
-// D minor over a falling bass: between waves the piano plays alone and softly; when a wave comes strings, a cello
-// and drums join it, the tune climbs and comes back in octaves, and a boss brings a choir and pounding octaves in
-// the bass. When a boss falls the drums strike; when the battle is won the music breaks at once into D major and
-// the theme's hook rings out on the piano. Everything is synthesised with WebAudio, no audio files.
+// with horns, a choir and war drums. The town has a quiet lullaby in 3/4: a music box over a harp, then a cello
+// takes the tune. Battles have a fast song in D minor: a piano ostinato, galloping strings and a pumping bass under
+// war drums, a verse and an anthem of a chorus on horns and strings. Between waves only the groove runs, quietly;
+// a boss brings a choir and pounding octaves in the bass. When a boss falls the drums strike; when the battle is won
+// the music breaks at once into D major and the theme's hook rings out on horns over the piano. Everything is
+// synthesised with WebAudio, no audio files.
 const MUS_VOL = 0.25;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 const PITCH = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
@@ -4184,6 +4184,19 @@ const PART = {
     const u = c.above(Math.max(c.lo + 7, 45), 4), pat = [c.lo, u[0], u[1], u[2], u[3], u[2], u[1], u[0]];
     for (let k = 0; k * every < len; k++) put(tr, s + k * every, l, pat[k % 8], len - k * every + 0.4, g * (k % 8 ? k % 8 === 4 ? 0.8 : 0.6 : 1));
   },
+  // the piano's driving ostinato in sixteenths, accented 3-3-2; `hi` an octave up for the chorus
+  ost: (l, g, hi) => (tr, s, c, len) => {
+    const t = c.above(c.lo + (hi ? 24 : 12), 3), acc = [0, 3, 6, 8, 11, 14];
+    for (let k = 0; k < len; k++) put(tr, s + k, l, t[[0, 2, 1, 2][k % 4]], 1.6, g * (acc.includes(k) ? 1 : 0.6));
+  },
+  // strings galloping in staccato, eighth and two sixteenths, the octave doubled on the strong beats
+  gallop: (l, g) => (tr, s, c, len) => {
+    for (const k of [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15]) if (k < len) put(tr, s + k, l, k % 8 ? c.lo + 12 : [c.lo + 12, c.lo + 24], 1, g * (k % 8 ? k % 4 ? 0.6 : 0.8 : 1));
+  },
+  // the bass pumping eighths with an octave jump
+  pump: (l, g) => (tr, s, c, len) => {
+    for (let k = 0; k * 2 < len; k++) put(tr, s + k * 2, l, c.lo + [0, 0, 12, 0, 0, 12, 0, 12][k % 8], 1.6, g * (k ? 0.75 : 1));
+  },
   // octaves pounding in the bass on every beat (a boss)
   pbass: (l, g) => (tr, s, c, len) => { for (let k = 0; k < len; k += 4) put(tr, s + k, l, [c.lo - 12, c.lo], 4, g * (k ? 0.7 : 1)); },
 };
@@ -4200,15 +4213,17 @@ const TROT = [['block', 0, 0.55], ['block2', 1, 0.4], ['block', 3, 0.5], ['block
 // the town's lullaby in F major, eighths in 3/4; the minor iv near the end gives it a sigh
 const CH_TOWN = 'Fmaj7 Fmaj7 Bbmaj7 Bbmaj7 Gm7 Gm7 C7sus4 C Fmaj7 Fmaj7 Dm7 Dm7 Bbmaj7 Bbmaj7 Bbm6 F';
 const LULLABY = 'A4:4 G4:2 | A4:2 C5:4 | D5:6 | C5:2 Bb4:2 A4:2 | Bb4:4 A4:2 | G4:2 F4:2 G4:2 | F4:6 | E4:6 | A4:4 G4:2 | A4:2 C5:2 F5:2 | E5:4 D5:2 | C5:2 A4:4 | D5:4 C5:2 | Bb4:2 A4:2 G4:2 | Db5:4 C5:2 | F4:6';
-// the battle's piano piece, sixteenths in 4/4: a lament bass falling D–C–Bb–A, a tune that sighs onto its notes
-// from a step above, and a second part that climbs to the top in sequences
-const CH_LAMENT = 'Dm Dm_C Bbmaj7 A7sus4/A7 Dm Dm_C Gm6_Bb A7', CH_CLIMB = 'Bb C F_A Dm Gm C7 F A7sus4/A7';
-const LAMENT = 'A4:4 D5:4 F5:6 E5:2 | E5:8 D5:4 C5:4 | D5:12 F4:2 G4:2 | A4:4 D5:4 C#5:8 | A4:4 D5:4 F5:6 G5:2 | A5:8 F5:4 E5:2 D5:2 | G5:6 F5:2 E5:4 D5:4 | C#5:6 D5:2 E5:8';
-const LAMENT_SOFT = 'A4:4 D5:4 F5:6 E5:2 | E5:8 D5:4 C5:4 | D5:12 F4:2 G4:2 | A4:4 D5:4 C#5:8 | A4:4 D5:4 F5:8 | E5:4 D5:4 C5:8 | Bb4:4 G4:4 E5:8 | E5:8 C#5:8';
-const CLIMB = 'F5:6 E5:2 D5:4 F5:4 | G5:6 F5:2 E5:4 G5:4 | A5:6 G5:2 F5:4 A5:4 | Bb5:8 A5:8 | D5:4 G5:4 Bb5:6 A5:2 | G5:8 E5:4 C5:4 | F5:8 A5:4 C6:4 | D6:8 C#6:8';
-const CELLO_CLIMB = 'D4:16 | E4:16 | C4:16 | D4:16 | Bb3:16 | Bb3:16 | A3:16 | A3:8 G3:8';
-const CELLO_LAMENT = 'F3:16 | F3:16 | D3:16 | E3:8 C#3:8 | F3:16 | F3:16 | E3:16 | C#3:8 E3:8';
-const ROLL = [['taiko', 0, 0.9], ['tom', 8, 0.45], ['tom', 10, 0.55], ['tom', 12, 0.65], ['tom', 13, 0.7], ['tom', 14, 0.8], ['tom', 15, 0.85]];
+// the battle song, sixteenths in 4/4 at 140 beats a minute. A verse of short punchy phrases on horns, a chorus that
+// climbs down the Andalusian steps D minor – C – Bb – A in arpeggios and soars back up, a bridge that builds.
+const CH_VERSE = 'Dm Dm Bb Bb Gm Gm A A', CH_CHORUS = 'Dm C Bb A Dm C Bb A';
+const VERSE = 'D4:3 D4:3 F4:2 A4:6 -:2 | A4:3 G4:3 F4:2 D4:6 -:2 | D4:3 D4:3 F4:2 Bb4:6 -:2 | Bb4:3 A4:3 G4:2 F4:6 -:2 | G4:3 G4:3 Bb4:2 D5:6 -:2 | D5:3 C5:3 Bb4:2 G4:6 -:2 | A4:3 A4:3 C#5:2 E5:6 -:2 | A4:4 C#5:4 E5:4 G5:4';
+const CHORUS = 'D5:4 F5:4 A5:6 G5:2 | G5:6 E5:2 C5:4 E5:4 | F5:6 D5:2 Bb4:4 D5:4 | E5:8 C#5:4 A4:4 | D5:4 F5:4 A5:6 Bb5:2 | C6:6 Bb5:2 G5:4 E5:4 | D6:6 C6:2 Bb5:4 F5:4 | A5:8 C#6:4 E6:4';
+const SWELL = 'D5:16 | D5:16 | E5:16 | E5:8 F5:4 G5:4';
+const HATS = [0, 2, 4, 6, 8, 10, 12, 14].map(k => ['shaker', k, k % 4 ? 0.16 : 0.26]);
+const GROOVE = [['taiko', 0, 1], ['taiko', 3, 0.45], ['snare', 4, 0.7], ['taiko', 7, 0.4], ['taiko', 8, 0.85], ['taiko', 10, 0.5], ['snare', 12, 0.75], ['tom', 14, 0.35], ['tom', 15, 0.45]];
+const DRIVE = [['taiko', 0, 1], ['tom', 2, 0.4], ['snare', 4, 0.8], ['taiko', 6, 0.6], ['taiko', 8, 0.9], ['tom', 10, 0.45], ['snare', 12, 0.85], ['taiko', 14, 0.6], ['tom', 15, 0.5]];
+const FILL = [['taiko', 0, 1], ['snare', 4, 0.7], ['taiko', 8, 0.8], ['tom', 10, 0.5], ['tom', 11, 0.55], ['tom', 12, 0.6], ['tom', 13, 0.65], ['snare', 14, 0.75], ['snare', 15, 0.85]];
+const BOSS_DRUMS = [['taiko', 2, 0.5], ['taiko', 6, 0.55], ['taiko', 10, 0.5], ['tom', 11, 0.4], ['taiko', 14, 0.6]];
 const TRACKS = {};
 // title and map: intro, hook, bridge, the hook an octave up with an inner line, a two-bar turn back
 TRACKS.theme = (() => {
@@ -4242,31 +4257,49 @@ TRACKS.town = (() => {
   tr.loop = 0; tr.vol = 0.75;
   return tr;
 })();
-// battle: the piano alone between waves; in a wave the full piece. Both run on the same beat, so the music moves
-// between them at the next bar line. The choir, the boss drums and the bass octaves wait for a boss.
+// battle: a fast song. Between waves only its groove runs, quietly, with a heartbeat on the drums and a hint of the
+// verse on a horn; when a wave comes the song itself starts. Both run on the same beat and a bar is 1.7 s, so the
+// music moves between them at the next bar line. The choir, the boss drums and the bass octaves wait for a boss.
 TRACKS.prep = (() => {
-  const tr = mtr(0.1875, 16);
-  sect(tr, CH_LAMENT, [PART.lh('lh', 1, 2), PART.chord('pad', 1, 50)]);
-  notes(tr, 0, 'mel', LAMENT_SOFT);
-  beat(tr, 0, 8, 'heart', [['taiko', 0, 1], ['taiko', 3, 0.6]]);
-  tr.loop = 0; tr.group = 'battle'; tr.vol = 0.9;
+  const tr = mtr(0.107, 16);
+  sect(tr, 'Dm Dm Bb A Dm Dm Gm A', [PART.ost('ost', 1), PART.pump('bass', 1), PART.chord('pad', 1, 50)]);
+  beat(tr, 0, 8, 'heart', [['taiko', 0, 1], ['taiko', 3, 0.5], ['taiko', 8, 0.7]]);
+  beat(tr, 0, 8, 'hat', HATS);
+  notes(tr, 64, 'call', 'D4:3 D4:3 F4:2 A4:8 | A4:3 G4:3 F4:2 D4:8');
+  tr.loop = 0; tr.group = 'battle'; tr.vol = 0.85;
   return tr;
 })();
 TRACKS.war = (() => {
-  const tr = mtr(0.1875, 16), lh = PART.lh('lh', 1), boss = [PART.chord('choir', 1, 57), PART.pbass('pbass', 1)];
-  let s = sect(tr, CH_LAMENT, [lh, PART.chord('pad', 0.6, 50), ...boss]);
-  notes(tr, s, 'mel', LAMENT);
-  beat(tr, s, 8, 'drum', [['taiko', 0, 0.8], ['taiko', 8, 0.5]], ROLL, 8);
-  s = sect(tr, CH_CLIMB, [lh, PART.chord('pad', 0.85, 50), ...boss]);
-  notes(tr, s, 'mel', CLIMB); notes(tr, s, 'oct', CLIMB, -12); notes(tr, s, 'cello', CELLO_CLIMB);
-  beat(tr, s, 8, 'drum', [['taiko', 0, 0.9], ['tom', 6, 0.35], ['taiko', 8, 0.6], ['tom', 14, 0.4]], ROLL);
-  put(tr, s, 'drum', 'cym', 1, 0.35);
-  s = sect(tr, CH_LAMENT, [lh, PART.chord('pad', 1, 50), PART.chord('choirB', 1, 57), ...boss]);
-  notes(tr, s, 'mel', LAMENT); notes(tr, s, 'oct', LAMENT, 12); notes(tr, s, 'cello', CELLO_LAMENT);
-  beat(tr, s, 8, 'drum', [['taiko', 0, 1], ['taiko', 6, 0.5], ['taiko', 8, 0.75], ['tom', 12, 0.4]], ROLL);
-  put(tr, s, 'drum', 'cym', 1, 0.55);
-  beat(tr, 0, tr.len / 16, 'boss', [['taiko', 3, 0.5], ['taiko', 6, 0.6], ['taiko', 11, 0.5], ['snare', 12, 0.4], ['taiko', 14, 0.6]]);
-  tr.loop = 0; tr.group = 'battle'; tr.vol = 0.9;
+  const tr = mtr(0.107, 16), boss = [PART.chord('choir', 1, 57), PART.pbass('pbass', 1)], low = [PART.ost('ost', 1), PART.pump('bass', 1), ...boss];
+  // intro: the groove, the drums gathering into a roll
+  let s = sect(tr, 'Dm Dm Bb A', [...low, PART.gallop('stac', 0.8)]);
+  beat(tr, s, 3, 'drum', [['taiko', 0, 1], ['taiko', 8, 0.7], ['tom', 14, 0.4]]); beat(tr, s, 4, 'hat', HATS);
+  put(tr, s + 48, 'drum', 'taiko', 1, 1);
+  for (let k = 8; k < 16; k++) put(tr, s + 48 + k, 'drum', 'snare', 1, 0.35 + (k - 8) * 0.08);
+  tr.loop = tr.len;
+  // verse
+  s = sect(tr, CH_VERSE, [...low, PART.gallop('stac', 1), PART.chord('pad', 0.6, 50)]);
+  notes(tr, s, 'lead', VERSE);
+  beat(tr, s, 8, 'drum', GROOVE, FILL); beat(tr, s, 8, 'hat', HATS); put(tr, s, 'drum', 'cym', 1, 0.5);
+  // chorus: the ostinato an octave up, horns in two octaves with the strings
+  const chorus = extra => {
+    const s = sect(tr, CH_CHORUS, [PART.ost('ost', 1, true), PART.pump('bass', 1), ...boss, PART.gallop('stac', 1), PART.chord('pad', 1, 50), ...extra]);
+    notes(tr, s, 'lead', CHORUS); notes(tr, s, 'leadLo', CHORUS, -12); notes(tr, s, 'leadS', CHORUS);
+    beat(tr, s, 8, 'drum', DRIVE, FILL); beat(tr, s, 8, 'hat', HATS);
+    put(tr, s, 'drum', 'cym', 1, 0.75); put(tr, s + 64, 'drum', 'cym', 1, 0.5);
+  };
+  chorus([]);
+  // bridge: the horns rest, the strings swell, the drums build to the last chorus
+  s = sect(tr, 'Bb Bb C C', [...low, PART.chord('pad', 0.8, 50)]);
+  notes(tr, s, 'swell', SWELL);
+  beat(tr, s, 2, 'drum', [['taiko', 0, 0.9], ['tom', 6, 0.4], ['taiko', 8, 0.6], ['tom', 14, 0.45]]);
+  for (let k = 0; k < 16; k += 2) put(tr, s + 32 + k, 'drum', 'snare', 1, 0.3 + k * 0.025);
+  put(tr, s + 48, 'drum', 'taiko', 1, 1);
+  for (let k = 0; k < 16; k++) put(tr, s + 48 + k, 'drum', k < 12 ? 'snare' : 'tom', 1, 0.35 + k * 0.04);
+  // the last chorus with the choir
+  chorus([PART.chord('choirB', 1, 57)]);
+  beat(tr, 0, tr.len / 16, 'boss', BOSS_DRUMS);
+  tr.group = 'battle'; tr.vol = 0.8;
   return tr;
 })();
 // the endings, in the battle's own sound. A victory breaks the minor: a blow with a D-major chord over low
@@ -4307,13 +4340,13 @@ for (const k in TRACKS) {
 const MIX = {
   epic: { hook: ['horn', 0.9], bridge: ['flute', 0.85], hookHi: ['flute', 0.7], hookLo: ['horn', 0.75], counter: ['horn', 0.35], harp: ['harp', 0.6], bass: ['bass', 0.9], pad: ['pad', 0.7], choir: ['choir', 0.75], drum: ['drum', 1] },
   town: { bell: ['bell', 0.7], cello: ['cello', 0.6], harp: ['harp', 0.8], pad: ['warm', 0.4], bass: ['warm', 0.35], spark: ['bell', 0.3] },
-  prep: { lh: ['piano', 0.4], mel: ['piano', 0.95], pad: ['pad', 0.25], heart: ['drum', 0.45] },
-  war: { lh: ['piano', 0.45], mel: ['piano', 1.15], oct: ['piano', 0.6], cello: ['cello', 0.45], pad: ['pad', 0.55], choirB: ['choir', 0.6], drum: ['drum', 0.8] },
-  coda: { mel: ['piano', 1.15], oct: ['piano', 0.65], lh: ['piano', 0.45], low: ['piano', 0.6], chord: ['piano', 0.6], pad: ['pad', 0.9], choir: ['choir', 0.8], strum: ['strum', 0.9], drum: ['drum', 0.95] },
+  prep: { ost: ['piano', 0.5], bass: ['bass', 0.5], pad: ['pad', 0.3], heart: ['drum', 0.6], hat: ['drum', 2], call: ['horn', 0.5] },
+  war: { ost: ['piano', 0.55], bass: ['bass', 0.8], stac: ['stac', 1.3], pad: ['pad', 0.5], lead: ['horn', 0.8], leadLo: ['horn', 0.5], leadS: ['cello', 0.55], swell: ['cello', 0.7], choirB: ['choir', 0.6], drum: ['drum', 1.25], hat: ['drum', 2.2] },
+  coda: { mel: ['horn', 1], oct: ['piano', 0.7], lh: ['piano', 0.45], low: ['piano', 0.6], chord: ['piano', 0.6], pad: ['pad', 0.9], choir: ['choir', 0.8], strum: ['strum', 0.9], drum: ['drum', 0.95] },
   lament: { call: ['piano', 1], callLo: ['piano', 0.55], lh: ['piano', 0.35], low: ['piano', 0.6], pad: ['pad', 0.7], drum: ['drum', 0.8] },
 };
 MIX.trot = Object.assign({ trot: ['drum', 0.8] }, MIX.epic);
-MIX.boss = Object.assign({ choir: ['choir', 0.6], boss: ['drum', 0.9], pbass: ['piano', 0.45] }, MIX.war);
+MIX.boss = Object.assign({ choir: ['choir', 0.6], boss: ['drum', 0.9], pbass: ['piano', 0.5] }, MIX.war);
 
 /* the instruments */
 function envGain(ac, t, att, v, end, rel) {
@@ -4395,6 +4428,14 @@ const VOICE = {
       G.held.set(m, { g, end });
     }
   },
+  // short bowed strings for the gallop
+  stac(G, t, ms, d, v) {
+    for (const m of Array.isArray(ms) ? ms : [ms]) {
+      const src = G.ac.createBufferSource(), g = G.ac.createGain();
+      src.buffer = stacBuf(G, m); g.gain.value = v * 0.18;
+      src.connect(g).connect(G.bus.stac); src.start(t);
+    }
+  },
   // a celesta, the town's music box
   bell(G, t, m, d, v) {
     const ac = G.ac, b = bellBuf(G, m), src = ac.createBufferSource(), g = ac.createGain(), end = t + d;
@@ -4452,6 +4493,24 @@ function pianoBuf(G, m) {
   G.ks.set(key, b = bufFrom(G, y));
   return b;
 }
+// a bowed staccato note: two slightly detuned band-limited sawtooths, softened above ~2 kHz, a quick decay.
+// One period is summed from its harmonics into a table, then the note is read from it.
+function stacBuf(G, m) {
+  const key = 's' + m; let b = G.ks.get(key); if (b) return b;
+  const sr = MUS_SR, f = mtof(m), L = Math.floor(sr * 0.32), K = Math.min(30, Math.floor(5000 / f)), P = 1024, tab = new Float32Array(P + 1), y = new Float32Array(L);
+  for (let i = 0; i <= P; i++) { let x = 0; for (let k = 1; k <= K; k++) x += Math.sin(TAU * k * i / P) / k / (1 + Math.pow(f * k / 2200, 2)); tab[i] = x; }
+  const incs = [-7, 7].map(c => P * f * Math.pow(2, c / 1200) / sr), ph = [0, P / 3];
+  let pk = 1e-6;
+  for (let i = 0; i < L; i++) {
+    const t = i / sr; let x = 0;
+    for (let v = 0; v < 2; v++) { const q = ph[v], j = q | 0; x += tab[j] + (tab[j + 1] - tab[j]) * (q - j); ph[v] = (q + incs[v]) % P; }
+    y[i] = x * Math.min(1, t / 0.006) * (t < 0.02 ? 1 : Math.exp(-(t - 0.02) / 0.06));
+    pk = Math.max(pk, Math.abs(y[i]));
+  }
+  for (let i = 0; i < L; i++) y[i] /= pk;
+  G.ks.set(key, b = bufFrom(G, y));
+  return b;
+}
 // a celesta bar: a pure fundamental and a few quick metallic overtones
 function bellBuf(G, m) {
   const key = 'b' + m; let b = G.ks.get(key); if (b) return b;
@@ -4469,14 +4528,15 @@ function bellBuf(G, m) {
   G.ks.set(key, b = bufFrom(G, y));
   return b;
 }
-// the piano and the music box are made ahead in idle moments, the town's first, so no note waits for its synthesis
+// the piano, the music box and the staccato strings are made ahead in idle moments, the town's first, so no note
+// waits for its synthesis
 function musWarm(G) {
-  const todo = [];
-  for (const [k, mx] of [['town', 'town'], ['prep', 'prep'], ['war', 'boss']]) for (const e of TRACKS[k].ev) {
-    const v = MIX[mx][e.l]; if (v && (v[0] === 'piano' || v[0] === 'bell')) for (const n of [].concat(e.n)) todo.push(v[0] + ' ' + n);
+  const make = { piano: pianoBuf, bell: bellBuf, stac: stacBuf }, todo = [];
+  for (const [k, mx] of [['town', 'town'], ['prep', 'prep'], ['war', 'boss'], ['win', 'coda']]) for (const e of TRACKS[k].ev) {
+    const v = MIX[mx][e.l]; if (v && make[v[0]]) for (const n of [].concat(e.n)) todo.push(v[0] + ' ' + n);
   }
   const list = [...new Set(todo)], idle = window.requestIdleCallback ? fn => requestIdleCallback(fn, { timeout: 400 }) : fn => setTimeout(fn, 30);
-  const next = () => { const x = list.shift(); if (!x) return; const [v, n] = x.split(' '); (v === 'piano' ? pianoBuf : bellBuf)(G, +n); idle(next); };
+  const next = () => { const x = list.shift(); if (!x) return; const [v, n] = x.split(' '); make[v](G, +n); idle(next); };
   idle(next);
 }
 function ksBuf(G, m) {
@@ -4537,7 +4597,7 @@ function musGraph(ac) {
 // a bus per instrument with its send to the hall
 function musBuses(G) {
   const bus = {};
-  for (const [k, w] of [['lead', 0.3], ['harp', 0.4], ['pad', 0.45], ['choir', 0.6], ['bass', 0.05], ['drum', 0.18], ['piano', 0.38]]) {
+  for (const [k, w] of [['lead', 0.3], ['harp', 0.4], ['pad', 0.45], ['choir', 0.6], ['bass', 0.05], ['drum', 0.18], ['piano', 0.38], ['stac', 0.2]]) {
     const b = G.ac.createGain(), s = G.ac.createGain();
     s.gain.value = w; b.connect(G.out); b.connect(s); s.connect(G.rev); bus[k] = b;
   }
@@ -4551,8 +4611,8 @@ function musCut(G, t) {
   G.bus = musBuses(G); G.held = new Map();
   if (G.ac.constructor !== OfflineAudioContext) setTimeout(() => { for (const k in old) old[k].disconnect(); }, 2000);
 }
-// on the economy graphics level (a slow phone) the choir rests
-const MUS_LITE = { choir: 1, choirB: 1 };
+// on the economy graphics level (a slow phone) the choir and the strings doubling the battle's tune rest
+const MUS_LITE = { choir: 1, choirB: 1, leadS: 1 };
 function musStep(G, tr, pos, t, mix) {
   const mx = MIX[mix], lite = QL === 0 && G.ac.constructor !== OfflineAudioContext;
   for (const e of tr.at[pos]) { const v = mx[e.l]; if (v && !(lite && MUS_LITE[e.l])) VOICE[v[0]](G, t, e.n, e.d * tr.step, e.g * v[1]); }
