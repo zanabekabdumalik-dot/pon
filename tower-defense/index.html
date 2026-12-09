@@ -396,6 +396,16 @@ details.howto li::marker{color:var(--gold)}
 .w-speed{flex:none;width:46px;height:40px;border-radius:13px;padding:0;font-size:17px;font-weight:800;color:#fff;
   border:1px solid #7fd6ff;background:linear-gradient(180deg,#3a8cc4,#1d5682);box-shadow:0 3px 0 #0b2a44,inset 0 1px 0 rgba(255,255,255,.25)}
 .w-toast{top:64px}
+.w-auto{flex:none;width:46px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;border-radius:13px;font-size:10px;line-height:1;font-weight:800;color:#d8c8f0;
+  border:1px solid rgba(196,160,255,.55);background:linear-gradient(180deg,rgba(60,36,100,.9),rgba(30,16,56,.9));box-shadow:0 3px 0 #140a28,inset 0 1px 0 rgba(255,255,255,.18)}
+.w-auto svg{width:19px;height:19px}
+.w-auto.on{color:#fff;border-color:#d8b8ff;background:linear-gradient(180deg,#8a5ad8,#4a2a90);box-shadow:0 3px 0 #1e0f3e,0 0 12px rgba(180,130,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.w-auto.on svg{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ws-d{grid-column:1/-1;font-size:13px;line-height:1.3;color:#cfe3d8;margin-top:2px}
+.w-panel::before{content:"";position:absolute;left:0;right:0;top:-1.5px;height:3px;background:linear-gradient(90deg,transparent,#e9c46a 20%,#fff0b0 50%,#e9c46a 80%,transparent)}
+.w-panel::after{content:"";position:absolute;left:50%;top:-11px;width:34px;height:20px;margin-left:-17px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20'%3E%3Cpath d='M17 1c3 4 7 6 12 6-4 2-8 6-12 12C13 13 9 9 5 7c5 0 9-2 12-6z' fill='%23e9c46a' stroke='%236a4a1a' stroke-width='1'/%3E%3Ccircle cx='17' cy='9' r='2.6' fill='%232f8a5a'/%3E%3C/svg%3E") center/contain no-repeat}
 .wallm .banner{top:24%}
 .w-panel{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:7px;padding:9px 10px 10px;
   background:linear-gradient(180deg,#143f2f 0%,#0b271d 100%);box-shadow:0 -4px 16px rgba(0,0,0,.45);border-top:1.5px solid var(--line-gold)}
@@ -544,8 +554,8 @@ details.howto li::marker{color:var(--gold)}
         <span class="mode-txt"><b>Бесконечный</b><span id="endlessSub">Волны без конца</span></span>
       </button>
       <button class="mode wallb" id="wallBtn">
-        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 22V10h3.2v2.4h2.6V10H11v2.4h2V10h3.2v2.4h2.6V10H22v12h-6.5v-3.5a3.5 3.5 0 0 0-7 0V22z"/><path d="M6 2.6l9.6 4.2-.6 1.4-2.9-1.2.2 1.6-1.6.3-.6-2.5L5.4 4z"/><path d="M16.8 5.2l2.6.2-1.7 2.1z"/></svg></span>
-        <span class="mode-txt"><b>Стена</b><span id="wallSub">Сто волн демонов</span></span>
+        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l4.4 6.6H7.6z"/><path d="M8.3 8.6h7.4l1 13.4h-3.9v-3a1.8 1.8 0 0 0-3.6 0v3H7.3zm2.6 2.6v2.6h2.2v-2.6a1.1 1.1 0 0 0-2.2 0z"/><path d="M16.4 13.4h4.4v1.4h-4.2zM16.6 17.4h4.6v1.4h-4.5z"/></svg></span>
+        <span class="mode-txt"><b>Башня</b><span id="wallSub">Сто волн демонов</span></span>
       </button>
     </div>
     <div class="raid-card" id="raidCard" hidden role="alertdialog" aria-labelledby="rcTitle">
@@ -598,13 +608,13 @@ details.howto li::marker{color:var(--gold)}
     </div>
   </section>
 
-  <section id="wall" class="screen wallm" hidden aria-label="Стена">
+  <section id="wall" class="screen wallm" hidden aria-label="Башня">
     <canvas id="wallCv"></canvas>
     <div class="w-top" id="wTop">
       <button class="back-btn" data-back aria-label="В город">‹</button>
-      <div class="w-hp" title="Прочность стены"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V8h3.4v2.6h2.8V8h3.6v2.6h0.4V8h3.6v2.6h2.8V8H22v13z" fill="#d9dfd3"/><path d="M2 14h20M2 17.5h20M8 14v3.5M16 14v3.5M12 17.5V21M5 10.6v3.4M19 10.6v3.4" stroke="#8a948c" stroke-width="1"/></svg><span class="w-bar"><i id="wHpFill"></i></span><b id="wHp">150</b></div>
-      <span class="res w-coins" id="wCoinStat" title="Монеты — на эльфов и стену"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><use href="#coinSym"/></svg><b id="wCoins">0</b></span>
-      <button class="w-speed" id="wSpeed" aria-label="Скорость боя">×1</button>
+      <div class="w-hp" title="Прочность башни"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l4.6 7H7.4z" fill="#4fa08c"/><path d="M8.4 8.5h7.2l.9 13.5H7.5z" fill="#ece3cc"/><path d="M12 8.5h3.6l.9 13.5H12z" fill="#c4b494"/><path d="M10.4 22v-3.2a1.6 1.6 0 0 1 3.2 0V22z" fill="#6a4426"/><path d="M10.9 11.6a1.1 1.1 0 0 1 2.2 0v2.2h-2.2z" fill="#ffd27a"/><path d="M15.4 15.2h4.2v1.1h-4.2z" fill="#ece3cc"/><path d="M7 8.5h10" stroke="#e9c46a" stroke-width="1"/></svg><span class="w-bar"><i id="wHpFill"></i></span><b id="wHp">150</b></div>
+      <span class="res w-coins" id="wCoinStat" title="Монеты — на эльфов и башню"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><use href="#coinSym"/></svg><b id="wCoins">0</b></span>
+      <button class="w-auto" id="wAuto" aria-pressed="false" aria-label="Авто-бой: следующий уровень начнётся сам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 7.4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.6 3.6l-.4 6.6-6.2-2.2z" fill="currentColor"/></svg><span>Авто</span></button><button class="w-speed" id="wSpeed" aria-label="Скорость боя">×1</button>
     </div>
     <div class="banner" id="wBanner" hidden><b></b><span></span></div>
     <div class="toast w-toast" id="wToast" hidden></div>
@@ -3929,7 +3939,7 @@ function drawDemon(g, e, time, fast) {
     g.beginPath(); g.ellipse(e.x, e.y + 0.08, rr, rr * 0.35, 0, 0, TAU); g.lineWidth = e.stunT > 0 ? 0.05 : 0.025; g.strokeStyle = e.stunT > 0 ? 'rgba(110,190,90,.95)' : 'rgba(120,220,120,.6)'; g.stroke();
   }
   const [srx, sry, sa = 0.35] = A.shadow;
-  shadow(g, e.x, e.y + 0.08, srx, sry, sa);
+  if (!e.noShadow) shadow(g, e.x, e.y + 0.08, srx, sry, sa);
   const av = e.atk > 0 ? Math.sin((e.atk / 0.22) * Math.PI) : 0, mode = W ? 'W' : av < 0.2 ? '' : av < 0.55 ? 0 : av < 0.85 ? 1 : 2;
   const spr = fast ? demonSprite(A, type + (tk || ''), tk, e.phase, D.scale || 1, mode) : null;
   g.save(); g.translate(e.x, e.y); if (f < 0) g.scale(-1, 1);
@@ -8612,53 +8622,51 @@ function frame(now) {
   syncAwake();
 }
 
-/* ================= the Wall: elves on the city wall against a hundred levels of demons ================= */
-// Demons pour out of a rift along the top of the field, one wave a level, a hundred levels. Elves stand on the city
-// wall and shoot; every demon slain drops coins, and coins buy more elves, stronger elves and a stronger wall. A lost
-// level is played again with everything bought kept. Every ten levels the field moves on to the next city's land, and
-// that city's boss leads the tenth wave.
-const WALL_N = 100, WALL_SLOTS = 10, ELF_MAX = 50, ELF_Y = 14.62, STOP_Y = 13.5, ELF_SC = 1.45;
+/* ================= the Tower: elves on a tall elven tower against a hundred levels of demons ================= */
+// Seen from the side. A tall elven tower stands on the left with five balconies, two places on each; a rift burns on
+// the right and demons pour out of it, one wave a level, a hundred levels. Walkers march along the road to the gate
+// and fliers rise to the balconies; both strike the tower. Elves shoot down at them, every slain demon drops coins,
+// and coins hire more elves, raise them and strengthen the tower. A lost level is played again with everything bought
+// kept. Every ten levels the land changes to the next city's, and that city's boss leads the tenth wave.
+// World units: y grows downwards, the road is at y ≈ 15–16, the tower stands at x 0…4.3, the rift at the far right.
+const WALL_N = 100, WALL_SLOTS = 10, ELF_MAX = 50, ELF_SC = 1.4, TD_SC = 1.15; // TD_SC: demons are drawn a little bigger here
+const T_GROUND = 15, T_BASE = 14.95, T_FLOORS = [12.95, 10.65, 8.35, 6.05, 3.75], T_FOOT = 3.9, T_EDGE = 4.32, T_RIFT = 11.3;
 // how fast everything grows from level to level: demons' health, their blows and coins; the elves' damage and the
-// price of their next level; the wall's strength and its price
-const WB = { hp: 1.085, hit: 1.06, coin: 1.066, dmg: 1.25, up: 1.25, upK: 0.5, wall: 1.16, wallUp: 1.3, speed: 1, budget: 46, boss: 0.45 };
+// price of their next level; the tower's strength and its price
+const WB = { hp: 1.0875, hit: 1.06, coin: 1.066, dmg: 1.25, up: 1.25, upK: 0.5, wall: 1.16, wallUp: 1.3, speed: 0.55, budget: 46, boss: 0.45 };
 const ELF_KINDS = {
-  archer: { name: 'Лучник', short: 'Лучник', cost: 40, from: 1, dmg: 10, cd: 0.8, range: 9, shot: 'arrow', speed: 15, snd: 'arrow',
-    desc: 'Быстрые стрелы в демона, который ближе всех к стене.' },
-  spear: { name: 'Копейщица', short: 'Копьё', cost: 90, from: 3, dmg: 50, cd: 1.4, range: 5.5, shot: 'spear', speed: 11, snd: 'hit',
-    desc: 'Тяжёлое копьё бьёт впятеро сильнее стрелы, но недалеко: бережёт подножие стены.' },
-  mage: { name: 'Лунный маг', short: 'Маг', cost: 150, from: 6, dmg: 30, cd: 1.6, range: 8, shot: 'orb', speed: 8, splash: 1, magic: true, snd: 'boom',
-    desc: 'Лунный шар взрывается и ранит всех демонов рядом. Магия не замечает брони.' },
-  xbow: { name: 'Арбалетчик', short: 'Арбалет', cost: 260, from: 12, dmg: 110, cd: 2, range: 11, shot: 'bolt', speed: 20, pierce: 3, snd: 'bolt',
-    desc: 'Самый дальний выстрел: болт летит насквозь, пробивает до трёх демонов и половину брони.' },
-  frost: { name: 'Ледяная чародейка', short: 'Лёд', cost: 380, from: 18, dmg: 40, cd: 1.3, range: 8, shot: 'ice', speed: 10, splash: 0.8, slow: 0.45, magic: true, snd: 'shard',
-    desc: 'Ледяной осколок ранит демонов вокруг цели и замедляет их почти вдвое.' },
-  priest: { name: 'Жрица Древа', short: 'Жрица', cost: 550, from: 25, heal: 0.015, cd: 2.5,
-    desc: 'Не стреляет: песнь Древа Жизни чинит стену прямо во время боя.' },
+  archer: { name: 'Лучник', short: 'Лучник', cost: 40, from: 1, dmg: 10, cd: 0.8, range: 7.5, shot: 'arrow', speed: 13, snd: 'arrow', volley: 4,
+    desc: 'Длинный лук: быстрые стрелы, а каждый четвёртый раз — залп из трёх стрел по разным демонам.' },
+  chakram: { name: 'Танцующая с чакрамами', short: 'Чакрам', cost: 90, from: 3, dmg: 32, cd: 1.6, range: 5.5, shot: 'chakram', speed: 9, snd: 'swoop',
+    desc: 'Серебряный чакрам летит над дорогой и возвращается в руку, раня всех демонов на пути — туда и обратно.' },
+  mage: { name: 'Лунный маг', short: 'Маг', cost: 150, from: 6, dmg: 30, cd: 1.6, range: 6.5, shot: 'orb', speed: 8, splash: 1.1, magic: true, snd: 'boom',
+    desc: 'Посох с полумесяцем: лунный шар взрывается и ранит всех демонов рядом. Магия не замечает брони.' },
+  xbow: { name: 'Арбалетчица', short: 'Арбалет', cost: 260, from: 10, dmg: 110, cd: 2, range: 9, shot: 'bolt', speed: 22, pierce: 4, snd: 'bolt',
+    desc: 'Тяжёлый арбалет бьёт дальше всех: болт пробивает половину брони и до четырёх демонов подряд. С нижних балконов он прошивает больше.' },
+  frost: { name: 'Ледяная чародейка', short: 'Лёд', cost: 380, from: 15, dmg: 40, cd: 1.3, range: 6.5, shot: 'ice', speed: 10, splash: 0.9, slow: 0.45, magic: true, snd: 'shard',
+    desc: 'Посох из вечного льда: сосулька разбивается, ранит демонов вокруг и замедляет их почти вдвое.' },
+  storm: { name: 'Грозовой маг', short: 'Гроза', cost: 480, from: 20, dmg: 60, cd: 1.8, range: 7.5, shot: 'zap', chain: 4, magic: true, snd: 'zap',
+    desc: 'Молния бьёт мгновенно и перескакивает ещё на трёх демонов рядом. Достаёт и летающих.' },
+  priest: { name: 'Жрица Древа', short: 'Жрица', cost: 600, from: 25, heal: 0.015, cd: 2.5,
+    desc: 'Не стреляет: песнь Древа Жизни чинит башню прямо во время боя.' },
 };
-const ELF_ORDER = ['archer', 'spear', 'mage', 'xbow', 'frost', 'priest'];
-const ELF_COLORS = { archer: ['#2f8a55', '#123a22'], spear: ['#9a6630', '#3a2410'], mage: ['#3570b4', '#122d56'], xbow: ['#2a8484', '#0f3838'], frost: ['#4f9ad0', '#13385a'], priest: ['#b0862a', '#4a340c'] };
-// the title-screen elves, armed and dressed for each kind
-const ELF_LOOK = {
-  archer: ['archer', {}],
-  spear: ['archer', { weapon: 'spear', pal: ELF_COATS[2] }],
-  xbow: ['archer', { weapon: 'xbow', pal: ELF_COATS[1] }],
-  mage: ['mage', {}],
-  frost: ['mage', { pal: { robe: '#8fd0ee', robe2: '#e2f6ff', hair: '#f4fbff', hair2: '#ffffff' }, glow: '170,235,255' }],
-  priest: ['mage', { pal: { robe: '#e4dcc0', robe2: '#c8a050', hair: '#f0d070', hair2: '#f6dc80' }, glow: '150,255,170' }],
-};
+const ELF_ORDER = ['archer', 'chakram', 'mage', 'xbow', 'frost', 'storm', 'priest'];
+const ELF_COLORS = { archer: ['#2f8a55', '#123a22'], chakram: ['#3a9a9a', '#0f3a40'], mage: ['#3a5fc0', '#14205a'], xbow: ['#8a6a3a', '#33240f'], frost: ['#5aa8d8', '#13385a'], storm: ['#6a4ac0', '#1e1246'], priest: ['#b8902e', '#4a340c'] };
 // town buildings strengthen the elves as they do the defenders: the archery range the archers and so on
-const ELF_TOWN = { archer: 'archer', spear: 'hunters', mage: 'mage', xbow: 'ballista', frost: 'frost' };
-// level n: demons' health, their blows on the wall and the coins they drop all grow a little every level
+const ELF_TOWN = { archer: 'archer', chakram: 'hunters', mage: 'mage', xbow: 'ballista', frost: 'frost', storm: 'storm', priest: 'druid' };
+// level n: demons' health, their blows on the tower and the coins they drop all grow a little every level
 const lvHp = n => Math.pow(WB.hp, n - 1), lvHit = n => Math.pow(WB.hit, n - 1), lvCoin = n => Math.pow(WB.coin, n - 1);
 function elfStats(k, l, tb) {
   const E = ELF_KINDS[k], m = Math.pow(WB.dmg, l - 1) * ((tb && tb.dmg[ELF_TOWN[k]]) || 1);
-  return { dmg: (E.dmg || 0) * m, cd: E.cd * Math.pow(0.985, l - 1), range: E.range ? E.range + Math.min(2, (l - 1) * 0.05) : 0, heal: E.heal ? E.heal * (1 + 0.12 * (l - 1)) : 0 };
+  return { dmg: (E.dmg || 0) * m, cd: E.cd * Math.pow(0.985, l - 1), range: E.range ? E.range + Math.min(2, (l - 1) * 0.05) : 0, heal: E.heal ? E.heal * (1 + 0.12 * (l - 1)) * ((tb && tb.dmg.druid) || 1) : 0 };
 }
 const elfUpCost = (k, l) => Math.round(ELF_KINDS[k].cost * WB.upK * Math.pow(WB.up, l - 1)); // from level l to l + 1
 const wallMax = (l, tb) => Math.round(150 * Math.pow(WB.wall, l - 1) * ((tb && tb.lives) || 1));
 const wallUpCost = l => Math.round(50 * Math.pow(WB.wallUp, l - 1));
-const slotX = i => 0.45 + i * 0.9;
-const SLOT_ORDER = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]; // new elves stand from the middle of the wall outwards
+// place i: balcony floor i >> 1 (0 = the lowest), the inner or the outer spot on it
+const slotX = i => i % 2 ? 3.78 : 3.02, slotY = i => T_FLOORS[i >> 1];
+const SLOT_ORDER = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]; // new elves fill the tower from the top balcony down
+const towerTier = l => Math.min(5, Math.floor((l - 1) / 5)); // the tower's look grows every five levels
 const demonBlow = D => D.dmg || (D.boss ? 70 : Math.max(3, Math.round(D.hp / 12)));
 // 1234 → "1234", 12 345 → "12,3К", 4 560 000 → "4,56М"
 function fmtCoins(n) {
@@ -8671,9 +8679,17 @@ function fmtCoins(n) {
 
 function loadWall() {
   const d = store.get('silvenor.wall', null) || {};
-  const w = { lvl: clamp(d.lvl | 0 || 1, 1, WALL_N), best: clamp(d.best | 0, 0, WALL_N), coins: Math.max(0, Math.floor(+d.coins || 0)), wall: clamp(d.wall | 0 || 1, 1, 80), auto: !!d.auto, elves: Array(WALL_SLOTS).fill(null) };
-  if (Array.isArray(d.elves)) d.elves.forEach((e, i) => { if (i < WALL_SLOTS && e && ELF_KINDS[e.k]) w.elves[i] = { k: e.k, l: clamp(e.l | 0 || 1, 1, ELF_MAX), spent: Math.max(0, +e.spent || 0) }; });
-  if (!d.elves) { w.elves[4] = { k: 'archer', l: 1, spent: 0 }; w.coins = 20; } // the first visit: one archer on the wall
+  const w = { v: 2, lvl: clamp(d.lvl | 0 || 1, 1, WALL_N), best: clamp(d.best | 0, 0, WALL_N), coins: Math.max(0, Math.floor(+d.coins || 0)), wall: clamp(d.wall | 0 || 1, 1, 80), auto: !!d.auto, elves: Array(WALL_SLOTS).fill(null) };
+  if (Array.isArray(d.elves)) {
+    // 3.5 kept the elves along a wall, from the middle outwards, and had spear maidens: they move up to the balconies
+    const old = d.v === 2 ? d.elves : [4, 5, 3, 6, 2, 7, 1, 8, 0, 9].map(i => d.elves[i]), mig = d.v !== 2;
+    old.forEach((e, j) => {
+      if (!e) return;
+      const k = e.k === 'spear' ? 'chakram' : e.k, i = mig ? SLOT_ORDER.find(s => !w.elves[s]) : j;
+      if (i != null && i < WALL_SLOTS && ELF_KINDS[k]) w.elves[i] = { k, l: clamp(e.l | 0 || 1, 1, ELF_MAX), spent: Math.max(0, +e.spent || 0) };
+    });
+  }
+  if (!d.elves) { w.elves[SLOT_ORDER[0]] = { k: 'archer', l: 1, spent: 0 }; w.coins = 20; } // the first visit: one archer on the top balcony
   return w;
 }
 let WS = loadWall();
@@ -8704,12 +8720,11 @@ function wallFoes(w) {
 
 /* ---------- the level being played ---------- */
 let WL = null;
-const WV = { key: '', bgKey: '', speed: 1, pick: null, sel: -1, sellArm: 0, last: 0 };
-const WALL_P = { paths: [], grid: Array.from({ length: ROWS }, () => Array(COLS).fill(0)), open: true, rift: true };
+const WV = { key: '', bgKey: '', twKey: '', speed: 1, pick: null, sel: -1, sellArm: 0, last: 0, x0: 0, x1: 12, parts: [], riftKick: 0 };
 function wallLevel(n) {
   const tb = townBonus(), mx = wallMax(WS.wall, tb), w = wallWave(n);
-  WL = { n, k: w.k, wave: w, phase: 'ready', demons: [], shots: [], fx: [], texts: [], queue: [], t: 0, hp: mx, maxHp: mx, tb, shake: 0, hurt: 0, kills: 0, earned: 0, endT: 0,
-    units: Array.from({ length: WALL_SLOTS }, (_, i) => ({ cd: 0.4, aim: null, shot: 0, face: i < 5 ? 1 : -1, idle: 0 })) };
+  WL = { n, k: w.k, wave: w, phase: 'ready', demons: [], shots: [], fx: [], texts: [], queue: [], t: 0, hp: mx, maxHp: mx, tb, shake: 0, hurt: 0, kills: 0, earned: 0, endT: 0, heal: 0,
+    units: Array.from({ length: WALL_SLOTS }, () => ({ cd: 0.4, aim: null, shot: 0, idle: 0, n: 0, act: 0 })) };
   refreshWallUI();
 }
 function wallStart() {
@@ -8720,39 +8735,44 @@ function wallStart() {
   WL.queue.sort((a, b) => a.t - b.t);
   WL.phase = 'fight'; WL.t = 0;
   closeElf(); WV.pick = null;
-  wallBanner(`Уровень ${n}`, boss ? 'В конце придёт босс' : WL.n === 1 ? 'Демоны идут к стене' : '');
+  wallBanner(`Уровень ${n}`, boss ? 'В конце придёт босс' : WL.n === 1 ? 'Демоны идут к башне' : '');
   Snd.play('horn');
   refreshWallUI();
 }
-function wallSpawn(type, v, x, y) {
-  const D = DEMONS[type], V = v ? VARIANTS[v] : {}, n = WL.n, hp = Math.round(D.hp * lvHp(n) * (V.hp || 1) * (D.boss ? WB.boss : 1));
+// a demon steps out of the rift: walkers onto the road (a little deeper or nearer), fliers up towards the balconies
+function wallSpawn(type, v, x, near) {
+  const D = DEMONS[type], V = v ? VARIANTS[v] : {}, n = WL.n, hp = Math.round(D.hp * lvHp(n) * (V.hp || 1) * (D.boss ? WB.boss : 1)), sc = D.scale || 1;
+  const fly = !!D.flying, lane = D.boss ? 15.55 : rand(15.15, 16.05), alt = fly ? rand(5.2, 11.6) : lane;
   const e = {
-    type, D, v, tint: v || D.tint || null, x, y, hp, maxHp: hp, alive: true, face: Math.random() < 0.5 ? 1 : -1, phase: rand(0, TAU),
-    flash: 0, atk: 0, slowT: 0, slowF: 1, stunT: 0, phased: 0, skin: 0, flying: !!D.flying, at: false, stop: STOP_Y + rand(-0.15, 0.2), vx: 0, turn: rand(0.5, 2),
+    type, D, v, tint: v || D.tint || null, x, y: fly ? rand(12.8, 14.4) : lane, lane, alt, hp, maxHp: hp, alive: true, face: -1, phase: rand(0, TAU),
+    flash: 0, atk: 0, slowT: 0, slowF: 1, stunT: 0, phased: 0, skin: 0, flying: fly, noShadow: fly, at: false, bob: rand(0, TAU),
+    stop: fly ? T_EDGE + 0.55 + rand(0, 0.9) + sc * 0.3 : T_FOOT + 0.05 + sc * 0.37 + (near ? 0 : rand(0, 0.55)),
     speed: D.speed * WB.speed * (V.speed || 1) * rand(0.94, 1.06), armor: Math.min(0.8, (D.armor || 0) + (V.armor || 0)), mres: D.mres || 0, magicMul: V.magicMul || 1,
     regen: V.regen || 0, phaseCd: V.phase ? rand(1.5, 3.5) : 0, hit: Math.round(demonBlow(D) * lvHit(n) * (V.dmgMul || 1)), cd: D.cd || 1, cdT: 0.3,
-    hh: (D.base ? DEMONS[D.base].hit : D.hit) * DEMON_SC * (D.scale || 1), bounty: Math.max(1, Math.round((v ? D.bounty * 1.3 : D.bounty) * lvCoin(n) * WL.tb.bounty)),
-    summonT: D.summonEvery || 7, summoned: 0,
+    hh: (D.base ? DEMONS[D.base].hit : D.hit) * DEMON_SC * TD_SC * sc, bounty: Math.max(1, Math.round((v ? D.bounty * 1.3 : D.bounty) * lvCoin(n) * WL.tb.bounty)),
+    summonT: D.summonEvery || 7, summoned: 0, hitBy: 0,
   };
   WL.demons.push(e);
   return e;
 }
-function wallBurst(x, y, n, color, speed, life, size, up = 0) {
+function wallBurst(x, y, n, color, speed, life, size, up = 0, grav = 2.2) {
   if (WL.fx.length > (QL ? 600 : 260)) return;
   if (!QL) n = Math.ceil(n / 2);
   for (let i = 0; i < n; i++) {
     const a = Math.random() * TAU, v = Math.random() * speed;
-    WL.fx.push({ k: 'p', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up, t: 0, life: rand(life * 0.5, life), size: rand(size * 0.6, size), color, grav: up ? -0.3 : 2.2 });
+    WL.fx.push({ k: 'p', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up, t: 0, life: rand(life * 0.5, life), size: rand(size * 0.6, size), color, grav: up ? -0.3 : grav });
   }
 }
+const aimAt = e => e.y - e.hh * 0.75; // where shots fly: the demon's chest
 function wallUpdate(dt) {
   const L = WL;
   L.t += dt;
   if (L.shake > 0) L.shake = Math.max(0, L.shake - dt * 2.5);
   if (L.hurt > 0) L.hurt -= dt;
+  if (L.heal > 0) L.heal -= dt;
   if (L.phase === 'fight') while (L.queue.length && L.queue[0].t <= L.t) {
-    const q = L.queue.shift(), e = wallSpawn(q.type, q.v, q.boss ? COLS / 2 : rand(1.1, COLS - 1.1), -0.6);
-    if (q.boss) { wallBanner(e.D.name, 'Босс вышел из разлома'); Snd.play('horn'); }
+    const q = L.queue.shift(), e = wallSpawn(q.type, q.v, T_RIFT + rand(-0.15, 0.25));
+    if (q.boss) { wallBanner(e.D.name, 'Босс вышел из разлома'); Snd.play('horn'); WV.riftKick = 1; }
   }
   for (const e of L.demons) if (e.alive) wallDemon(e, dt);
   wallElves(dt);
@@ -8772,96 +8792,160 @@ function wallDemon(e, dt) {
   if (e.slowT > 0) { e.slowT -= dt; if (e.slowT <= 0) e.slowF = 1; }
   if (e.regen && e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * e.regen * dt);
   if (e.phaseCd) { if (e.phased > 0) e.phased -= dt; else if ((e.phaseCd -= dt) <= 0) { e.phased = 1.2; e.phaseCd = 5; } }
+  e.bob += dt * 3;
   if (!e.at) {
     const sp = e.speed * e.slowF;
-    e.y += sp * dt; e.phase += dt * 7 * sp;
-    if ((e.turn -= dt) <= 0) { e.turn = rand(1, 3); e.vx = D.boss ? 0 : rand(-0.3, 0.3); }
-    e.x = clamp(e.x + e.vx * sp * dt, 0.9, COLS - 0.9);
-    if (Math.abs(e.vx) > 0.1) e.face = Math.sign(e.vx);
-    if (e.y >= e.stop) { e.y = e.stop; e.at = true; e.cdT = 0.25; }
+    e.x -= sp * dt; e.phase += dt * 7 * sp / WB.speed;
+    if (e.flying) e.y += (e.alt + Math.sin(e.bob) * 0.15 - e.y) * Math.min(1, dt * 1.2);
+    if (e.x <= e.stop) { e.x = e.stop; e.at = true; e.cdT = 0.25; }
   } else if (WL.phase === 'fight') {
     e.phase += dt * 2;
+    if (e.flying) e.y = e.alt + Math.sin(e.bob) * 0.15;
     if ((e.cdT -= dt) <= 0) {
       e.cdT = e.cd; e.atk = 0.22;
-      WL.hp = Math.max(0, WL.hp - e.hit); WL.hurt = 0.25; WL.shake = Math.min(1, WL.shake + (D.boss ? 0.5 : 0.08));
-      wallBurst(e.x, 14.05, 5, 'rgba(210,200,180,.85)', 1.2, 0.45, 0.05, 0.6);
+      WL.hp = Math.max(0, WL.hp - e.hit); WL.hurt = 0.25; WL.shake = Math.min(1, WL.shake + (D.boss ? 0.5 : 0.06));
+      const hx = e.flying ? T_EDGE - 0.1 : 3.3, hy = e.flying ? e.y - e.hh * 0.5 : e.y - Math.min(1.4, e.hh * 0.6);
+      wallBurst(hx, hy, 5, 'rgba(225,215,195,.9)', 1.3, 0.45, 0.05, 0.4);
+      if (D.boss) wallBurst(hx, hy, 8, 'rgba(255,170,80,.9)', 2, 0.4, 0.04, 0.3);
       Snd.play(D.boss ? 'slam' : 'hit');
     }
-  }
+  } else if (e.flying) e.y = e.alt + Math.sin(e.bob) * 0.15;
   if (D.summon && WL.phase === 'fight' && e.summoned < 10 && WL.demons.length < 60 && (e.summonT -= dt) <= 0) {
     e.summonT = D.summonEvery || 7; e.summoned += D.summonN || 2;
-    for (let k = 0; k < (D.summonN || 2); k++) wallSpawn(D.summon, null, clamp(e.x + rand(-0.9, 0.9), 0.9, COLS - 0.9), Math.max(-0.5, e.y - 0.5));
+    for (let k = 0; k < (D.summonN || 2); k++) { const s = wallSpawn(D.summon, null, e.x + rand(0.4, 1.2)); if (s.flying) s.y = e.y - e.hh; }
   }
 }
-// where an elf's shot leaves from: the bow or crossbow, or the top of the staff
+// the elf's hand: where shots leave from (in world units), for the pose in drawTowerElf
 function elfMuzzle(k, i, u) {
-  const x = slotX(i);
-  if (ELF_LOOK[k][0] === 'mage') return [x + u.face * 0.16 * ELF_SC, ELF_Y - 0.62 * ELF_SC];
-  return [x + Math.cos(u.aim) * 0.3, ELF_Y - 0.4 * ELF_SC + Math.sin(u.aim) * 0.3];
+  const x = slotX(i), y = slotY(i), s = ELF_SC;
+  if (k === 'mage' || k === 'frost' || k === 'storm' || k === 'priest') return [x + 0.27 * s, y - 1.16 * s];
+  if (k === 'chakram') return [x + 0.2 * s, y - 0.86 * s];
+  const a = u.aim == null ? 0.2 : u.aim;
+  return [x + 0.08 * s + Math.cos(a) * 0.3 * s, y - 0.66 * s + Math.sin(a) * 0.3 * s];
+}
+// a target for an elf: the demon nearest the tower within range, leaving out those in `skip`
+function elfTarget(x, range, skip) {
+  let best = null;
+  for (const e of WL.demons) {
+    if (!e.alive || e.phased > 0 || (skip && skip.includes(e)) || e.x - x > range) continue;
+    if (!best || e.x < best.x) best = e;
+  }
+  return best;
 }
 function wallElves(dt) {
   const L = WL;
   WS.elves.forEach((s, i) => {
     if (!s) return;
-    const u = L.units[i], E = ELF_KINDS[s.k], st = elfStats(s.k, s.l, L.tb), x = slotX(i), y = ELF_Y - 0.4 * ELF_SC;
+    const u = L.units[i], E = ELF_KINDS[s.k], st = elfStats(s.k, s.l, L.tb), x = slotX(i);
     if (u.shot > 0) u.shot -= dt;
     if (u.cd > 0) u.cd -= dt;
+    u.act = Math.max(0, u.act - dt);
     if (E.heal) {
       if (u.cd <= 0 && L.phase === 'fight' && L.hp < L.maxHp) {
-        u.cd = st.cd; u.shot = 0.25;
+        u.cd = st.cd; u.shot = 0.5; u.act = 1;
         const add = Math.min(L.maxHp - L.hp, L.maxHp * st.heal);
-        L.hp += add;
-        L.fx.push({ k: 'ring', x, y: ELF_Y - 0.05, r0: 0.1, r1: 0.9, t: 0, life: 0.5, color: '150,255,170' });
-        for (let j = 0; j < 4; j++) wallBurst(x + rand(-1.4, 1.4), 14.3, 2, 'rgba(160,255,170,.9)', 0.4, 0.9, 0.04, 0.9);
-        L.texts.push({ x, y: ELF_Y - 1.1, text: '+' + fmtCoins(Math.max(1, add)), t: 0, life: 0.9, col: '#9dffb0' });
+        L.hp += add; L.heal = 0.6;
+        const [mx, my] = elfMuzzle(s.k, i, u);
+        L.fx.push({ k: 'ring', x: mx, y: my, r0: 0.05, r1: 0.6, t: 0, life: 0.5, color: '150,255,170' });
+        for (let j = 0; j < 6; j++) wallBurst(rand(0.6, 2.7), rand(3, 14), 1, 'rgba(170,255,180,.95)', 0.3, 1.1, 0.05, 0.7);
+        L.texts.push({ x: 1.6, y: slotY(i) - 1.6, text: '+' + fmtCoins(Math.max(1, add)), t: 0, life: 0.9, col: '#9dffb0' });
       }
       return;
     }
-    let best = null;
-    if (L.phase === 'fight') for (const e of L.demons) {
-      if (!e.alive || e.phased > 0) continue;
-      if (dist(x, y, e.x, e.y - e.hh) <= st.range && (!best || e.y > best.y)) best = e;
-    }
+    const best = L.phase === 'fight' ? elfTarget(x, st.range) : null;
     if (!best) { if ((u.idle += dt) > 1.2) u.aim = null; return; }
     u.idle = 0;
-    u.aim = Math.atan2(best.y - best.hh - y, best.x - x); u.face = best.x >= x ? 1 : -1;
+    const y0 = slotY(i) - 0.66 * ELF_SC;
+    u.aim = Math.atan2(aimAt(best) - y0, best.x - x);
     if (u.cd > 0) return;
-    u.cd = st.cd; u.shot = E.shot === 'spear' ? 0.35 : 0.2;
+    u.cd = st.cd; u.shot = E.shot === 'chakram' ? 0.4 : 0.22; u.act = 1; u.n++;
     const [sx, sy] = elfMuzzle(s.k, i, u);
-    L.shots.push({ kind: E.shot, x: sx, y: sy, ang: Math.atan2(best.y - best.hh - sy, best.x - sx), target: best, tx: best.x, ty: best.y - best.hh, dmg: st.dmg, speed: E.speed,
-      splash: E.splash || 0, slow: E.slow || 0, magic: !!E.magic, pierce: E.pierce || 0, hit: [], left: st.range + 1.5 });
+    if (E.shot === 'zap') { wallZap(sx, sy, best, st.dmg, E.chain); Snd.play('zap'); return; }
+    const shoot = (tg, dmg) => {
+      const d = Math.hypot(tg.x - sx, aimAt(tg) - sy);
+      const p = { kind: E.shot, sx, sy, x: sx, y: sy, ang: 0, target: tg, tx: tg.x, ty: aimAt(tg), dmg, k: 0, dur: Math.max(0.3, d / E.speed), splash: E.splash || 0, slow: E.slow || 0, magic: !!E.magic, hit: [], spin: 0, owner: i };
+      p.arc = E.shot === 'arrow' ? Math.min(1.4, d * 0.1) : E.shot === 'orb' ? Math.min(0.9, d * 0.07) : E.shot === 'ice' ? Math.min(0.6, d * 0.05) : 0;
+      if (E.shot === 'bolt') { const a = Math.atan2(p.ty - sy, p.tx - sx); p.vx = Math.cos(a) * E.speed; p.vy = Math.sin(a) * E.speed; p.ang = a; p.left = 16; p.pierce = E.pierce; }
+      if (E.shot === 'chakram') { p.ex = Math.min(x + st.range + 0.3, T_RIFT + 0.3); p.ey = tg.flying ? aimAt(tg) : clamp(aimAt(tg), 14.7, 15.3); p.dur = Math.max(0.8, 2 * (p.ex - sx + Math.abs(p.ey - sy) * 0.7) / E.speed); p.hitBack = []; }
+      L.shots.push(p);
+    };
+    shoot(best, st.dmg);
+    if (E.volley && u.n % E.volley === 0) { // a volley: two more arrows at the next demons (or the same one)
+      const took = [best];
+      for (let j = 0; j < 2; j++) { const o = elfTarget(x, st.range, took) || best; took.push(o); shoot(o, st.dmg); }
+    }
     Snd.play(E.snd);
   });
 }
+// a storm mage's lightning: strikes at once and leaps to the nearest demons not yet struck
+function wallZap(sx, sy, first, dmg, n) {
+  const pts = [[sx, sy]], hit = [];
+  let e = first, d = dmg;
+  while (e && hit.length < n) {
+    hit.push(e); pts.push([e.x, aimAt(e)]);
+    wallHurt(e, d, true, false);
+    d *= 0.8;
+    let nx = null, nd = 2.6;
+    for (const o of WL.demons) { if (!o.alive && o !== e || hit.includes(o) || o.phased > 0) continue; const dd = dist(e.x, aimAt(e), o.x, aimAt(o)); if (dd < nd) { nd = dd; nx = o; } }
+    e = nx;
+  }
+  WL.fx.push({ k: 'tzap', pts, seed: Math.random() * 10, t: 0, life: 0.3 });
+  for (const [x, y] of pts.slice(1)) wallBurst(x, y, 4, 'rgba(200,220,255,.95)', 1.6, 0.3, 0.035);
+}
+const quadAt = (a, b, c, k) => (1 - k) * (1 - k) * a + 2 * (1 - k) * k * b + k * k * c;
+// does a shot flying low along the road (a chakram, a bolt after its first hit) pass through this demon?
+const sweeps = (p, e) => e.flying ? Math.abs(p.y - aimAt(e)) < e.hh * 0.9 + 0.15 : p.y > e.y - e.hh * 1.7 - 0.25 && p.y < e.y + 0.15;
 function wallShots(dt) {
   const L = WL;
   for (const p of L.shots) {
-    if (p.kind === 'bolt') { // straight on, through up to `pierce` demons
-      const st = p.speed * dt; p.x += Math.cos(p.ang) * st; p.y += Math.sin(p.ang) * st; p.left -= st;
-      for (const e of L.demons) if (e.alive && e.phased <= 0 && !p.hit.includes(e) && dist(p.x, p.y, e.x, e.y - e.hh) < 0.4) {
+    if (p.kind === 'bolt') { // straight on through up to `pierce` demons, until it strikes the ground
+      const ox = p.x, oy = p.y;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.left -= Math.hypot(p.vx, p.vy) * dt;
+      for (const e of L.demons) if (e.alive && e.phased <= 0 && !p.hit.includes(e) && Math.abs(p.x - e.x) < 0.35 + 0.15 * (e.D.scale || 1) && (p.hit.length ? sweeps(p, e) : p.y > e.y - e.hh * 1.5 && p.y < e.y + 0.05)) {
         p.hit.push(e); wallHurt(e, p.dmg, false, true);
+        wallBurst(p.x, p.y, 4, 'rgba(255,240,200,.9)', 1.2, 0.22, 0.035);
         if (p.hit.length >= p.pierce) { p.done = true; break; }
+        if (p.hit.length === 1) { const sp = Math.hypot(p.vx, p.vy); p.vx = sp * 0.9; p.vy = 0; p.ang = 0; p.y = e.flying ? aimAt(e) : Math.max(p.y, 14.6); }
       }
-      if (p.left <= 0) p.done = true;
+      if (p.y > 16.25) { p.done = true; wallBurst(p.x, 16.2, 5, 'rgba(170,150,120,.9)', 1.2, 0.35, 0.04, 0.5); }
+      if (p.left <= 0 || p.x > T_RIFT + 3) p.done = true;
+      p.px = ox; p.py = oy;
       continue;
     }
-    if (p.target && p.target.alive && p.target.phased <= 0) { p.tx = p.target.x; p.ty = p.target.y - p.target.hh; }
-    const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), st = p.speed * dt;
-    if (d > 0.01) p.ang = Math.atan2(dy, dx);
-    if (d <= st) { p.done = true; wallImpact(p); } else { p.x += dx / d * st; p.y += dy / d * st; }
+    if (p.kind === 'chakram') { // out over the road and back to the hand, cutting every demon it passes
+      p.k += dt / p.dur; p.spin += dt * 22;
+      const k = Math.min(1, p.k), back = k > 0.5, q = back ? (k - 0.5) * 2 : k * 2;
+      if (!back) { p.x = quadAt(p.sx, p.sx + 0.5, p.ex, q); p.y = quadAt(p.sy, p.ey, p.ey, q); }
+      else { p.x = quadAt(p.ex, p.sx + 0.5, p.sx, q); p.y = quadAt(p.ey, p.ey + 0.2, p.sy, q); }
+      const list = back ? p.hitBack : p.hit;
+      for (const e of L.demons) if (e.alive && e.phased <= 0 && !list.includes(e) && Math.abs(p.x - e.x) < 0.4 + 0.2 * (e.D.scale || 1) && sweeps(p, e)) {
+        list.push(e); wallHurt(e, p.dmg, false, false);
+        wallBurst(p.x, p.y, 4, 'rgba(210,250,255,.95)', 1.3, 0.25, 0.035);
+      }
+      if (p.k >= 1) p.done = true;
+      continue;
+    }
+    // arrows, moon orbs and icicles fly in an arc to where the target is now
+    if (p.target && p.target.alive && p.target.phased <= 0) { p.tx = p.target.x; p.ty = aimAt(p.target); }
+    p.k += dt / p.dur;
+    const k = Math.min(1, p.k), ox = p.x, oy = p.y;
+    p.x = p.sx + (p.tx - p.sx) * k; p.y = p.sy + (p.ty - p.sy) * k - p.arc * 4 * k * (1 - k);
+    p.ang = Math.atan2(p.y - oy, p.x - ox) || p.ang;
+    if (p.k >= 1) { p.done = true; wallImpact(p); }
   }
   if (L.shots.some(p => p.done)) L.shots = L.shots.filter(p => !p.done);
 }
 function wallImpact(p) {
   const L = WL;
   if (p.splash) {
-    for (const e of L.demons) if (e.alive && e.phased <= 0 && dist(p.tx, p.ty, e.x, e.y - e.hh) <= p.splash) {
+    for (const e of L.demons) if (e.alive && e.phased <= 0 && dist(p.tx, p.ty, e.x, aimAt(e)) <= p.splash) {
       wallHurt(e, p.dmg, p.magic, false);
       if (p.slow && e.alive) { e.slowF = 1 - p.slow; e.slowT = 2; }
     }
     const ice = p.kind === 'ice';
-    L.fx.push({ k: 'ring', x: p.tx, y: p.ty + 0.25, r0: 0.1, r1: p.splash, t: 0, life: 0.35, color: ice ? '190,235,255' : '160,190,255' });
-    wallBurst(p.tx, p.ty, 8, ice ? 'rgba(220,245,255,.95)' : 'rgba(170,200,255,.95)', 1.6, 0.4, 0.05);
+    L.fx.push({ k: 'ring', x: p.tx, y: p.ty, r0: 0.1, r1: p.splash, t: 0, life: 0.35, color: ice ? '190,235,255' : '170,200,255' });
+    wallBurst(p.tx, p.ty, ice ? 10 : 8, ice ? 'rgba(225,246,255,.95)' : 'rgba(190,210,255,.95)', 1.8, 0.45, 0.05);
+    if (!ice) wallBurst(p.tx, p.ty, 5, 'rgba(255,250,220,.95)', 0.8, 0.5, 0.035, 0.6);
   } else {
     if (p.target && p.target.alive) wallHurt(p.target, p.dmg, p.magic, false);
     wallBurst(p.tx, p.ty, 3, 'rgba(255,240,200,.9)', 1, 0.25, 0.035);
@@ -8909,10 +8993,10 @@ function wallAfter() {
     return;
   }
   const big = r.win && r.n === WALL_N;
-  $('weTitle').textContent = big ? 'Сильвенор выстоял!' : r.win ? `Уровень ${r.n} пройден!` : 'Стена пала';
+  $('weTitle').textContent = big ? 'Сильвенор выстоял!' : r.win ? `Уровень ${r.n} пройден!` : 'Башня пала';
   $('weText').innerHTML = r.win
-    ? (big ? 'Все сто волн демонов разбились о стену. ' : '') + `${COIN} +${fmtCoins(r.coins)} монет за этот бой.` + (r.gold ? ` Городу: +${r.gold} золота${r.gems ? ` и +${r.gems} кристалла` : ''}.` : '')
-    : `Демоны прорвались на уровне ${r.n}. ${COIN} ${fmtCoins(r.coins)} монет за убитых демонов остались у вас: наймите эльфов или улучшите их и попробуйте снова.`;
+    ? (big ? 'Все сто волн демонов разбились о башню. ' : '') + `${COIN} +${fmtCoins(r.coins)} монет за этот бой.` + (r.gold ? ` Городу: +${r.gold} золота${r.gems ? ` и +${r.gems} кристалла` : ''}.` : '')
+    : `Демоны разрушили башню на уровне ${r.n}. ${COIN} ${fmtCoins(r.coins)} монет за убитых демонов остались у вас: наймите эльфов, улучшите их или саму башню и попробуйте снова.`;
   $('weGo').textContent = big ? 'Сразиться ещё раз' : r.win ? `Дальше: уровень ${WS.lvl}` : 'Ещё раз';
   $('wEnd').classList.toggle('lost', !r.win);
   $('wEnd').hidden = false;
@@ -8936,11 +9020,11 @@ function wallBuy(k) {
   const E = ELF_KINDS[k];
   if (WS.best + 1 < E.from || WS.coins < E.cost) return false;
   const i = freeSlot();
-  if (i == null) { wallToast('На стене нет места: отпустите кого-нибудь или улучшайте тех, кто есть'); return false; }
+  if (i == null) { wallToast('На башне нет места: отпустите кого-нибудь или улучшайте тех, кто есть'); return false; }
   WS.coins -= E.cost;
   WS.elves[i] = { k, l: 1, spent: E.cost };
-  Object.assign(WL.units[i], { cd: 0.5, aim: null, shot: 0, face: i < 5 ? 1 : -1 });
-  wallBurst(slotX(i), ELF_Y - 0.4, 14, 'rgba(255,230,160,.9)', 1.2, 0.6, 0.05, 0.8);
+  Object.assign(WL.units[i], { cd: 0.5, aim: null, shot: 0, n: 0, act: 0 });
+  wallBurst(slotX(i), slotY(i) - 0.7, 14, 'rgba(255,230,160,.9)', 1.2, 0.6, 0.05, 0.8);
   Snd.play('build'); saveWall();
   return true;
 }
@@ -8950,7 +9034,7 @@ function wallUpWall() {
   WS.coins -= c; WS.wall++;
   const mx = wallMax(WS.wall, WL.tb);
   WL.hp += mx - WL.maxHp; WL.maxHp = mx;
-  for (let i = 0; i < 6; i++) wallBurst(rand(0.5, COLS - 0.5), 14.5, 3, 'rgba(255,236,170,.9)', 0.8, 0.7, 0.05, 0.8);
+  for (let i = 0; i < 10; i++) wallBurst(rand(0.4, 2.9), rand(2, 14.5), 2, 'rgba(255,236,170,.9)', 0.6, 0.8, 0.05, 0.8);
   Snd.play('upgrade'); saveWall();
   return true;
 }
@@ -8960,7 +9044,7 @@ function elfUp(i) {
   const c = elfUpCost(s.k, s.l);
   if (WS.coins < c) return false;
   WS.coins -= c; s.l++; s.spent += c;
-  wallBurst(slotX(i), ELF_Y - 0.6, 16, '#f3d685', 1.3, 0.7, 0.05, 0.8);
+  wallBurst(slotX(i), slotY(i) - 0.8, 16, '#f3d685', 1.3, 0.7, 0.05, 0.8);
   Snd.play('upgrade'); saveWall();
   return true;
 }
@@ -8972,24 +9056,1016 @@ function elfLetGo(i) {
   Snd.play('coin'); saveWall();
 }
 
+/* ---------- the ten lands seen from the tower: sky, distance, ground and road ---------- */
+// Each city's land has its own hour and weather. Colours run from far to near. sun: [x, y, r, disc, glow];
+// moon: [x, y, r]; clouds: [lit, shade, count, alpha]; wood: the treeline [dark, light, kind]; near: the trees by the
+// road [kind, hue]; tw: a wash over the tower so it sits in the land's light; weather: what drifts through the air.
+const LANDS = [
+  { sky: ['#5d9fd6', '#a6d0ea', '#f3e4bd'], sun: [7.6, 2.3, 0.62, '#fffbe6', '255,238,180'], clouds: ['255,255,255', '170,190,215', 6, 0.95], far: ['#9ab4cc', '#7f9fbb'], snow: '#f2f6fa',
+    hills: ['#86ac74', '#6a9660'], wood: ['#2f5e3a', '#4f8a50', 'round'], meadow: ['#6f9e52', '#4f7f3c'], road: ['#a48a62', '#7f6a4a', '#c2aa80'], grass: ['#2c5a2a', '#8cc46c'],
+    bloom: ['#fff3a6', '#ffffff', '#f4a8c8'], near: ['willow', 0.3], water: '#7cbfe0', haze: '225,236,246', tw: null, weather: 'motes', mark: 'ford' },
+  { sky: ['#060b20', '#14244a', '#2e4876'], moon: [8.4, 2.6, 0.95], stars: 150, clouds: ['150,170,215', '40,55,95', 3, 0.55], far: ['#22335a', '#1a2848'],
+    hills: ['#1c3838', '#152e2e'], wood: ['#0c2218', '#1a3a2a', 'round'], meadow: ['#21402c', '#152c1e'], road: ['#56566a', '#3c3c4c', '#76768c'], grass: ['#0c2014', '#3a6a4c'],
+    bloom: ['#cfe8ff', '#ffffff', '#a8c8ff'], near: ['round', 0.85], haze: '50,70,120', tw: 'rgba(30,45,110,.38)', weather: 'fireflies', mark: 'mooncity', night: 1 },
+  { sky: ['#4f94d0', '#9ccbe6', '#ffe6a6'], sun: [3.4, 3.2, 0.7, '#fff6cf', '255,220,140'], clouds: ['255,250,235', '210,180,150', 5, 0.9], far: ['#a8b8c8', '#8aa0b4'],
+    hills: ['#8aa860', '#6e9450'], wood: ['#355c2c', '#5e8c3c', 'round'], meadow: ['#7aa04e', '#557c36'], road: ['#b49668', '#8c7250', '#d0b688'], grass: ['#365e24', '#9ccc66'],
+    bloom: ['#ffe27a', '#ffffff', '#ffb0d0'], near: ['round', 0.5], haze: '255,236,190', tw: 'rgba(255,210,140,.08)', weather: 'petals', mark: 'lifetree' },
+  { sky: ['#2f4a4c', '#5e7c74', '#a3b496'], sun: [8.8, 3.8, 0.55, 'rgba(255,250,225,.8)', '230,240,200'], clouds: ['200,215,200', '90,110,100', 4, 0.5], far: ['#5c7470', '#4c6460'],
+    hills: ['#3e5a4a', '#32503f'], wood: ['#1e3a2e', '#2e4e3a', 'willow'], meadow: ['#3a5a40', '#28442e'], road: ['#5e5040', '#46382a', '#76664e'], grass: ['#1c3424', '#6a9a5a'],
+    bloom: ['#d8f0a0', '#ffffff', '#a8e0c0'], near: ['willow', 0.6], water: '#4e6e5e', haze: '160,185,165', tw: 'rgba(60,90,70,.2)', weather: 'wisps', mark: 'swamp', fog: 1 },
+  { sky: ['#050c1e', '#10284a', '#2c5274'], moon: [2.8, 2.2, 0.55], stars: 170, aurora: 1, far: ['#3a5474', '#2c4462'], snow: '#e8f0f8', sharp: 1,
+    hills: ['#a8bccc', '#8ea4b8'], wood: ['#16303a', '#24444e', 'pine'], meadow: ['#c4d4e2', '#a8bccc'], road: ['#8a929c', '#6c747e', '#b0b8c0'], grass: ['#5a6e7e', '#e8f0f6'],
+    bloom: ['#ffffff', '#cfe8ff', '#a8d8ff'], near: ['pine', 0.4], haze: '120,150,190', tw: 'rgba(40,70,130,.3)', weather: 'snow', mark: 'frostkeep', night: 1 },
+  { sky: ['#1e0608', '#6a1a10', '#e06a2c'], sun: [8.2, 9.4, 1.4, '#ffd08a', '255,120,40'], clouds: ['220,110,60', '60,15,15', 5, 0.7], far: ['#4a1c18', '#3a1412'], sharp: 1,
+    hills: ['#3a1e1a', '#2c1614'], wood: ['#1a0c0a', '#2a1410', 'dead'], meadow: ['#3a2420', '#2a1814'], road: ['#4c3a34', '#34262a', '#64504a'], grass: ['#1a0e0c', '#7a4a30'],
+    bloom: ['#ff8a3a', '#ffc46a', '#ff5a2a'], near: ['dead', 0.5], haze: '200,80,40', tw: 'rgba(140,40,20,.22)', weather: 'embers', mark: 'ruins' },
+  { sky: ['#3e2e5e', '#c46a4a', '#ffcc84'], sun: [8.6, 10.2, 1.05, '#fff0c0', '255,170,90'], clouds: ['255,190,140', '120,60,80', 5, 0.85], far: ['#7a5a6a', '#644a58'],
+    hills: ['#a8743a', '#8a5e2e'], wood: ['#5a2e14', '#a0521e', 'round'], meadow: ['#9a7a3a', '#7a5a28'], road: ['#9a7a54', '#76583c', '#b8966a'], grass: ['#5a3a18', '#e0a040'],
+    bloom: ['#ffd060', '#ff8a3a', '#ffffff'], near: ['round', 0.4], haze: '255,180,130', tw: 'rgba(255,130,60,.14)', weather: 'leaves', mark: 'mill' },
+  { sky: ['#0a0618', '#20123e', '#3e2a6e'], stars: 90, clouds: ['150,120,220', '40,25,80', 3, 0.5], far: ['#2e2250', '#241a42'], sharp: 1,
+    hills: ['#2a2048', '#20183a'], wood: ['#1a1236', '#3a2a6a', 'crystal'], meadow: ['#2a2444', '#1e1a34'], road: ['#4a4462', '#363048', '#625a80'], grass: ['#1a1630', '#7a6ac0'],
+    bloom: ['#c8a8ff', '#a8e8ff', '#ffffff'], near: ['crystal', 0.3], haze: '120,90,200', tw: 'rgba(80,50,160,.3)', weather: 'sparkles', mark: 'mine', night: 1 },
+  { sky: ['#3f92d4', '#8fcaec', '#e6f4f2'], sun: [9.2, 2.6, 0.6, '#ffffff', '255,250,220'], clouds: ['255,255,255', '170,200,225', 5, 0.95],
+    hills: ['#c8b488', '#b09a70'], wood: ['#2a6a40', '#4a9a5a', 'palm'], meadow: ['#d6c08e', '#c2aa78'], road: ['#d8c8a4', '#bca880', '#ece0c0'], grass: ['#5a8a4a', '#a8d080'],
+    bloom: ['#ffffff', '#ffd0e0', '#a8e8ff'], near: ['palm', 0.7], water: '#3a8ac0', haze: '220,240,250', tw: null, weather: 'gulls', mark: 'harbor' },
+  { sky: ['#030108', '#14061e', '#2e0e46'], stars: 120, clouds: ['120,60,170', '20,5,35', 4, 0.6], far: ['#1e0c2e', '#160824'], sharp: 1,
+    hills: ['#1a0c26', '#12081c'], wood: ['#0a0410', '#24103a', 'void'], meadow: ['#1c0e28', '#12081c'], road: ['#2e2438', '#1e1828', '#443654'], grass: ['#0c0614', '#6a3aa0'],
+    bloom: ['#d080ff', '#8a4aff', '#ff80e0'], near: ['void', 0.5], haze: '90,40,140', tw: 'rgba(60,20,100,.36)', weather: 'void', mark: 'throne', night: 1 },
+];
+const rgbaOf = (rgb, a) => `rgba(${rgb},${a})`;
+function vGrad(g, y0, y1, stops) { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; }
+// soft rolling hills: a few sines, filled down to `bot`
+function tRidge(g, x0, x1, y, amp, seed, col, bot = 24) {
+  const r = mulberry32(seed), f = [r() * 6, r() * 6, r() * 6], k = [0.3 + r() * 0.2, 0.8 + r() * 0.4, 2 + r() * 0.8];
+  g.beginPath(); g.moveTo(x0 - 1, bot);
+  for (let x = x0 - 1; x <= x1 + 1.2; x += 0.2) g.lineTo(x, y - amp * (0.5 + 0.3 * Math.sin(x * k[0] + f[0]) + 0.14 * Math.sin(x * k[1] + f[1]) + 0.06 * Math.sin(x * k[2] + f[2])));
+  g.lineTo(x1 + 1.2, bot); g.closePath(); g.fillStyle = col; g.fill();
+}
+// mountains: sharp or rounded peaks, shaded on the side away from the light, with snow on the tops
+function tPeaks(g, x0, x1, y, amp, seed, col, cap, sharp) {
+  const r = mulberry32(seed), pk = [];
+  for (let x = x0 - 2; x < x1 + 3; x += 1.3 + r() * 2.1) pk.push([x, y - amp * (0.4 + r() * 0.6), sharp ? 0.9 + r() * 0.5 : 0.45 + r() * 0.25]);
+  const H = x => { let m = y + 2; for (const [px, py, s] of pk) m = Math.min(m, py + Math.abs(x - px) * s * (sharp ? 1 : 0.6 + 0.4 * Math.abs(x - px))); return m + Math.sin(x * 9.3 + seed) * 0.04 * amp / 3; };
+  const out = new Path2D(); out.moveTo(x0 - 2, y + 4);
+  for (let x = x0 - 2; x <= x1 + 2; x += 0.08) out.lineTo(x, H(x));
+  out.lineTo(x1 + 2, y + 4); out.closePath();
+  g.fillStyle = col; g.fill(out);
+  g.save(); g.clip(out);
+  for (const [px, py, s] of pk) { const d = (y + 3 - py) / (s * 1.05); poly(g, [px, py - 0.02, px + d, y + 3, px + d * 0.18, y + 3], 'rgba(10,8,30,.2)'); }
+  if (cap) for (const [px, py] of pk) {
+    const cd = Math.min(amp * 0.3, (y - py) * 0.32), cy = x => py + cd + Math.sin(x * 17 + px) * 0.07 + Math.sin(x * 41) * 0.035, top2 = [], bot2 = [];
+    for (let x = px - 3; x <= px + 3; x += 0.05) { const hy = H(x); if (hy < cy(x) && Math.abs(hy - (py + Math.abs(x - px) * 0)) < cd + 0.2) { top2.push(x, hy); bot2.push(x, cy(x)); } }
+    if (top2.length < 6) continue;
+    g.beginPath(); g.moveTo(top2[0], top2[1]); for (let i = 2; i < top2.length; i += 2) g.lineTo(top2[i], top2[i + 1]); for (let i = bot2.length - 2; i >= 0; i -= 2) g.lineTo(bot2[i], bot2[i + 1]); g.closePath();
+    g.fillStyle = cap; g.fill();
+    const d = (y + 3 - py) / 1.4; poly(g, [px, py - 0.02, px + d, y + 3, px + d * 0.18, y + 3], 'rgba(60,80,130,.16)');
+  }
+  for (let i = 0; i < 26; i++) { const x = x0 + r() * (x1 - x0), yy = H(x) + 0.2 + r() * amp * 0.5; line(g, x, yy, x + (r() - 0.5) * 0.3, yy + 0.25 + r() * 0.4, 0.025, 'rgba(255,255,255,.06)'); }
+  g.restore();
+}
+// a line of distant trees as one mass, lit on top
+function tWood(g, x0, x1, y, h, c1, c2, kind, seed, snow) {
+  const r = mulberry32(seed);
+  g.fillStyle = c1; g.fillRect(x0 - 1, y - h * 0.35, x1 - x0 + 2, 6);
+  for (let x = x0 - 1; x < x1 + 1; x += h * (0.22 + r() * 0.2)) {
+    const hh = h * (0.65 + r() * 0.45);
+    if (kind === 'pine') {
+      const w = hh * 0.26;
+      for (let i = 0; i < 3; i++) { const by = y - hh * i * 0.28, ty = by - hh * 0.55; poly(g, [x - w * (1 - i * 0.2), by, x, ty, x + w * (1 - i * 0.2), by], i === 2 ? c2 : c1); }
+      if (snow) for (let i = 0; i < 3; i++) { const by = y - hh * i * 0.28, ty = by - hh * 0.55; poly(g, [x - w * 0.45, ty + hh * 0.3, x, ty, x + w * 0.4, ty + hh * 0.3, x, ty + hh * 0.22], snow); }
+    } else if (kind === 'crystal') {
+      const w = hh * 0.13, lean = (r() - 0.5) * 0.3;
+      poly(g, [x - w, y, x - w * 0.6 + lean * hh, y - hh, x + w * 0.6 + lean * hh, y - hh * 1.06, x + w, y], c1);
+      poly(g, [x - w, y, x - w * 0.6 + lean * hh, y - hh, x + lean * hh, y - hh * 1.03, x, y], c2);
+    } else if (kind === 'palm') {
+      g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + hh * 0.1, y - hh * 0.5, x + hh * 0.18, y - hh); g.lineWidth = hh * 0.05; g.strokeStyle = c1; g.stroke();
+      for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.55; g.beginPath(); g.moveTo(x + hh * 0.18, y - hh); g.quadraticCurveTo(x + hh * 0.18 + Math.cos(a) * hh * 0.3, y - hh - hh * 0.18, x + hh * 0.18 + Math.cos(a) * hh * 0.5, y - hh + Math.abs(Math.sin(a)) * hh * 0.05 + hh * 0.2); g.lineWidth = hh * 0.06; g.strokeStyle = i % 2 ? c2 : c1; g.stroke(); }
+      g.lineCap = 'butt';
+    } else if (kind === 'dead' || kind === 'void') {
+      g.lineCap = 'round';
+      line(g, x, y, x + (r() - 0.5) * 0.2, y - hh, hh * 0.06, c1);
+      for (let i = 0; i < 3; i++) { const by = y - hh * (0.4 + i * 0.18), s = i % 2 ? 1 : -1; line(g, x, by, x + s * hh * (0.2 + r() * 0.15), by - hh * 0.2, hh * 0.03, c1); }
+      if (kind === 'void' && r() > 0.5) { glow(g, x, y - hh, hh * 0.25, 'rgba(190,90,255,.5)'); circ(g, x, y - hh, hh * 0.04, '#e8c0ff'); }
+      g.lineCap = 'butt';
+    } else {
+      const rr = hh * (kind === 'willow' ? 0.36 : 0.3);
+      circ(g, x, y - hh + rr, rr, c1);
+      circ(g, x - rr * 0.25, y - hh + rr * 0.75, rr * 0.62, c2);
+      if (kind === 'willow') for (let i = -2; i <= 2; i++) line(g, x + i * rr * 0.35, y - hh + rr * 1.2, x + i * rr * 0.42, y - hh * 0.25, rr * 0.12, c1);
+    }
+  }
+}
+function tCloud(g, x, y, w, lit, shade, a) {
+  const r = mulberry32(Math.round(x * 97 + y * 31));
+  const B = []; for (let i = 0; i < 6; i++) B.push([x + (r() - 0.5) * w, y - r() * w * 0.18, w * (0.16 + r() * 0.14)]);
+  g.globalAlpha = a;
+  for (const [bx, by, br] of B) ell(g, bx, by + br * 0.25, br * 1.25, br * 0.7, `rgb(${shade})`);
+  for (const [bx, by, br] of B) ell(g, bx - br * 0.12, by, br * 1.05, br * 0.62, `rgb(${lit})`);
+  ell(g, x, y + w * 0.06, w * 0.62, w * 0.08, `rgb(${shade})`);
+  g.globalAlpha = 1;
+}
+// an elven spire seen far away: a slim tower with a pointed roof and lit windows
+function tSpire(g, x, base, h, w, wall, roof, lights) {
+  poly(g, [x - w, base, x - w * 0.8, base - h, x + w * 0.8, base - h, x + w, base], wall);
+  poly(g, [x - w * 1.25, base - h, x, base - h - w * 3.2, x + w * 1.25, base - h], roof);
+  line(g, x, base - h - w * 3.2, x, base - h - w * 4, w * 0.15, roof);
+  if (lights) for (let i = 0; i < 3; i++) circ(g, x, base - h * (0.25 + i * 0.25), w * 0.22, lights);
+}
+// the landmark of each land, between the mountains and the hills
+function paintMark(g, L, x0, x1, r) {
+  const m = L.mark;
+  if (m === 'ford') {
+    // a far elven village on the hill and a river winding through the meadow
+    for (const [x, h] of [[7.8, 2.2], [8.4, 2.9], [9.1, 2], [9.7, 1.6]]) tSpire(g, x, 12.7, h, 0.14, '#c8cfd6', '#6a8aa8', null);
+    g.fillStyle = 'rgba(225,236,246,.35)'; g.fillRect(x0 - 1, 9, x1 - x0 + 2, 4);
+  } else if (m === 'mooncity') {
+    for (const [x, h, w] of [[5.2, 3.2, 0.16], [6, 4.6, 0.2], [6.8, 3.6, 0.15], [7.8, 6.2, 0.26], [8.9, 4.2, 0.18], [9.8, 5.2, 0.2], [10.7, 3, 0.15], [11.6, 3.8, 0.16]]) {
+      glow(g, x, 12.8 - h * 0.6, w * 7, 'rgba(150,190,255,.16)');
+      tSpire(g, x, 12.9, h, w, '#4a6494', '#2c4272', null);
+      poly(g, [x - w * 0.8, 12.9 - h, x - w * 0.3, 12.9 - h, x - w * 0.45, 12.9, x - w, 12.9], 'rgba(200,220,255,.18)');
+      for (let j = 0; j < Math.floor(h * 1.6); j++) { const wy = 12.6 - j * 0.6 - r() * 0.2; if (wy > 12.9 - h + 0.2) { glow(g, x, wy, 0.16, 'rgba(255,220,140,.5)'); g.fillStyle = '#ffe9a8'; g.fillRect(x - 0.025, wy - 0.06, 0.05, 0.12); } }
+    }
+    for (const [a, b] of [[6, 7.8], [7.8, 8.9], [8.9, 9.8]]) { g.beginPath(); g.moveTo(a, 10.6); g.quadraticCurveTo((a + b) / 2, 11.3, b, 10.6); g.lineWidth = 0.08; g.strokeStyle = '#4a6494'; g.stroke(); g.lineWidth = 0.02; g.strokeStyle = 'rgba(255,230,160,.6)'; g.setLineDash([0.05, 0.12]); g.stroke(); g.setLineDash([]); }
+  } else if (m === 'lifetree') {
+    // the Tree of Life on the far hill, glowing gold
+    const x = 8.6, y = 12.6;
+    glow(g, x, 6.5, 5.5, 'rgba(255,230,140,.35)');
+    poly(g, [x - 0.55, y, x - 0.25, 8.6, x - 0.5, 7.2, x - 0.1, 8, x + 0.35, 7, x + 0.25, 8.6, x + 0.6, y], '#7a6a5a');
+    poly(g, [x - 0.1, y, x - 0.05, 8.5, x + 0.3, 7.6, x + 0.25, 8.6, x + 0.6, y], 'rgba(60,40,30,.25)');
+    for (const [dx, dy, rr] of [[-2.2, 6.8, 1.4], [2.2, 6.7, 1.5], [-1.2, 5.4, 1.6], [1.3, 5.3, 1.6], [0, 4.6, 1.8], [0, 6.4, 1.6], [-2.9, 7.6, 0.9], [3, 7.5, 0.9]]) circ(g, x + dx, dy, rr, '#7e9a58');
+    for (const [dx, dy, rr] of [[-1.5, 5, 1], [0.4, 4.2, 1.2], [1.9, 5.6, 0.9], [-2.4, 6.5, 0.8]]) circ(g, x + dx - 0.2, dy - 0.2, rr, '#a8c070');
+    for (let i = 0; i < 30; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 3; glow(g, x + Math.cos(a) * d, 5.8 + Math.sin(a) * d * 0.6, 0.2, 'rgba(255,240,170,.7)'); }
+    g.fillStyle = 'rgba(255,236,190,.3)'; g.fillRect(x0 - 1, 8, x1 - x0 + 2, 5);
+  } else if (m === 'swamp') {
+    for (const [x, h] of [[6.5, 3.2], [10.2, 3.8]]) { g.lineCap = 'round'; line(g, x, 12.8, x + 0.2, 12.8 - h, 0.22, '#3a4c44'); line(g, x + 0.15, 12.8 - h * 0.6, x - 0.8, 12.8 - h * 0.95, 0.1, '#3a4c44'); line(g, x + 0.2, 12.8 - h * 0.75, x + 1, 12.8 - h * 1.05, 0.08, '#3a4c44'); g.lineCap = 'butt'; for (let i = 0; i < 7; i++) line(g, x - 0.8 + i * 0.3, 12.8 - h * 0.95, x - 0.8 + i * 0.3, 12.8 - h * 0.55, 0.035, 'rgba(70,95,80,.7)'); }
+    // a ruined stone arch half in the water
+    poly(g, [7.7, 12.9, 7.75, 10.6, 8.05, 10.6, 8.05, 12.9], '#5a6a62'); poly(g, [9.1, 12.9, 9.1, 11.2, 9.4, 11.4, 9.45, 12.9], '#5a6a62');
+    g.beginPath(); g.arc(8.6, 10.9, 0.68, Math.PI, Math.PI * 1.72); g.lineWidth = 0.28; g.strokeStyle = '#5a6a62'; g.stroke();
+  } else if (m === 'frostkeep') {
+    // the ice keep on the mountain, with the aurora over it
+    const x = 8.4, b = 10;
+    for (const [dx, h, w] of [[-1, 1.8, 0.2], [-0.4, 2.8, 0.24], [0.3, 3.6, 0.3], [1, 2.4, 0.22], [1.6, 1.6, 0.18]]) tSpire(g, x + dx, b, h, w, '#9ab8d8', '#c8e0f4', '#fff2c0');
+    poly(g, [x - 1.4, b, x - 1.4, b - 0.7, x + 1.9, b - 0.7, x + 1.9, b], '#8aa8c8');
+  } else if (m === 'ruins') {
+    for (const [x, h, w] of [[5.6, 2.6, 0.35], [7.1, 4.2, 0.45], [9.4, 3.2, 0.4], [10.8, 2.2, 0.3]]) {
+      const top = 12.9 - h;
+      poly(g, [x - w, 12.9, x - w, top + 0.4, x - w * 0.3, top, x + w * 0.2, top + 0.5, x + w * 0.6, top + 0.2, x + w, top + 0.7, x + w, 12.9], '#2a1210');
+      for (let i = 0; i < 3; i++) circ(g, x + (r() - 0.5) * w, top + 0.6 + r() * h * 0.6, 0.06, 'rgba(255,140,50,.85)');
+      for (let i = 0; i < 6; i++) ell(g, x + i * 0.35 + r() * 0.3, top - 0.6 - i * 0.7, 0.35 + i * 0.12, 0.25 + i * 0.08, `rgba(40,20,20,${0.4 - i * 0.05})`);
+    }
+  } else if (m === 'mill') {
+    const x = 9, b = 12.2;
+    poly(g, [x - 0.4, b, x - 0.25, b - 2, x + 0.25, b - 2, x + 0.4, b], '#e6d0a8'); poly(g, [x - 0.4, b - 2, x, b - 2.6, x + 0.4, b - 2], '#8a3a2a');
+    for (let i = 0; i < 4; i++) { const a = 0.4 + i * Math.PI / 2; g.save(); g.translate(x, b - 2); g.rotate(a); g.fillStyle = '#5a3a22'; g.fillRect(0, -0.03, 1.25, 0.06); g.fillStyle = 'rgba(240,220,180,.85)'; g.fillRect(0.3, 0.03, 0.9, 0.2); g.restore(); }
+    circ(g, x, b - 2, 0.06, '#3a2414');
+    for (let i = 0; i < 7; i++) { const hx = 5 + i * 1.1 + r() * 0.5; ell(g, hx, 12.75, 0.22, 0.16, '#d8a850'); ell(g, hx - 0.05, 12.7, 0.12, 0.07, '#f0c870'); }
+  } else if (m === 'mine') {
+    // great crystals out of the mountain and the mine's mouth with lanterns
+    for (const [x, b, h, w, c1, c2] of [[6.2, 12.6, 4.4, 0.42, '#7a4ad0', '#b48aff'], [7.2, 12.6, 3, 0.32, '#4a7ad0', '#8ac0ff'], [10.6, 12.5, 5.2, 0.5, '#8a4ae0', '#c8a0ff'], [11.6, 12.6, 3.2, 0.34, '#5a4ad0', '#9a8aff']]) {
+      glow(g, x, b - h * 0.6, h * 0.7, 'rgba(170,120,255,.25)');
+      poly(g, [x - w, b, x - w * 0.7, b - h * 0.85, x, b - h, x + w * 0.7, b - h * 0.85, x + w, b], c1); poly(g, [x - w, b, x - w * 0.7, b - h * 0.85, x, b - h, x, b], c2);
+    }
+    const mx = 8.7;
+    poly(g, [mx - 0.9, 12.9, mx - 0.75, 11.2, mx + 0.75, 11.2, mx + 0.9, 12.9], '#07040e');
+    g.lineWidth = 0.16; g.strokeStyle = '#5a3e26'; g.beginPath(); g.moveTo(mx - 0.85, 12.9); g.lineTo(mx - 0.75, 11.15); g.lineTo(mx + 0.75, 11.15); g.lineTo(mx + 0.85, 12.9); g.stroke();
+    for (const lx of [mx - 1.1, mx + 1.1]) { glow(g, lx, 11.5, 0.45, 'rgba(255,200,110,.7)'); circ(g, lx, 11.5, 0.07, '#ffe0a0'); }
+  } else if (m === 'harbor') {
+    // the sea at the horizon: sun path, ships and the lighthouse on its cliff
+    const sy = 11.4;
+    g.fillStyle = vGrad(g, sy, 13.4, ['#5aa8d8', '#2a78b4', '#1e5c94']); g.fillRect(x0 - 1, sy, x1 - x0 + 2, 2.2);
+    line(g, x0 - 1, sy, x1 + 1, sy, 0.03, 'rgba(255,255,255,.6)');
+    for (let i = 0; i < 40; i++) { const y = sy + 0.1 + r() * 1.9, x = x0 + r() * (x1 - x0), w = 0.15 + r() * 0.5 * (y - sy); line(g, x, y, x + w, y, 0.02 + (y - sy) * 0.01, 'rgba(255,255,255,.35)'); }
+    for (let i = 0; i < 16; i++) { const y = sy + 0.1 + i * 0.12; line(g, 9.2 - 0.2 - i * 0.03, y, 9.2 + 0.2 + i * 0.03, y, 0.04, 'rgba(255,250,220,.55)'); }
+    for (const [x, s] of [[6.4, 0.7], [7.6, 0.45]]) {
+      poly(g, [x - s * 0.7, sy + 0.05, x + s * 0.7, sy + 0.05, x + s * 0.5, sy + s * 0.22, x - s * 0.5, sy + s * 0.22], '#5a3a22');
+      line(g, x, sy + 0.05, x, sy - s * 1.2, 0.03, '#4a2e1a');
+      poly(g, [x + 0.03, sy - s * 1.15, x + s * 0.6, sy - s * 0.2, x + 0.03, sy - s * 0.15], '#f6f0e0'); poly(g, [x - 0.03, sy - s * 0.95, x - s * 0.45, sy - s * 0.25, x - 0.03, sy - s * 0.2], '#e8dcc6');
+    }
+    poly(g, [10.2, 13.5, 10.6, 11.4, 11.6, 11.2, 12.4, 11.6, 13, 13.5], '#8a7a62'); poly(g, [10.6, 11.4, 11.6, 11.2, 11.4, 12, 10.8, 12.3], '#a8987a');
+    const lx = 11.4;
+    poly(g, [lx - 0.28, 11.3, lx - 0.18, 9.1, lx + 0.18, 9.1, lx + 0.28, 11.3], '#f4f0e6');
+    for (let i = 0; i < 3; i++) poly(g, [lx - 0.27 + i * 0.03, 10.9 - i * 0.7, lx - 0.25 + i * 0.03, 10.6 - i * 0.7, lx + 0.25 - i * 0.03, 10.6 - i * 0.7, lx + 0.27 - i * 0.03, 10.9 - i * 0.7], '#c84a3a');
+    poly(g, [lx - 0.24, 9.1, lx - 0.24, 8.7, lx + 0.24, 8.7, lx + 0.24, 9.1], '#3a3a44'); glow(g, lx, 8.9, 0.8, 'rgba(255,240,170,.6)'); circ(g, lx, 8.9, 0.12, '#fff6c8');
+    poly(g, [lx - 0.3, 8.7, lx, 8.35, lx + 0.3, 8.7], '#c84a3a');
+  } else if (m === 'throne') {
+    // floating rocks on chains and the black throne on the far peak
+    for (const [x, y, w] of [[5.4, 6.2, 0.8], [10.4, 4.6, 1.1], [7, 3.2, 0.5], [12, 7.6, 0.6]]) {
+      poly(g, [x - w, y, x + w, y - 0.05, x + w * 0.6, y + w * 0.5, x + w * 0.1, y + w * 1.2, x - w * 0.5, y + w * 0.6], '#1e1028');
+      poly(g, [x - w, y, x + w, y - 0.05, x + w * 0.7, y - 0.15, x - w * 0.8, y - 0.12], '#3a2450');
+      glow(g, x, y + w * 0.4, w * 1.2, 'rgba(150,60,230,.2)');
+      for (let i = 0; i < 6; i++) circ(g, x - w * 0.7 - i * 0.12, y + 0.1 + i * 0.25, 0.04, '#2a1a38');
+    }
+    const x = 8.6, b = 9.6;
+    glow(g, x, b - 2, 3, 'rgba(120,30,180,.3)');
+    poly(g, [x - 1.2, b, x - 1.1, b - 2.2, x - 0.8, b - 3.6, x - 0.55, b - 2.4, x - 0.5, b - 4.4, x, b - 3.2, x + 0.5, b - 4.4, x + 0.55, b - 2.4, x + 0.8, b - 3.6, x + 1.1, b - 2.2, x + 1.2, b], '#0a0410');
+    poly(g, [x - 0.6, b - 1.4, x + 0.6, b - 1.4, x + 0.5, b - 0.9, x - 0.5, b - 0.9], '#1c0c28');
+    for (const dx of [-0.25, 0.25]) { glow(g, x + dx, b - 2.7, 0.3, 'rgba(220,80,255,.8)'); circ(g, x + dx, b - 2.7, 0.06, '#ffd0ff'); }
+  }
+}
+// The land behind and around the tower, painted once for a screen size and land into WV.bg.
+function paintLand(cv, k) {
+  const L = LANDS[k], g = cv.getContext('2d'), { s, d, ox, oy, w, h } = WV, r = mulberry32(5101 + k * 77);
+  const x0 = -ox / s - 0.5, x1 = (w - ox) / s + 0.5, y0 = -oy / s - 0.5, yb = (h - oy) / s + 0.5;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+  g.setTransform(s * d, 0, 0, s * d, ox * d, oy * d);
+  // sky
+  g.fillStyle = vGrad(g, y0, 13.5, [L.sky[0], L.sky[1], L.sky[2]]); g.fillRect(x0, y0, x1 - x0, 15);
+  if (L.stars) for (let i = 0; i < L.stars; i++) {
+    const x = x0 + r() * (x1 - x0), y = y0 + r() * (12 - y0) * (0.3 + 0.7 * r()), a = 0.3 + r() * 0.7, sz = 0.02 + r() * r() * 0.05;
+    circ(g, x, y, sz, `rgba(255,255,255,${a})`);
+    if (sz > 0.05) { line(g, x - sz * 3, y, x + sz * 3, y, 0.012, `rgba(255,255,255,${a * 0.6})`); line(g, x, y - sz * 3, x, y + sz * 3, 0.012, `rgba(255,255,255,${a * 0.6})`); }
+  }
+  if (L.aurora) for (let b = 0; b < 3; b++) {
+    const by = 1.2 + b * 1.1, col = b === 1 ? '190,120,255' : '110,255,190';
+    for (let x = x0; x < x1; x += 0.07) {
+      const yy = by + Math.sin(x * 0.55 + b * 2) * 0.9 + Math.sin(x * 1.7 + b) * 0.25, hh = 2.2 + Math.sin(x * 0.9 + b * 3) * 0.8;
+      const gr = g.createLinearGradient(0, yy - hh, 0, yy); gr.addColorStop(0, rgbaOf(col, 0)); gr.addColorStop(0.75, rgbaOf(col, 0.12 + 0.06 * Math.sin(x * 2.3 + b))); gr.addColorStop(1, rgbaOf(col, 0));
+      g.fillStyle = gr; g.fillRect(x, yy - hh, 0.075, hh);
+    }
+  }
+  if (L.sun) {
+    const [sx, sy, sr, disc, gl] = L.sun;
+    glow(g, sx, sy, sr * 9, rgbaOf(gl, 0.32)); glow(g, sx, sy, sr * 3.2, rgbaOf(gl, 0.6));
+    circ(g, sx, sy, sr, disc);
+    for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + 0.2; line(g, sx + Math.cos(a) * sr * 1.3, sy + Math.sin(a) * sr * 1.3, sx + Math.cos(a) * sr * 2.6, sy + Math.sin(a) * sr * 2.6, sr * 0.08, rgbaOf(gl, 0.18)); }
+  }
+  if (L.moon) {
+    const [mx, my, mr] = L.moon;
+    glow(g, mx, my, mr * 6, 'rgba(190,210,255,.22)'); glow(g, mx, my, mr * 2.2, 'rgba(220,230,255,.4)');
+    circ(g, mx, my, mr, '#f2efe0');
+    for (const [dx, dy, cr] of [[-0.3, -0.2, 0.22], [0.25, 0.15, 0.16], [0.05, -0.45, 0.1], [-0.15, 0.4, 0.12], [0.45, -0.25, 0.08]]) circ(g, mx + dx * mr, my + dy * mr, cr * mr, 'rgba(160,160,170,.25)');
+    g.save(); g.beginPath(); g.arc(mx, my, mr, 0, TAU); g.clip(); circ(g, mx + mr * 0.55, my - mr * 0.1, mr * 0.95, 'rgba(40,50,90,.16)'); g.restore();
+  }
+  if (L.clouds) { const [lit, sh, n, a] = L.clouds; for (let i = 0; i < n; i++) tCloud(g, x0 + (i + r() * 0.8) * (x1 - x0) / n, 1 + r() * 6.5, 1.2 + r() * 1.8, lit, sh, a * (0.6 + r() * 0.4)); }
+  // distance: mountains, the land's landmark, haze, hills and the wood
+  if (L.far) {
+    tPeaks(g, x0, x1, 12.2, 5.2, 11 + k, L.far[0], L.snow ? 'rgba(235,242,250,.75)' : null, L.sharp);
+    g.fillStyle = vGrad(g, 6, 13, [rgbaOf(L.haze, 0), rgbaOf(L.haze, 0.35)]); g.fillRect(x0, 6, x1 - x0, 7);
+    tPeaks(g, x0, x1, 12.8, 3.4, 23 + k, L.far[1], L.snow || null, L.sharp);
+  }
+  paintMark(g, L, x0, x1, r);
+  g.fillStyle = vGrad(g, 9, 13.6, [rgbaOf(L.haze, 0), rgbaOf(L.haze, 0.3)]); g.fillRect(x0, 9, x1 - x0, 4.6);
+  tRidge(g, x0, x1, 12.9, 1.6, 31 + k, L.hills[0]);
+  tRidge(g, x0, x1, 13.5, 1.2, 41 + k, L.hills[1]);
+  if (L.fog) for (let i = 0; i < 5; i++) { g.fillStyle = vGrad(g, 11.6 + i * 0.5, 13 + i * 0.5, ['rgba(200,220,205,0)', 'rgba(200,220,205,.28)', 'rgba(200,220,205,0)']); g.fillRect(x0, 11.6 + i * 0.5, x1 - x0, 1.4); }
+  tWood(g, x0, x1, 14.25, 1.5, L.wood[0], L.wood[1], L.wood[2], 51 + k, L.snow);
+  g.fillStyle = vGrad(g, 12.6, 14.3, [rgbaOf(L.haze, 0), rgbaOf(L.haze, 0.18)]); g.fillRect(x0, 12.6, x1 - x0, 1.7);
+  // the meadow in front of the wood
+  tRidge(g, x0, x1, 14.25, 0.3, 61 + k, L.meadow[0]);
+  g.fillStyle = vGrad(g, 14.2, yb, [L.meadow[0], L.meadow[1]]); g.fillRect(x0, 14.3, x1 - x0, yb - 14.3);
+  for (let i = 0; i < 160; i++) { const x = x0 + r() * (x1 - x0), y = 14.1 + r() * 0.9; tuft(g, x, y, 0.08 + r() * 0.08, L.grass[0], L.grass[1]); }
+  for (let i = 0; i < 40; i++) { const x = x0 + r() * (x1 - x0), y = 14.2 + r() * 0.75; circ(g, x, y, 0.025 + r() * 0.02, L.bloom[i % L.bloom.length]); }
+  if (L.mark === 'swamp') for (let i = 0; i < 5; i++) { const x = 5 + i * 1.7 + r(), y = 14.35 + r() * 0.3; ell(g, x, y, 0.6 + r() * 0.4, 0.09, '#3a5a52'); ell(g, x - 0.1, y - 0.02, 0.4, 0.04, 'rgba(200,230,215,.35)'); for (let j = 0; j < 4; j++) line(g, x + 0.5 + j * 0.06, y, x + 0.52 + j * 0.08, y - 0.3 - r() * 0.2, 0.02, '#4a6a3a'); }
+  if (L.mark === 'harbor') for (let i = 0; i < 8; i++) { const x = 5 + i * 1.1 + r() * 0.5; ell(g, x, 14.5 + r() * 0.3, 0.06, 0.035, '#fff0f0'); }
+  // the elves' garden beside the tower: a pavilion, a lamp and trees (seen on wide screens)
+  if (x0 < -0.7) {
+    TREE_HUE = THEMES[LEVELS[k].theme].treeHue || [122, 30, 46, 0];
+    for (let x = -1.3; x > x0 - 1; x -= 1.6 + r()) drawTree(g, x, 14.6 + r() * 0.4, 0.8 + r() * 0.4, L.near[0], r());
+    const px = -2.8;
+    if (px > x0 - 1) {
+      for (const dx of [-0.55, 0.55]) { g.fillStyle = '#e8e0cc'; g.fillRect(px + dx - 0.05, 13.3, 0.1, 1.6); }
+      g.beginPath(); g.moveTo(px - 0.8, 13.35); g.quadraticCurveTo(px, 11.9, px + 0.8, 13.35); g.closePath(); g.fillStyle = '#3a8a6a'; g.fill();
+      line(g, px - 0.8, 13.35, px + 0.8, 13.35, 0.06, '#e9c46a'); ell(g, px, 14.95, 0.9, 0.12, '#d8d0bc');
+    }
+    TREE_HUE = [122, 30, 46, 0];
+  }
+  // the road from the rift to the tower: packed earth, ruts and stones, elven paving near the gate
+  const R = new Path2D(); R.moveTo(2.4, 14.92);
+  for (let x = 2.4; x <= x1 + 0.5; x += 0.25) R.lineTo(x, 14.95 + Math.sin(x * 2.1 + k) * 0.04);
+  for (let x = x1 + 0.5; x >= 2.4; x -= 0.25) R.lineTo(x, 16.35 + Math.sin(x * 1.7 + k) * 0.06);
+  R.closePath();
+  g.fillStyle = vGrad(g, 14.95, 16.4, [L.road[2], L.road[0], L.road[1]]); g.fill(R);
+  g.save(); g.clip(R);
+  for (const yy of [15.4, 15.95]) { g.beginPath(); for (let x = 2.4; x < x1 + 0.5; x += 0.3) g.lineTo(x, yy + Math.sin(x * 1.3 + yy) * 0.05); g.lineWidth = 0.12; g.strokeStyle = 'rgba(40,25,15,.16)'; g.stroke(); g.lineWidth = 0.03; g.strokeStyle = 'rgba(255,240,210,.1)'; g.stroke(); }
+  for (let i = 0; i < 90; i++) { const x = 2.4 + r() * (x1 - 2.4), y = 15 + r() * 1.35; stone(g, x, y, 0.03 + r() * 0.04, r() > 0.5 ? L.road[2] : L.road[1], i); }
+  for (let row = 0; row < 6; row++) for (let x = 2.5 + (row % 2) * 0.18; x < 6.2; x += 0.36) {
+    const a = clamp((6.2 - x) / 2.2, 0, 1) * (0.5 + r() * 0.5);
+    if (a < 0.1) continue;
+    g.globalAlpha = a; const y = 15.05 + row * 0.23;
+    ell(g, x, y + 0.02, 0.16, 0.085, 'rgba(30,20,10,.35)'); ell(g, x, y, 0.15, 0.075, '#cfc6b0'); ell(g, x - 0.03, y - 0.025, 0.09, 0.03, 'rgba(255,255,255,.35)');
+  }
+  g.globalAlpha = 1;
+  if (L.mark === 'ford') { // a shallow stream crosses the road
+    const S = new Path2D(); S.moveTo(7.2, 14.2); S.quadraticCurveTo(7.5, 15.2, 7.05, 16.6); S.lineTo(8.15, 16.6); S.quadraticCurveTo(8.3, 15.2, 7.65, 14.2); S.closePath();
+    g.fillStyle = vGrad(g, 14.2, 16.6, ['#9ad0ea', L.water, '#4a8ab0']); g.fill(S);
+    for (let i = 0; i < 12; i++) { const y = 14.5 + i * 0.17; line(g, 7.35 + Math.sin(i) * 0.1, y, 7.65 + Math.sin(i) * 0.1, y, 0.02, 'rgba(255,255,255,.45)'); }
+    for (const [x, y] of [[7.4, 15.2], [7.75, 15.55], [7.45, 15.95]]) stone(g, x, y, 0.13, '#9a9a90', x);
+  }
+  g.restore();
+  for (let x = 2.6; x < x1 + 0.5; x += 0.14 + r() * 0.12) { tuft(g, x, 14.98 + r() * 0.05, 0.1 + r() * 0.1, L.grass[0], L.grass[1]); }
+  // the scorched ground round the rift, cracked and glowing
+  const rg = g.createRadialGradient(T_RIFT, 15.55, 0.2, T_RIFT, 15.55, 2.8);
+  rg.addColorStop(0, 'rgba(25,6,4,.8)'); rg.addColorStop(0.6, 'rgba(30,10,6,.4)'); rg.addColorStop(1, 'rgba(30,10,6,0)');
+  g.save(); g.translate(T_RIFT, 15.55); g.scale(1, 0.42); g.translate(-T_RIFT, -15.55); g.fillStyle = rg; g.fillRect(T_RIFT - 3, 15.55 - 3, 6, 6); g.restore();
+  for (let i = 0; i < 7; i++) crack(g, r, T_RIFT + (r() - 0.5) * 0.6, 15.3 + r() * 0.7, (r() < 0.5 ? Math.PI : 0) + (r() - 0.5) * 0.6, 6, 0.22, [255, 110, 40]);
+  for (let i = 0; i < 10; i++) stone(g, T_RIFT + (r() - 0.5) * 3.4, 14.9 + r() * 1.4, 0.06 + r() * 0.07, '#2a1c1a', i + 3);
+  // the far side of the road: bushes, flowers, elven lamps and the land's own trees
+  TREE_HUE = THEMES[LEVELS[k].theme].treeHue || [122, 30, 46, 0];
+  for (const [x, sc, hue] of [[6.3, 1.25, 0.2], [9.5, 1, 0.75], [13.4, 1.3, 0.5]]) if (x < x1 + 1) drawTree(g, x, 14.72, sc, L.near[0], hue);
+  TREE_HUE = [122, 30, 46, 0];
+  for (const lx of [5.2, 8.6]) {
+    line(g, lx, 14.85, lx, 13.6, 0.06, '#3a3a40'); g.beginPath(); g.moveTo(lx, 13.62); g.quadraticCurveTo(lx + 0.05, 13.35, lx + 0.28, 13.4); g.lineWidth = 0.04; g.strokeStyle = '#3a3a40'; g.stroke();
+    glow(g, lx + 0.28, 13.58, 0.55, L.night ? 'rgba(255,220,140,.55)' : 'rgba(255,230,160,.3)');
+    poly(g, [lx + 0.2, 13.45, lx + 0.36, 13.45, lx + 0.33, 13.7, lx + 0.23, 13.7], '#ffe6a0'); line(g, lx + 0.18, 13.44, lx + 0.38, 13.44, 0.03, '#e9c46a');
+    ell(g, lx, 14.86, 0.12, 0.04, 'rgba(0,0,0,.3)');
+  }
+  for (let i = 0; i < 9; i++) { const x = 4.4 + i * 0.95 + r() * 0.5; if (Math.abs(x - T_RIFT) < 1.6) continue; const y = 14.88; orb(g, x, y - 0.15, 0.28, 0.2, L.wood[1]); circ(g, x + 0.1, y - 0.22, 0.03, L.bloom[i % L.bloom.length]); circ(g, x - 0.08, y - 0.12, 0.03, L.bloom[(i + 1) % L.bloom.length]); }
+  // light and air over everything
+  if (L.tw) { g.fillStyle = L.tw.replace(/[\d.]+\)$/, a => (parseFloat(a) * 0.35).toFixed(3) + ')'); g.fillRect(x0, y0, x1 - x0, yb - y0); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (QL > 0) softenLayer(cv, 0.8 * d, 0.22);
+  const vg = g.createRadialGradient(cv.width * 0.45, cv.height * 0.45, Math.min(cv.width, cv.height) * 0.3, cv.width * 0.5, cv.height * 0.5, Math.hypot(cv.width, cv.height) * 0.62);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)');
+  g.fillStyle = vg; g.fillRect(0, 0, cv.width, cv.height);
+}
+// grass, flowers and stones at the very front, drawn over the demons' feet
+function paintFront(cv, k) {
+  const L = LANDS[k], g = cv.getContext('2d'), { s, d, ox, oy, w, h } = WV, r = mulberry32(9301 + k * 13);
+  const x0 = -ox / s - 0.5, x1 = (w - ox) / s + 0.5, yb = (h - oy) / s + 0.5;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+  g.setTransform(s * d, 0, 0, s * d, ox * d, (oy - WV.fy * s) * d);
+  g.fillStyle = vGrad(g, 16.35, yb, [L.meadow[0], L.meadow[1]]);
+  g.beginPath(); g.moveTo(x0, yb); for (let x = x0; x <= x1; x += 0.25) g.lineTo(x, 16.38 + Math.sin(x * 1.7 + k) * 0.06); g.lineTo(x1, yb); g.closePath(); g.fill();
+  for (let i = 0; i < 26; i++) stone(g, x0 + r() * (x1 - x0), 16.5 + r() * 0.8, 0.06 + r() * 0.1, L.road[1], i * 7);
+  for (let x = x0; x < x1; x += 0.07 + r() * 0.08) tuft(g, x, 16.42 + r() * 0.9, 0.16 + r() * 0.28, L.grass[0], L.grass[1]);
+  for (let i = 0; i < 30; i++) { const x = x0 + r() * (x1 - x0), y = 16.45 + r() * 0.8, c = L.bloom[i % L.bloom.length]; line(g, x, y, x + 0.02, y - 0.25, 0.018, L.grass[0]); for (let j = 0; j < 5; j++) { const a = j * TAU / 5; circ(g, x + 0.02 + Math.cos(a) * 0.04, y - 0.26 + Math.sin(a) * 0.04, 0.03, c); } circ(g, x + 0.02, y - 0.26, 0.02, '#ffd85a'); }
+  if (L.tw) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = L.tw; g.fillRect(x0, 16, x1 - x0, yb - 16); g.globalCompositeOperation = 'source-over'; }
+}
+
+/* ---------- the tower itself ---------- */
+// Pale elven stone, five balconies on carved braces, a copper spire with a crystal on top. It grows richer every five
+// tower levels: gold bands, then banners, lanterns and stained glass, a gilded roof and a glowing crystal, and at the
+// last glowing runes and a gilded railing. Painted once per look into a cropped canvas; the railings go into a second
+// one that is laid over the elves' feet.
+const TX0 = -1, TX1 = 4.9, TY0 = -2.3, TY1 = 15.5;
+const shL = y => lerp(0.62, 0.4, (y - 2.1) / 12.85), shR = y => lerp(2.56, 2.78, (y - 2.1) / 12.85); // the shaft narrows upwards
+function archPath(xl, xr, yt, yb, pt) { // a pointed elven arch, from its sill up to its point
+  const xc = (xl + xr) / 2, sh = (xr - xl) * 0.55, p = new Path2D();
+  p.moveTo(xl, yb); p.lineTo(xl, yt + sh); p.quadraticCurveTo(xl, yt, xc, yt - (pt || 0.12)); p.quadraticCurveTo(xr, yt, xr, yt + sh); p.lineTo(xr, yb); p.closePath();
+  return p;
+}
+function vine(g, x, y0, y1, seed, side, bloom) {
+  const r = mulberry32(seed);
+  g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y0);
+  const pts = [];
+  for (let y = y0; y > y1; y -= 0.12) { const xx = x + Math.sin(y * 2.3 + seed) * 0.12 * side + Math.sin(y * 5.1) * 0.03; g.lineTo(xx, y); pts.push([xx, y]); }
+  g.lineWidth = 0.03; g.strokeStyle = '#4a5a2a'; g.stroke();
+  pts.forEach(([px, py], i) => {
+    if (r() < 0.25) return;
+    const a = (i % 2 ? 1 : -1) * (0.6 + r() * 0.6) - Math.PI / 2, l = 0.08 + r() * 0.05;
+    g.save(); g.translate(px, py); g.rotate(a);
+    ell(g, l * 0.6, 0, l * 0.6, l * 0.32, r() > 0.4 ? '#3f8a3e' : '#2c6a32'); line(g, 0, 0, l, 0, 0.008, 'rgba(20,50,20,.5)');
+    g.restore();
+    if (bloom && r() < 0.12) circ(g, px + (r() - 0.5) * 0.1, py, 0.03, bloom);
+  });
+  g.lineCap = 'butt';
+}
+function paintTowerCv(cv, rail, tier, k) {
+  const Ld = LANDS[k], g = cv.getContext('2d'), { s, d } = WV, r = mulberry32(777), night = !!Ld.night;
+  for (const c of [cv, rail]) { c.width = Math.ceil((TX1 - TX0) * s * d); c.height = Math.ceil((TY1 - TY0) * s * d); const cg = c.getContext('2d'); cg.setTransform(s * d, 0, 0, s * d, -TX0 * s * d, -TY0 * s * d); }
+  const MORT = 'rgba(120,96,64,.38)', gold = '#e9c46a', gold2 = '#a8822e';
+  WV.wins = []; WV.lamps = []; WV.runes = [];
+  // roots of the old tree the tower grew from, and the rocks it stands on
+  for (const [ax, ay, bx, by, cx, cy, w] of [[0.7, 14.2, -0.2, 14.6, -0.9, 15.25, 0.26], [0.9, 14.5, 0.3, 15, -0.3, 15.35, 0.18], [2.5, 14.3, 2.95, 14.7, 3.1, 15.3, 0.2]]) {
+    g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(bx, by, cx, cy); g.lineWidth = w; g.strokeStyle = '#5a4634'; g.stroke(); g.lineWidth = w * 0.35; g.strokeStyle = 'rgba(200,170,130,.25)'; g.stroke(); g.lineCap = 'butt';
+  }
+  for (const [x, y, rr] of [[-0.45, 15.05, 0.34], [0.1, 15.12, 0.42], [2.95, 15.12, 0.3], [-0.85, 15.2, 0.22]]) { stone(g, x, y, rr, '#8a8472', x * 9); ell(g, x - rr * 0.2, y - rr * 0.5, rr * 0.6, rr * 0.16, 'rgba(90,150,70,.8)'); }
+  // the shaft: courses of pale stone, lit from the left
+  const top = 2.2, bot = 14.98, shaft = new Path2D();
+  shaft.moveTo(shL(top), top); shaft.lineTo(shR(top), top); shaft.lineTo(shR(bot), bot); shaft.lineTo(shL(bot), bot); shaft.closePath();
+  const sg = g.createLinearGradient(0.4, 0, 2.8, 0);
+  sg.addColorStop(0, '#f6eedc'); sg.addColorStop(0.3, '#e6dbc0'); sg.addColorStop(0.75, '#c4b494'); sg.addColorStop(1, '#9a8868');
+  g.fillStyle = sg; g.fill(shaft);
+  g.save(); g.clip(shaft);
+  for (let y = top, row = 0; y < bot; y += 0.38, row++) {
+    for (let x = 0.2 + (row % 2) * 0.3 - r() * 0.2; x < 3; x += 0.5 + r() * 0.35) {
+      const w = 0.5 + r() * 0.3, v = r();
+      if (v < 0.3) { g.fillStyle = v < 0.15 ? 'rgba(255,255,255,.08)' : 'rgba(60,40,20,.06)'; g.fillRect(x, y, w, 0.38); }
+      line(g, x, y, x, y + 0.38, 0.02, MORT);
+    }
+    line(g, 0, y, 3, y, 0.024, MORT); line(g, 0, y + 0.03, 3, y + 0.03, 0.018, 'rgba(255,255,255,.16)');
+  }
+  // slender pilasters at both edges, and dusk under each balcony
+  for (const [xa, col] of [[0, 'rgba(255,255,255,.16)'], [1, 'rgba(40,25,10,.18)']]) { g.beginPath(); g.moveTo(xa ? shR(top) - 0.16 : shL(top), top); g.lineTo(xa ? shR(top) : shL(top) + 0.16, top); g.lineTo(xa ? shR(bot) : shL(bot) + 0.16, bot); g.lineTo(xa ? shR(bot) - 0.16 : shL(bot), bot); g.closePath(); g.fillStyle = col; g.fill(); }
+  const ao = g.createLinearGradient(0, 13.6, 0, bot); ao.addColorStop(0, 'rgba(30,20,10,0)'); ao.addColorStop(1, 'rgba(30,20,10,.3)'); g.fillStyle = ao; g.fillRect(0, 13.6, 3, 1.4);
+  g.restore();
+  line(g, shL(top), top, shL(bot), bot, 0.03, 'rgba(255,255,255,.45)'); line(g, shR(top), top, shR(bot), bot, 0.035, 'rgba(50,34,18,.5)');
+  // a tall arched window behind every balcony, and a string course at every floor
+  T_FLOORS.forEach((F, f) => {
+    const yt = Math.max(F - 1.75, top + 0.5), yb = F - 0.42, xl = 1.12, xr = 1.88, xc = 1.5;
+    const outer = archPath(xl - 0.1, xr + 0.1, yt - 0.08, yb + 0.02, 0.18), inner = archPath(xl, xr, yt, yb, 0.14);
+    g.fillStyle = '#efe6d0'; g.fill(outer); g.lineWidth = 0.025; g.strokeStyle = 'rgba(90,70,40,.5)'; g.stroke(outer);
+    const wg = g.createLinearGradient(0, yt, 0, yb);
+    if (night) { wg.addColorStop(0, '#ffe7a0'); wg.addColorStop(1, '#e08a3a'); } else { wg.addColorStop(0, '#5a6a7a'); wg.addColorStop(0.6, '#3a4250'); wg.addColorStop(1, '#6a5a48'); }
+    g.fillStyle = wg; g.fill(inner);
+    g.save(); g.clip(inner);
+    if (tier >= 3) { // stained glass: the Tree in green and gold on blue
+      const panes = ['rgba(60,140,200,.75)', 'rgba(70,170,90,.75)', 'rgba(240,200,90,.8)', 'rgba(200,70,90,.7)'];
+      for (let y = yt - 0.2; y < yb; y += 0.2) for (let x = xl; x < xr; x += 0.19) { g.fillStyle = panes[Math.floor(r() * 4)]; g.fillRect(x, y, 0.19, 0.2); }
+      for (let y = yt - 0.2; y < yb; y += 0.2) line(g, xl, y, xr, y, 0.018, 'rgba(40,30,30,.8)');
+      for (let x = xl; x < xr; x += 0.19) line(g, x, yt - 0.3, x, yb, 0.018, 'rgba(40,30,30,.8)');
+      circ(g, xc, yt + 0.35, 0.14, 'rgba(255,230,150,.9)'); line(g, xc, yt + 0.45, xc, yb - 0.1, 0.04, 'rgba(120,80,40,.9)');
+    } else {
+      ell(g, xc - 0.12, yt + 0.4, 0.08, 0.3, 'rgba(255,255,255,.12)');
+      if (!night) for (let y = yt + 0.6; y < yb; y += 0.45) line(g, xl, y, xr, y, 0.012, 'rgba(255,255,255,.12)');
+    }
+    g.restore();
+    line(g, xc, yt - 0.1, xc, yb, 0.05, '#e8dec6'); line(g, xl, yb - (yb - yt) * 0.45, xr, yb - (yb - yt) * 0.45, 0.04, '#e8dec6');
+    g.fillStyle = '#e6dcc4'; g.fillRect(xl - 0.16, yb, xr - xl + 0.32, 0.09); g.fillStyle = 'rgba(60,40,20,.3)'; g.fillRect(xl - 0.14, yb + 0.09, xr - xl + 0.28, 0.04);
+    WV.wins.push([xc, (yt + yb) / 2, (yb - yt) / 2]);
+    // the string course
+    const a = shL(F) - 0.07, b = shR(F) + 0.02;
+    g.fillStyle = '#ece3cc'; g.fillRect(a, F + 0.02, b - a, 0.22); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(a, F + 0.02, b - a, 0.04);
+    for (let x = a + 0.05; x < b - 0.05; x += 0.13) { g.fillStyle = 'rgba(80,60,40,.35)'; g.fillRect(x, F + 0.24, 0.07, 0.06); }
+    g.fillStyle = 'rgba(40,25,10,.22)'; g.fillRect(a, F + 0.3, b - a, 0.08);
+    if (tier >= 1) { line(g, a, F + 0.13, b, F + 0.13, 0.045, gold); line(g, a, F + 0.115, b, F + 0.115, 0.012, '#fff0b0'); }
+  });
+  // balconies: a slab on carved braces, with a banner and a lantern as the tower grows
+  T_FLOORS.forEach(F => {
+    const a = shR(F) - 0.04;
+    for (const [y0, x1, w] of [[F + 0.95, T_EDGE - 0.18, 0.13], [F + 0.62, 3.5, 0.09]]) {
+      g.lineCap = 'round'; g.beginPath(); g.moveTo(shR(y0) - 0.02, y0); g.quadraticCurveTo(shR(y0) + 0.25, F + 0.32, x1, F + 0.28);
+      g.lineWidth = w; g.strokeStyle = '#cbbd9e'; g.stroke(); g.lineWidth = w * 0.35; g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke(); g.lineCap = 'butt';
+      circ(g, shR(y0) + 0.02, y0, w * 0.6, '#d8cbb0'); circ(g, shR(y0) + 0.02, y0, w * 0.3, '#a8987a');
+    }
+    const sl = g.createLinearGradient(0, F - 0.02, 0, F + 0.26); sl.addColorStop(0, '#fbf5e6'); sl.addColorStop(0.3, '#e2d6bc'); sl.addColorStop(1, '#aa9a7c');
+    g.fillStyle = sl; g.fillRect(a, F - 0.02, T_EDGE - a, 0.28);
+    for (let x = a + 0.05; x < T_EDGE - 0.05; x += 0.14) { g.fillStyle = '#c8bb9e'; g.fillRect(x, F + 0.26, 0.08, 0.06); }
+    poly(g, [T_EDGE, F - 0.02, T_EDGE + 0.05, F + 0.06, T_EDGE + 0.05, F + 0.22, T_EDGE, F + 0.26], '#d0c2a4');
+    if (tier >= 1) line(g, a, F + 0.1, T_EDGE, F + 0.1, 0.03, gold);
+    if (tier >= 2) { // a banner of the Tree hangs under the balcony
+      const bx = 3.62, by = F + 0.32;
+      poly(g, [bx - 0.19, by, bx + 0.19, by, bx + 0.19, by + 0.72, bx, by + 0.6, bx - 0.19, by + 0.72], '#246a4a');
+      poly(g, [bx - 0.19, by, bx - 0.1, by, bx - 0.1, by + 0.66, bx - 0.19, by + 0.72], 'rgba(255,255,255,.12)');
+      g.lineWidth = 0.025; g.strokeStyle = gold; g.beginPath(); g.moveTo(bx - 0.15, by + 0.04); g.lineTo(bx - 0.15, by + 0.64); g.lineTo(bx, by + 0.54); g.lineTo(bx + 0.15, by + 0.64); g.lineTo(bx + 0.15, by + 0.04); g.stroke();
+      line(g, bx, by + 0.42, bx, by + 0.22, 0.03, gold); circ(g, bx, by + 0.18, 0.07, gold); circ(g, bx - 0.07, by + 0.24, 0.045, gold); circ(g, bx + 0.07, by + 0.24, 0.045, gold);
+      line(g, bx - 0.22, by, bx + 0.22, by, 0.04, '#6a4a2a');
+    }
+    if (tier >= 3) { // a lantern on a chain at the balcony's end
+      const lx = 4.18, ly = F + 0.3;
+      line(g, lx, ly, lx, ly + 0.16, 0.015, '#3a3a40');
+      poly(g, [lx - 0.06, ly + 0.16, lx + 0.06, ly + 0.16, lx + 0.09, ly + 0.24, lx + 0.06, ly + 0.42, lx - 0.06, ly + 0.42, lx - 0.09, ly + 0.24], '#3a3440');
+      poly(g, [lx - 0.045, ly + 0.2, lx + 0.045, ly + 0.2, lx + 0.06, ly + 0.26, lx + 0.045, ly + 0.38, lx - 0.045, ly + 0.38, lx - 0.06, ly + 0.26], '#ffe6a0');
+      poly(g, [lx - 0.07, ly + 0.16, lx, ly + 0.08, lx + 0.07, ly + 0.16], gold);
+      WV.lamps.push([lx, ly + 0.29, 0.5]);
+    }
+  });
+  // the gatehouse wall in front of the tower's foot, with a portcullis
+  const bw = new Path2D(); bw.moveTo(2.7, 13.62); bw.lineTo(3.82, 13.62); bw.lineTo(3.92, bot); bw.lineTo(2.7, bot); bw.closePath();
+  const bg2 = g.createLinearGradient(2.7, 0, 3.92, 0); bg2.addColorStop(0, '#d8ccb0'); bg2.addColorStop(1, '#a8967a');
+  g.fillStyle = bg2; g.fill(bw);
+  g.save(); g.clip(bw);
+  for (let y = 13.62, row = 0; y < bot; y += 0.3, row++) { line(g, 2.6, y, 4, y, 0.02, MORT); for (let x = 2.7 + (row % 2) * 0.22; x < 4; x += 0.44) line(g, x, y, x, y + 0.3, 0.02, MORT); }
+  g.restore();
+  for (const mx of [2.78, 3.14, 3.5]) { poly(g, [mx, 13.64, mx, 13.36, mx + 0.13, 13.3, mx + 0.26, 13.36, mx + 0.26, 13.64], '#ddd2b8'); line(g, mx, 13.36, mx + 0.13, 13.3, 0.02, 'rgba(255,255,255,.5)'); }
+  g.fillStyle = '#efe6d0'; g.fillRect(2.68, 13.6, 1.18, 0.08);
+  const gate = archPath(3.02, 3.62, 14.12, bot, 0.14);
+  g.fillStyle = '#efe6d0'; g.fill(archPath(2.95, 3.69, 14.04, bot, 0.18));
+  g.fillStyle = night ? '#3a2410' : '#1c140c'; g.fill(gate);
+  g.save(); g.clip(gate);
+  if (night) glow(g, 3.32, 14.7, 0.5, 'rgba(255,190,90,.5)');
+  for (let x = 3.06; x < 3.62; x += 0.1) line(g, x, 13.9, x, bot, 0.025, '#6a5a44');
+  for (let y = 14.2; y < bot; y += 0.16) line(g, 3, y, 3.65, y, 0.02, '#6a5a44');
+  g.restore();
+  WV.lamps.push([3.88, 13.95, 0.6]);
+  line(g, 3.86, 14.15, 3.95, 13.98, 0.03, '#3a3a40'); poly(g, [3.91, 13.98, 3.99, 13.98, 3.98, 14.06, 3.92, 14.06], '#6a4a2a');
+  // the door at the tower's foot, with steps
+  g.fillStyle = '#e8dec6'; g.fill(archPath(1.0, 2.0, 13.42, bot, 0.2));
+  const door = archPath(1.12, 1.88, 13.55, bot, 0.16);
+  g.fillStyle = '#6a4426'; g.fill(door);
+  g.save(); g.clip(door);
+  for (let x = 1.12; x < 1.9; x += 0.13) line(g, x, 13.3, x, bot, 0.015, 'rgba(30,15,5,.55)');
+  for (const y of [13.95, 14.6]) line(g, 1.1, y, 1.9, y, 0.04, '#3a3a40');
+  g.restore();
+  line(g, 1.5, 13.4, 1.5, bot, 0.025, 'rgba(30,15,5,.7)');
+  circ(g, 1.5, 14.3, 0.1, gold); circ(g, 1.5, 14.3, 0.05, '#2a6a4a');
+  for (const dx of [-0.07, 0.07]) circ(g, 1.5 + dx, 14.5, 0.025, gold);
+  g.fillStyle = '#d8ccb0'; g.fillRect(0.92, bot - 0.02, 1.16, 0.12); g.fillStyle = '#c4b698'; g.fillRect(0.82, bot + 0.1, 1.36, 0.12);
+  g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(0.92, bot - 0.02, 1.16, 0.025);
+  WV.lamps.push([0.86, 13.7, 0.45], [2.14, 13.7, 0.45]);
+  for (const lx of [0.86, 2.14]) { poly(g, [lx - 0.05, 13.62, lx + 0.05, 13.62, lx + 0.04, 13.8, lx - 0.04, 13.8], '#ffe6a0'); poly(g, [lx - 0.07, 13.62, lx, 13.54, lx + 0.07, 13.62], gold); line(g, lx - 0.04, 13.8, lx + 0.04, 13.8, 0.025, gold); }
+  // ivy on the walls
+  vine(g, 0.55, 14.9, 7.2, 3, 1, '#f4a8c8'); vine(g, 0.75, 14.9, 10.6, 9, -1, '#fff3a6'); vine(g, 2.6, 14.6, 11.4, 5, -1, '#f4a8c8'); vine(g, 2.45, 8.2, 6.4, 7, 1, null);
+  // the roof: a cornice, a copper spire scaled like a pine cone, a round window and the finial
+  const cl = shL(top) - 0.22, cr = shR(top) + 0.22, E = 2.06, A = -0.25, H = E - A;
+  g.fillStyle = '#efe6d0'; g.fillRect(cl, E - 0.04, cr - cl, 0.24); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(cl, E - 0.04, cr - cl, 0.04);
+  for (let x = cl + 0.06; x < cr - 0.06; x += 0.14) { g.fillStyle = '#c8bb9e'; g.fillRect(x, E + 0.2, 0.08, 0.08); }
+  if (tier >= 1) line(g, cl, E + 0.09, cr, E + 0.09, 0.04, gold);
+  const roof = new Path2D();
+  roof.moveTo(0.06, E - 0.16); roof.quadraticCurveTo(0.16, E, 0.32, E); roof.quadraticCurveTo(1.2, E - H * 0.164, 1.6, A);
+  roof.quadraticCurveTo(2.0, E - H * 0.164, 2.88, E); roof.quadraticCurveTo(3.04, E, 3.14, E - 0.16); roof.lineTo(3.0, E + 0.06); roof.lineTo(0.2, E + 0.06); roof.closePath();
+  const rg = g.createLinearGradient(0.2, 0, 3, 0); rg.addColorStop(0, '#78c4b0'); rg.addColorStop(0.45, '#4a9a88'); rg.addColorStop(1, '#245a50');
+  g.fillStyle = rg; g.fill(roof);
+  g.save(); g.clip(roof);
+  for (let y = A - 0.05, row = 0; y < E + 0.1; y += 0.16, row++) for (let x = (row % 2) * 0.1; x < 3.2; x += 0.2) { g.beginPath(); g.arc(x, y, 0.1, 0.1, Math.PI - 0.1); g.lineWidth = 0.02; g.strokeStyle = 'rgba(15,45,40,.45)'; g.stroke(); g.beginPath(); g.arc(x, y - 0.02, 0.08, 0.6, Math.PI - 0.6); g.lineWidth = 0.012; g.strokeStyle = 'rgba(220,255,240,.25)'; g.stroke(); }
+  for (const [ex, cx] of [[0.75, 1.3], [1.6, 1.6], [2.45, 1.9]]) { g.beginPath(); g.moveTo(1.6, A + 0.05); g.quadraticCurveTo(cx, E - H * 0.41, ex, E + 0.04); g.lineWidth = 0.045; g.strokeStyle = tier >= 4 ? gold : '#2e6a5e'; g.stroke(); }
+  g.restore();
+  g.lineWidth = 0.06; g.strokeStyle = tier >= 4 ? gold : '#d8ccb0'; g.beginPath(); g.moveTo(0.06, E - 0.16); g.quadraticCurveTo(0.16, E, 0.32, E); g.lineTo(2.88, E); g.quadraticCurveTo(3.04, E, 3.14, E - 0.16); g.stroke();
+  g.fillStyle = '#efe6d0'; g.fill(archPath(1.38, 1.82, E - 0.98, E - 0.42, 0.1)); g.fillStyle = night ? '#ffd890' : '#3a4250'; g.fill(archPath(1.45, 1.75, E - 0.88, E - 0.46, 0.08));
+  WV.wins.push([1.6, E - 0.68, 0.26]);
+  circ(g, 1.6, A - 0.05, 0.1, gold); circ(g, 1.57, A - 0.08, 0.04, '#fff2c0');
+  if (tier >= 4) { poly(g, [1.6, A - 0.9, 1.7, A - 0.4, 1.6, A - 0.13, 1.5, A - 0.4], '#bff0ff'); poly(g, [1.6, A - 0.9, 1.6, A - 0.13, 1.5, A - 0.4], '#7ad0f0'); WV.crystal = [1.6, A - 0.47]; }
+  else { poly(g, [1.6, A - 0.75, 1.64, A - 0.13, 1.56, A - 0.13], '#d8dde2'); WV.crystal = null; }
+  // the flagpole on the eave; the flag itself waves live
+  line(g, 3.04, E - 0.14, 3.04, 0.26, 0.045, '#6a4a2a'); circ(g, 3.04, 0.22, 0.05, gold);
+  // runes along the shaft at the tower's last look
+  if (tier >= 5) for (const [x, y] of [[0.95, 12.2], [2.1, 11.1], [0.9, 9.6], [2.15, 7.4], [0.95, 5.1], [2.1, 3.6], [1.0, 2.8]]) {
+    WV.runes.push([x, y]);
+    g.lineCap = 'round'; g.lineWidth = 0.035; g.strokeStyle = '#8ff0ff';
+    g.beginPath(); g.moveTo(x, y - 0.14); g.lineTo(x, y + 0.14); g.moveTo(x, y - 0.05); g.lineTo(x + 0.09, y - 0.13); g.moveTo(x, y + 0.03); g.lineTo(x - 0.08, y - 0.05); g.stroke(); g.lineCap = 'butt';
+  }
+  if (Ld.tw) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = Ld.tw; g.fillRect(TX0, TY0, TX1 - TX0, TY1 - TY0); g.globalCompositeOperation = 'source-over'; }
+  // the railings, on their own layer in front of the elves
+  const rg2 = rail.getContext('2d');
+  T_FLOORS.forEach(F => {
+    const a = shR(F) + 0.02, b = T_EDGE - 0.03, rt = F - 0.42, c1 = tier >= 5 ? gold : '#efe6d2', c2 = tier >= 5 ? gold2 : '#b4a688';
+    for (let x = a + 0.13; x < b - 0.06; x += 0.17) {
+      rg2.fillStyle = c2; rg2.fillRect(x - 0.022, rt + 0.04, 0.044, 0.36);
+      ell(rg2, x, rt + 0.24, 0.042, 0.075, c1); ell(rg2, x - 0.012, rt + 0.22, 0.015, 0.04, 'rgba(255,255,255,.45)');
+    }
+    for (const px of [a + 0.02, b - 0.03]) { rg2.fillStyle = c1; rg2.fillRect(px - 0.05, rt - 0.04, 0.1, 0.44); rg2.fillStyle = 'rgba(60,40,20,.25)'; rg2.fillRect(px + 0.02, rt - 0.04, 0.03, 0.44); circ(rg2, px, rt - 0.08, 0.055, tier >= 2 ? gold : c1); }
+    rg2.fillStyle = c1; rg2.fillRect(a, rt - 0.02, b - a, 0.08); rg2.fillStyle = 'rgba(255,255,255,.4)'; rg2.fillRect(a, rt - 0.02, b - a, 0.025);
+    rg2.fillStyle = c2; rg2.fillRect(a, F - 0.05, b - a, 0.05);
+    if (Ld.tw) { rg2.globalCompositeOperation = 'source-atop'; rg2.fillStyle = Ld.tw; rg2.fillRect(TX0, F - 0.6, TX1 - TX0, 0.7); rg2.globalCompositeOperation = 'source-over'; }
+  });
+  // where the tower cracks as it is battered: up the shaft and across the gatehouse
+  const cr2 = mulberry32(4242);
+  WV.cracks = [[2.4, 14.4], [0.7, 12.4], [2.2, 9.7], [0.9, 7.5], [3.5, 13.8], [2.1, 5.2]].map(([x, y]) => {
+    const pts = [[x, y]]; let a = -Math.PI / 2 + (cr2() - 0.5) * 1.4;
+    for (let i = 0; i < 6; i++) { a += (cr2() - 0.5) * 1.1; x += Math.cos(a) * 0.22; y += Math.sin(a) * 0.22; pts.push([x, y]); }
+    return pts;
+  });
+}
+
+/* ---------- what moves: the rift, the air, the lights on the tower ---------- */
+function drawRift(g, t) {
+  const L = WL, x = T_RIFT, cy = 14.3, live = L.phase === 'fight' && L.queue.length > 0, kick = WV.riftKick || 0;
+  const hot = (live ? 1 : 0.45) + kick;
+  glow(g, x, 15.6, 2.4 + kick, `rgba(255,70,20,${0.18 + 0.1 * hot})`);
+  glow(g, x, cy, 1.9 + kick, `rgba(255,90,30,${0.2 + 0.14 * hot})`);
+  if (!WV.riftL) { WV.riftL = jagged(x, 12.5, x, 16.05, 16, 0.2, 71); WV.riftR = jagged(x, 12.5, x, 16.05, 16, 0.2, 93); }
+  const wob = 1 + 0.04 * Math.sin(t * 2.3) + kick * 0.25, wide = k => Math.sin(Math.PI * clamp((WV.riftL[k + 1] - 12.5) / 3.55, 0, 1)) * 0.62 * wob;
+  const P = new Path2D(), lp = [], rp = [];
+  for (let i = 0; i < WV.riftL.length; i += 2) { lp.push(WV.riftL[i] - wide(i), WV.riftL[i + 1]); }
+  for (let i = WV.riftR.length - 2; i >= 0; i -= 2) { rp.push(WV.riftR[i] + wide(i), WV.riftR[i + 1]); }
+  P.moveTo(lp[0], lp[1]); for (let i = 2; i < lp.length; i += 2) P.lineTo(lp[i], lp[i + 1]); for (let i = 0; i < rp.length; i += 2) P.lineTo(rp[i], rp[i + 1]); P.closePath();
+  const rg = g.createRadialGradient(x, cy, 0.05, x, cy, 1.9);
+  rg.addColorStop(0, '#fff0c8'); rg.addColorStop(0.12, '#ff9a3a'); rg.addColorStop(0.35, '#7a1018'); rg.addColorStop(0.75, '#2a0410'); rg.addColorStop(1, '#ff6a2a');
+  g.fillStyle = rg; g.fill(P);
+  g.save(); g.clip(P);
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(x, cy, 0.5 - i * 0.07, 1.5 - i * 0.22, 0, t * (1.3 + i * 0.3) + i, t * (1.3 + i * 0.3) + i + 3.6); g.lineWidth = 0.05; g.strokeStyle = `rgba(${i % 2 ? '255,150,60' : '255,60,40'},.6)`; g.stroke(); }
+  g.restore();
+  const lc = [], rc = [];
+  for (let i = 0; i < lp.length; i++) lc.push(lp[i]);
+  for (let i = rp.length - 2; i >= 0; i -= 2) rc.push(rp[i], rp[i + 1]);
+  riftCrack(g, lc, 0.045, t); riftCrack(g, rc, 0.045, t);
+  if (kick > 0) WV.riftKick = Math.max(0, kick - 0.016);
+}
+// the weather of each land, and embers that rise from the rift in every land
+function weatherPart(kind, x0, x1, y0, fresh) {
+  const p = { x: rand(x0, x1), y: fresh ? rand(y0, 16) : y0 - 0.3, ph: rand(0, TAU), s: rand(0.6, 1.2), a: 0, life: rand(5, 12) };
+  if (kind === 'snow' || kind === 'petals' || kind === 'leaves') { p.vx = rand(-0.3, 0.1) + (kind === 'leaves' ? -0.25 : 0); p.vy = rand(0.4, 0.9) * (kind === 'snow' ? 1 : 0.7); p.c = Math.floor(rand(0, 3)); }
+  else if (kind === 'embers' || kind === 'void') { p.y = fresh ? rand(y0, 16.4) : 16.6; p.vx = rand(-0.15, 0.15); p.vy = -rand(0.3, 0.8); }
+  else if (kind === 'gulls') { p.y = rand(y0 + 1, 9); p.x = fresh ? rand(x0, x1) : x0 - 0.5; p.vx = rand(0.6, 1.1); p.vy = 0; p.life = 99; }
+  else { p.y = rand(Math.max(y0, 4), 16); p.vx = rand(-0.2, 0.2); p.vy = rand(-0.15, 0.1); }
+  return p;
+}
+function drawWeather(g, t, dt, Ld) {
+  const { x0, x1, y0 } = WV, kind = Ld.weather, P = WV.parts, n = kind === 'gulls' ? 4 : [10, 22, 34][QL] * (kind === 'snow' ? 2 : 1);
+  if (WV.partsKind !== kind) { P.length = 0; WV.partsKind = kind; }
+  while (P.length < n) P.push(weatherPart(kind, x0, x1, y0, true));
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i];
+    p.ph += dt; p.a = Math.min(1, p.a + dt);
+    p.x += (p.vx + (kind === 'snow' || kind === 'petals' || kind === 'leaves' ? Math.sin(p.ph * 1.7) * 0.25 : 0)) * dt; p.y += p.vy * dt;
+    if (kind === 'fireflies' || kind === 'motes' || kind === 'wisps' || kind === 'sparkles') { p.vx += (Math.random() - 0.5) * dt * 0.6; p.vy += (Math.random() - 0.5) * dt * 0.6; p.vx = clamp(p.vx, -0.3, 0.3); p.vy = clamp(p.vy, -0.25, 0.25); p.life -= dt; }
+    if (p.y > 16.8 || p.y < y0 - 1 || p.x < x0 - 1.5 || p.x > x1 + 1.5 || p.life <= 0) { P[i] = weatherPart(kind, x0, x1, y0, kind !== 'snow' && kind !== 'petals' && kind !== 'leaves'); continue; }
+    const a = p.a * (p.life < 1 ? p.life : 1);
+    if (kind === 'snow') circ(g, p.x, p.y, 0.03 * p.s, `rgba(255,255,255,${0.85 * a})`);
+    else if (kind === 'petals' || kind === 'leaves') {
+      g.save(); g.translate(p.x, p.y); g.rotate(p.ph * 2.2); g.scale(1, Math.sin(p.ph * 3)); g.globalAlpha = a;
+      const c = kind === 'petals' ? ['#ffd0e4', '#ffffff', '#ffb0d0'][p.c] : ['#e8862a', '#c8481e', '#f0b43a'][p.c];
+      if (kind === 'leaves') { g.beginPath(); g.moveTo(-0.09 * p.s, 0); g.quadraticCurveTo(0, -0.06 * p.s, 0.09 * p.s, 0); g.quadraticCurveTo(0, 0.06 * p.s, -0.09 * p.s, 0); g.fillStyle = c; g.fill(); }
+      else ell(g, 0, 0, 0.05 * p.s, 0.03 * p.s, c);
+      g.restore(); g.globalAlpha = 1;
+    } else if (kind === 'fireflies') { const b = 0.5 + 0.5 * Math.sin(p.ph * 3 + i); glow(g, p.x, p.y, 0.22, `rgba(220,255,140,${0.5 * b * a})`); circ(g, p.x, p.y, 0.025, `rgba(250,255,200,${b * a})`); }
+    else if (kind === 'motes') {
+      if (i < 2) { const f = Math.abs(Math.sin(p.ph * 12)); g.globalAlpha = a; poly(g, [p.x, p.y, p.x - 0.09, p.y - 0.08 * f, p.x - 0.07, p.y + 0.03], i ? '#ffd86a' : '#9ad0ff'); poly(g, [p.x, p.y, p.x + 0.09, p.y - 0.08 * f, p.x + 0.07, p.y + 0.03], i ? '#ffe89a' : '#c0e4ff'); g.globalAlpha = 1; }
+      else circ(g, p.x, p.y, 0.022, `rgba(255,250,210,${0.6 * a})`);
+    } else if (kind === 'wisps') { if (p.y < 11) p.vy = Math.abs(p.vy); glow(g, p.x, p.y, 0.3, `rgba(140,255,200,${0.35 * a})`); circ(g, p.x, p.y, 0.035, `rgba(220,255,235,${0.9 * a})`); }
+    else if (kind === 'sparkles') { const b = Math.max(0, Math.sin(p.ph * 2 + i)); if (b > 0.1) { const r2 = 0.09 * b; g.globalAlpha = a * b; poly(g, [p.x, p.y - r2, p.x + r2 * 0.25, p.y, p.x, p.y + r2, p.x - r2 * 0.25, p.y], '#e8d8ff'); poly(g, [p.x - r2, p.y, p.x, p.y - r2 * 0.25, p.x + r2, p.y, p.x, p.y + r2 * 0.25], '#e8d8ff'); g.globalAlpha = 1; } }
+    else if (kind === 'embers') { const b = 0.6 + 0.4 * Math.sin(p.ph * 9 + i); circ(g, p.x, p.y, 0.028 * p.s, i % 3 ? `rgba(255,150,50,${b * a})` : `rgba(90,80,80,${0.6 * a})`); }
+    else if (kind === 'void') { glow(g, p.x, p.y, 0.16, `rgba(190,90,255,${0.4 * a})`); circ(g, p.x, p.y, 0.022, `rgba(240,200,255,${a})`); }
+    else if (kind === 'gulls') { const f = Math.sin(p.ph * 7) * 0.08; g.lineWidth = 0.035; g.strokeStyle = 'rgba(60,70,80,.8)'; g.beginPath(); g.moveTo(p.x - 0.2, p.y - f); g.quadraticCurveTo(p.x - 0.08, p.y - 0.1, p.x, p.y); g.quadraticCurveTo(p.x + 0.08, p.y - 0.1, p.x + 0.2, p.y - f); g.stroke(); }
+  }
+  // rare events in the sky: a falling star over the snow, lightning in the void
+  if ((kind === 'snow' || kind === 'void') && QL > 0) {
+    const ev = WV.skyEv;
+    if (!ev && Math.random() < dt * (kind === 'snow' ? 0.15 : 0.12)) WV.skyEv = { t: 0, x: rand(x0 + 1, x1 - 1), y: rand(y0 + 0.5, 4), seed: Math.random() * 9 };
+    else if (ev) {
+      ev.t += dt;
+      if (kind === 'snow') { const k = ev.t / 0.8, hx = ev.x - k * 2.5, hy = ev.y + k * 1.2; line(g, hx, hy, hx + 0.8, hy - 0.38, 0.03, `rgba(255,255,255,${0.7 * (1 - k)})`); circ(g, hx, hy, 0.04, `rgba(255,255,255,${1 - k})`); if (k >= 1) WV.skyEv = null; }
+      else { const k = ev.t / 0.35; if (k < 1) { const pts = [[ev.x, WV.y0]]; for (let j = 1; j <= 5; j++) pts.push([ev.x + Math.sin(ev.seed + j * 2.1) * 0.5, WV.y0 + j * (ev.y + 3 - WV.y0) / 5]); drawFx(g, { k: 'zap', pts, seed: ev.seed, t: ev.t, life: 0.35 }); } if (ev.t > 0.35) WV.skyEv = null; }
+    }
+  }
+}
+function drawRiftEmbers(g, dt) {
+  const E = WV.embers || (WV.embers = []), n = [5, 9, 14][QL];
+  while (E.length < n) E.push({ x: T_RIFT + rand(-0.5, 0.5), y: rand(12.6, 15.8), vx: rand(-0.3, 0.1), vy: -rand(0.3, 0.9), t: rand(0, 1), life: rand(1.2, 2.4) });
+  for (let i = 0; i < E.length; i++) {
+    const p = E[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.t >= p.life) { E[i] = { x: T_RIFT + rand(-0.5, 0.5), y: rand(13, 15.8), vx: rand(-0.3, 0.1), vy: -rand(0.3, 0.9), t: 0, life: rand(1.2, 2.4) }; continue; }
+    const a = 1 - p.t / p.life;
+    circ(g, p.x, p.y, 0.03, `rgba(255,${120 + Math.floor(100 * a)},50,${a})`);
+  }
+}
+// lights, flag, cracks, smoke and fire on the tower
+function drawTowerLive(g, t, dt, Ld, tier) {
+  const L = WL, fr = L.hp / L.maxHp, night = Ld.night;
+  WV.wins.forEach(([x, y, h], i) => glow(g, x, y, h * 1.5, `rgba(255,200,110,${(night ? 0.36 : 0.14) + 0.05 * Math.sin(t * 2.6 + i * 1.7)})`));
+  WV.lamps.forEach(([x, y, r], i) => { const f = 0.85 + 0.15 * Math.sin(t * 11 + i * 3) * Math.sin(t * 7.3 + i); glow(g, x, y, r * 1.4 * f, `rgba(255,200,110,${(night ? 0.6 : 0.35) * f})`); circ(g, x, y, 0.035, '#fff4c8'); });
+  if (WV.crystal) { const [x, y] = WV.crystal, b = 0.75 + 0.25 * Math.sin(t * 2.2); glow(g, x, y, 1.2 * b, `rgba(140,230,255,${0.45 * b})`); }
+  WV.runes.forEach(([x, y], i) => glow(g, x, y, 0.32, `rgba(140,240,255,${0.3 + 0.2 * Math.sin(t * 2 + i)})`));
+  // the flag of Silvenor
+  const fx = 3.06, fy = 0.28, n = 9, FL = 1.05, H = 0.5, wv = u => Math.sin(t * 6 - u * 7) * 0.07 * u;
+  g.beginPath(); g.moveTo(fx, fy);
+  for (let i = 1; i <= n; i++) { const u = i / n; g.lineTo(fx + u * FL, fy + wv(u) + u * 0.04); }
+  for (let i = n; i >= 0; i--) { const u = i / n; g.lineTo(fx + u * FL - (i === n ? 0.12 : 0), fy + H + wv(u) - u * 0.05 + (i === n ? -H * 0.45 : 0)); }
+  g.closePath(); g.fillStyle = '#25704e'; g.fill(); g.lineWidth = 0.025; g.strokeStyle = '#e9c46a'; g.stroke();
+  const ex = fx + 0.42, ey = fy + 0.24 + wv(0.42);
+  circ(g, ex, ey, 0.1, '#e9c46a'); circ(g, ex, ey, 0.065, '#25704e'); line(g, ex, ey + 0.05, ex, ey - 0.04, 0.02, '#e9c46a'); circ(g, ex, ey - 0.05, 0.03, '#e9c46a');
+  // damage: cracks, then smoke, then fire
+  if (fr < 0.7) {
+    const nc = fr < 0.35 ? 6 : 3;
+    g.lineJoin = 'round';
+    for (let i = 0; i < nc; i++) { const c = WV.cracks[i]; g.beginPath(); g.moveTo(c[0][0], c[0][1]); for (const q of c) g.lineTo(q[0], q[1]); g.lineWidth = 0.06; g.strokeStyle = 'rgba(40,26,14,.75)'; g.stroke(); g.lineWidth = 0.02; g.strokeStyle = 'rgba(255,240,210,.35)'; g.stroke(); }
+    g.lineJoin = 'miter';
+  }
+  const SM = WV.smoke || (WV.smoke = []);
+  if (fr < 0.5 && L.phase === 'fight' && Math.random() < dt * (fr < 0.25 ? 9 : 4)) { const w = WV.wins[Math.floor(Math.random() * WV.wins.length)]; SM.push({ x: w[0] + rand(-0.3, 0.3), y: w[1], t: 0, life: rand(1.6, 2.6), r: rand(0.15, 0.25) }); }
+  for (const p of SM) { p.t += dt; p.y -= dt * 0.6; p.x += dt * 0.25; const k = p.t / p.life; circ(g, p.x, p.y, p.r * (1 + k * 2), `rgba(60,55,55,${0.35 * (1 - k)})`); }
+  if (SM.length) WV.smoke = SM.filter(p => p.t < p.life);
+  if (fr < 0.25) for (const [i, ox] of [[1, 0], [3, 0.2]]) {
+    const [x, y, h] = WV.wins[i], fl = Math.sin(t * 13 + i) * 0.05;
+    glow(g, x + ox, y, 0.8, 'rgba(255,120,30,.45)');
+    poly(g, [x + ox - 0.25, y + h * 0.6, x + ox - 0.1, y - 0.2 + fl, x + ox, y + 0.05, x + ox + 0.08, y - 0.35 - fl, x + ox + 0.25, y + h * 0.6], 'rgba(255,140,40,.9)');
+    poly(g, [x + ox - 0.12, y + h * 0.6, x + ox, y + fl, x + ox + 0.12, y + h * 0.6], 'rgba(255,230,140,.95)');
+  }
+  if (L.hurt > 0) glow(g, 3.4, 14.2, 1.4, `rgba(255,60,40,${L.hurt * 1.4})`);
+  if (L.heal > 0) for (const [x, y] of [[1.6, 13], [1.6, 9], [1.6, 5]]) glow(g, x, y, 1.4, `rgba(140,255,160,${L.heal * 0.4})`);
+}
+/* ---------- the whole picture, every frame ---------- */
+// chain lightning: a jagged bolt from hit to hit, with little forks, flickering as it fades
+function drawTZap(g, f) {
+  const a = 1 - f.t / f.life, fl = Math.floor(f.t * 40), r = mulberry32(Math.floor(f.seed * 1000) + fl), path = [], forks = [];
+  for (let i = 0; i < f.pts.length - 1; i++) {
+    const [x1, y1] = f.pts[i], [x2, y2] = f.pts[i + 1], len = Math.hypot(x2 - x1, y2 - y1) || 1, n = Math.max(3, Math.ceil(len / 0.32)), nx = (y1 - y2) / len, ny = (x2 - x1) / len;
+    for (let j = i ? 1 : 0; j <= n; j++) {
+      const q = j / n, o = j === 0 || j === n ? 0 : (r() - 0.5) * 0.36;
+      const px = x1 + (x2 - x1) * q + nx * o, py = y1 + (y2 - y1) * q + ny * o;
+      path.push(px, py);
+      if (j && j < n && r() < 0.22) forks.push([px, py, px + nx * (r() - 0.5) * 0.8 + (x2 - x1) / len * 0.3, py + ny * (r() - 0.5) * 0.8 + (y2 - y1) / len * 0.3]);
+    }
+  }
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const [w, col] of [[0.14, `rgba(140,110,255,${0.3 * a})`], [0.055, `rgba(200,180,255,${0.8 * a})`], [0.02, `rgba(255,255,255,${a})`]]) {
+    g.beginPath(); g.moveTo(path[0], path[1]); for (let i = 2; i < path.length; i += 2) g.lineTo(path[i], path[i + 1]);
+    for (const [ax, ay, bx, by] of forks) { g.moveTo(ax, ay); g.lineTo((ax + bx) / 2 + (r() - 0.5) * 0.15, (ay + by) / 2); g.lineTo(bx, by); }
+    g.lineWidth = w; g.strokeStyle = col; g.stroke();
+  }
+  g.lineJoin = 'miter'; g.lineCap = 'butt';
+  for (let i = 1; i < f.pts.length; i++) glow(g, f.pts[i][0], f.pts[i][1], 0.32, `rgba(190,170,255,${0.7 * a})`);
+}
+function drawShotT(g, p) {
+  const tr = p.tr || (p.tr = []);
+  tr.push(p.x, p.y); if (tr.length > 10) tr.splice(0, 2);
+  if (p.kind === 'chakram') {
+    glow(g, p.x, p.y, 0.32, 'rgba(150,240,255,.45)');
+    g.save(); g.translate(p.x, p.y); g.rotate(p.spin);
+    g.beginPath(); g.arc(0, 0, 0.13, 0, TAU); g.lineWidth = 0.045; g.strokeStyle = '#e6f4fa'; g.stroke();
+    for (let i = 0; i < 6; i++) { const a = i * TAU / 6; poly(g, [Math.cos(a) * 0.12, Math.sin(a) * 0.12, Math.cos(a + 0.5) * 0.2, Math.sin(a + 0.5) * 0.2, Math.cos(a + 0.45) * 0.12, Math.sin(a + 0.45) * 0.12], '#cfe8f2'); }
+    g.beginPath(); g.arc(0, 0, 0.07, 0, TAU); g.lineWidth = 0.02; g.strokeStyle = '#3aa0a0'; g.stroke();
+    g.restore();
+    return;
+  }
+  if (tr.length >= 4) { g.beginPath(); g.moveTo(tr[0], tr[1]); for (let i = 2; i < tr.length; i += 2) g.lineTo(tr[i], tr[i + 1]); g.lineWidth = p.kind === 'arrow' ? 0.025 : 0.07; g.strokeStyle = p.kind === 'orb' ? 'rgba(170,200,255,.35)' : p.kind === 'ice' ? 'rgba(200,240,255,.4)' : p.kind === 'bolt' ? 'rgba(255,240,210,.3)' : 'rgba(255,255,255,.18)'; g.stroke(); }
+  if (p.kind === 'orb') {
+    glow(g, p.x, p.y, 0.34, 'rgba(160,190,255,.7)');
+    circ(g, p.x, p.y, 0.1, '#eef4ff'); g.save(); g.beginPath(); g.arc(p.x, p.y, 0.1, 0, TAU); g.clip(); circ(g, p.x + 0.045, p.y - 0.03, 0.085, 'rgba(120,150,230,.7)'); g.restore();
+    return;
+  }
+  g.save(); g.translate(p.x, p.y); g.rotate(p.ang);
+  if (p.kind === 'arrow') {
+    line(g, -0.3, 0, 0.08, 0, 0.026, '#d8c49a'); poly(g, [0.17, 0, 0.06, -0.04, 0.06, 0.04], '#eef3f5');
+    poly(g, [-0.3, 0, -0.36, -0.05, -0.22, 0], '#7ad09a'); poly(g, [-0.3, 0, -0.36, 0.05, -0.22, 0], '#5ab07a');
+  } else if (p.kind === 'bolt') {
+    line(g, -0.36, 0, 0.1, 0, 0.045, '#5a4026'); poly(g, [0.22, 0, 0.08, -0.06, 0.08, 0.06], '#dfe6ec'); poly(g, [-0.36, 0, -0.42, -0.06, -0.26, 0], '#c84a3a'); poly(g, [-0.36, 0, -0.42, 0.06, -0.26, 0], '#a83a2a');
+  } else {
+    glow(g, 0, 0, 0.3, 'rgba(190,240,255,.55)');
+    poly(g, [0.2, 0, 0, -0.055, -0.16, 0, 0, 0.055], '#e6f6ff'); poly(g, [0.2, 0, 0, 0.055, -0.16, 0], '#8cc4ea'); line(g, -0.1, 0, 0.14, 0, 0.012, '#ffffff');
+  }
+  g.restore();
+}
+function drawTowerScene(t, dt) {
+  const g = wallCv.getContext('2d'), { d, s, ox, oy } = WV, L = WL, Ld = LANDS[L.k], k = d * s, tier = towerTier(WS.wall);
+  const sh = L.shake * 4, sx = sh ? rand(-sh, sh) : 0, sy = sh ? rand(-sh, sh) : 0;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(WV.bg, 0, 0);
+  if (Math.abs(WT.k - k * TD_SC) > k * 0.01) clearDemonSprites(); // demon sprites are drawn at the scale of the screen
+  WT.k = k * TD_SC; dsprBudget = 2;
+  const world = () => g.setTransform(k, 0, 0, k, d * (ox + sx), d * (oy + sy));
+  world();
+  drawWeather(g, t, dt, Ld);
+  drawRift(g, t);
+  drawRiftEmbers(g, dt);
+  // the tower, its lights and its elves, each floor's railing in front of that floor's elves
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const tx = Math.round(d * (ox + sx + TX0 * s)), ty = Math.round(d * (oy + sy + TY0 * s));
+  g.drawImage(WV.tw, tx, ty);
+  world();
+  drawTowerLive(g, t, dt, Ld, tier);
+  const next = L.phase === 'ready' ? freeSlot() : null;
+  for (let i = 0; i < WALL_SLOTS; i++) {
+    const s2 = WS.elves[i], x = slotX(i), y = slotY(i);
+    if (!s2) {
+      if (L.phase === 'ready') { const b = i === next ? 0.5 + 0.25 * Math.sin(t * 3) : 0.16; glow(g, x, y - 0.55, 0.55, `rgba(255,224,150,${b * 0.6})`); g.lineWidth = 0.035; g.strokeStyle = `rgba(255,236,180,${b})`; g.beginPath(); g.moveTo(x - 0.12, y - 0.6); g.lineTo(x + 0.12, y - 0.6); g.moveTo(x, y - 0.72); g.lineTo(x, y - 0.48); g.stroke(); }
+      continue;
+    }
+    const u = L.units[i], st = ELF_KINDS[s2.k];
+    if (WV.sel === i) { glow(g, x, y - 0.65, 0.9, 'rgba(255,230,150,.45)'); }
+    const out = s2.k === 'chakram' && L.shots.some(p => p.owner === i && p.kind === 'chakram');
+    drawTowerElf(g, s2.k, x, y, { aim: u.aim, shot: u.shot, act: u.act, ready: st.cd ? 1 - clamp(u.cd / elfStats(s2.k, s2.l, L.tb).cd, 0, 1) : 1, out, lvl: s2.l, heal: L.heal }, t + i * 0.77);
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(WV.tf, tx, ty);
+  world();
+  // the chosen elf's reach along the road
+  if (WV.sel >= 0 && WS.elves[WV.sel] && ELF_KINDS[WS.elves[WV.sel].k].range) {
+    const s2 = WS.elves[WV.sel], x = slotX(WV.sel), rr = elfStats(s2.k, s2.l, L.tb).range;
+    g.fillStyle = 'rgba(255,224,140,.13)'; g.fillRect(T_FOOT, 14.95, x + rr - T_FOOT, 1.4);
+    g.setLineDash([0.16, 0.1]); line(g, x + rr, slotY(WV.sel) - 0.6, x + rr, 16.35, 0.04, 'rgba(255,224,140,.75)'); g.setLineDash([]);
+  }
+  // demons: shadows of the fliers on the road, the walkers by depth, then the fliers
+  const walk = [], fly = [];
+  for (const e of L.demons) (e.flying ? fly : walk).push(e);
+  for (const e of fly) shadow(g, e.x, 15.7, 0.36 * (e.D.scale || 1), 0.1, 0.18);
+  walk.sort((a, b) => a.y - b.y);
+  for (const e of walk) breathe(g, e, DEMON_SC * TD_SC * (e.D.scale || 1), t, () => drawDemon(g, e, t, true));
+  for (const e of fly) breathe(g, e, DEMON_SC * TD_SC * (e.D.scale || 1), t, () => drawDemon(g, e, t, true));
+  warmDemonSprites();
+  for (const p of L.shots) drawShotT(g, p);
+  for (const f of L.fx) if (f.k === 'tzap') drawTZap(g, f); else drawFx(g, f);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(WV.fg, 0, Math.round(d * (oy + WV.fy * s)));
+  world();
+  for (const e of L.demons) if (e.hp < e.maxHp) hpBar(g, e.x, e.y - e.D.bar * DEMON_SC * TD_SC * (e.D.scale || 1), (e.D.barW || 0.4) * 1.1, e.hp / e.maxHp, e.D.boss ? '#ff7a2f' : '#e0475e');
+  // screen space: the elves' levels under their balconies and the coins that pop out of slain demons
+  g.setTransform(d, 0, 0, d, d * sx, d * sy);
+  const fs = Math.max(9, s * 0.3), bs = Math.max(8.5, s * 0.27);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  WS.elves.forEach((s2, i) => {
+    if (!s2) return;
+    const fs = bs, x = ox + slotX(i) * s, y = oy + (slotY(i) + 0.13) * s, w = fs * (s2.l > 9 ? 1.75 : 1.3);
+    g.fillStyle = WV.sel === i ? 'rgba(120,80,10,.92)' : 'rgba(12,24,18,.85)'; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - fs * 0.62, w, fs * 1.24, fs * 0.6) : g.rect(x - w / 2, y - fs * 0.62, w, fs * 1.24); g.fill();
+    g.lineWidth = 1; g.strokeStyle = 'rgba(233,196,106,.7)'; g.stroke();
+    g.font = `800 ${fs}px system-ui,sans-serif`; g.fillStyle = '#ffe48a'; g.fillText(String(s2.l), x, y + 0.5);
+  });
+  for (const tx2 of L.texts) {
+    const a = Math.min(1, 2.2 * (1 - tx2.t / tx2.life));
+    g.globalAlpha = a; g.font = `800 ${fs * 1.15}px system-ui,sans-serif`;
+    const x = ox + tx2.x * s, y = oy + tx2.y * s;
+    g.lineWidth = 3; g.strokeStyle = 'rgba(30,16,4,.8)'; g.strokeText(tx2.text, x, y);
+    g.fillStyle = tx2.col || '#ffd35a'; g.fillText(tx2.text, x, y);
+  }
+  g.globalAlpha = 1;
+}
+
+/* ---------- the tower's elves: seven kinds, each dressed and armed its own way ---------- */
+// Feet at (x, y), facing right, about 1 unit tall before ELF_SC. pose: aim (radians, down is positive), shot (just
+// fired), act (busy), ready (0…1 until the next shot), out (the chakram is flying), lvl, heal.
+const ELF_LOOKS = {
+  archer: { tunic: '#3a8a52', tunic2: '#2a6a3e', cloak: '#1f5a3a', lining: '#a8d08a', trim: '#e9c46a', legs: '#4a3a28', boots: '#5a3a22', hair: '#f2d480', hair2: '#d8b45a', skin: '#f6dcc0', eye: '#2f8a55', style: 'pony', head: 'hood' },
+  chakram: { tunic: '#2fa0a0', tunic2: '#1e7276', cloak: '#16484c', lining: '#e05a6a', trim: '#d8e8f0', legs: '#24344a', boots: '#34465a', hair: '#e8eef6', hair2: '#aab8cc', skin: '#f2d6bc', eye: '#2a9aa8', style: 'braid', head: 'band', sash: '#e05a6a' },
+  mage: { robe: '#2a4aa8', robe2: '#1a2e70', cloak: '#15215a', lining: '#e9c46a', trim: '#e9c46a', boots: '#2a2a44', hair: '#f0e0b0', hair2: '#d0b880', skin: '#f6dcc0', eye: '#4a6ae0', style: 'long', head: 'moonhood' },
+  xbow: { tunic: '#7a5a34', tunic2: '#5a4024', cloak: '#4a3420', lining: '#c84a3a', trim: '#e9c46a', legs: '#3a2e22', boots: '#2e241a', armor: '#c4ccd4', armor2: '#7a8490', hair: '#c4622a', hair2: '#8a3e18', skin: '#f0d2b4', eye: '#6a8a3a', style: 'short', head: 'helm' },
+  frost: { robe: '#dceef8', robe2: '#8ab8d8', cloak: '#6aa0c8', lining: '#ffffff', trim: '#8fdcff', boots: '#5a7a9a', hair: '#f6faff', hair2: '#c4d4e8', skin: '#f4e0d0', eye: '#58b8f0', style: 'long', head: 'icecrown', fur: '#ffffff' },
+  storm: { robe: '#4a2a8a', robe2: '#2a1858', cloak: '#1e1046', lining: '#ffd84a', trim: '#ffd84a', boots: '#24183a', hair: '#2e2840', hair2: '#4c3e70', skin: '#f2d6bc', eye: '#b48aff', style: 'wild', head: 'gem' },
+  priest: { robe: '#f6f0e0', robe2: '#d8c8a0', cloak: '#e8dcbe', lining: '#4aa060', trim: '#e9c46a', boots: '#a88a5a', hair: '#f8e0a0', hair2: '#e0c070', skin: '#f6dcc0', eye: '#4aa060', style: 'long', head: 'leaves', sash: '#4aa060' },
+};
+function limb(g, x1, y1, x2, y2, w, col) { g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = w; g.strokeStyle = col; g.stroke(); g.lineCap = 'butt'; }
+function arm(g, sx, sy, hx, hy, sleeve, skin, w = 0.05) { // a shoulder-to-hand arm with an elbow bent a little down
+  const mx = (sx + hx) / 2, my = (sy + hy) / 2 + 0.03;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(sx, sy); g.lineTo(mx, my); g.lineTo(hx, hy); g.lineWidth = w; g.strokeStyle = sleeve; g.stroke();
+  g.lineCap = 'butt'; g.lineJoin = 'miter';
+  circ(g, hx, hy, w * 0.52, skin);
+}
+function chakramRing(g, x, y, r, spin, glowA) {
+  if (glowA) glow(g, x, y, r * 2.2, `rgba(150,240,255,${glowA})`);
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.lineWidth = r * 0.32; g.strokeStyle = '#e6f4fa'; g.stroke();
+  for (let i = 0; i < 6; i++) { const a = spin + i * TAU / 6; poly(g, [x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(a + 0.5) * r * 1.5, y + Math.sin(a + 0.5) * r * 1.5, x + Math.cos(a + 0.45) * r, y + Math.sin(a + 0.45) * r], '#cfe8f2'); }
+  g.beginPath(); g.arc(x, y, r * 0.55, 0, TAU); g.lineWidth = r * 0.14; g.strokeStyle = '#2a8a90'; g.stroke();
+}
+function drawTowerElf(g, k, x, y, pose, t) {
+  const P = ELF_LOOKS[k], robe = !!P.robe, lv = pose.lvl || 1;
+  g.save(); g.translate(x, y); g.scale(ELF_SC, ELF_SC);
+  const br = Math.sin(t * 2.2) * 0.008, sway = Math.sin(t * 1.6) * 0.022, by = br;
+  const shot = pose.shot > 0, aim = pose.aim == null ? null : clamp(pose.aim, -0.7, 1.3);
+  // the stronger the elf, the brighter: a soft aura from level 10, a ring of motes from 25
+  if (lv >= 10) glow(g, 0, -0.5, 0.75, `rgba(${k === 'storm' ? '190,150,255' : k === 'frost' ? '170,230,255' : k === 'priest' ? '170,255,180' : '255,230,150'},${lv >= 25 ? 0.32 : 0.2})`);
+  if (lv >= 25) for (let i = 0; i < 4; i++) { const a = t * 1.3 + i * TAU / 4; circ(g, Math.cos(a) * 0.32, -0.45 + Math.sin(a) * 0.1, 0.018, 'rgba(255,240,190,.9)'); }
+  // the cloak flows behind
+  g.beginPath(); g.moveTo(0.05, -0.72 + by); g.quadraticCurveTo(-0.1, -0.73 + by, -0.14, -0.56 + by);
+  g.quadraticCurveTo(-0.2 + sway, -0.32, -0.25 + sway * 1.6, robe ? -0.04 : -0.1); g.lineTo(-0.08 + sway, robe ? -0.06 : -0.14); g.quadraticCurveTo(-0.02, -0.36, 0.02, -0.62 + by); g.closePath();
+  g.fillStyle = P.cloak; g.fill();
+  g.beginPath(); g.moveTo(-0.14, -0.56 + by); g.quadraticCurveTo(-0.2 + sway, -0.32, -0.25 + sway * 1.6, robe ? -0.04 : -0.1); g.lineTo(-0.21 + sway * 1.5, robe ? -0.05 : -0.11); g.quadraticCurveTo(-0.16 + sway, -0.32, -0.11, -0.56 + by); g.closePath(); g.fillStyle = P.lining; g.fill();
+  // the hair behind the head
+  const hx = 0.015, hy = -0.835 + by;
+  if (P.style === 'long') { g.beginPath(); g.moveTo(-0.08, hy - 0.04); g.quadraticCurveTo(-0.15 + sway * 0.5, hy + 0.2, -0.12 + sway, hy + 0.42); g.lineTo(-0.02 + sway, hy + 0.36); g.quadraticCurveTo(0.02, hy + 0.15, 0.06, hy + 0.02); g.closePath(); g.fillStyle = P.hair2; g.fill(); }
+  if (P.style === 'pony') { g.beginPath(); g.moveTo(-0.07, hy - 0.06); g.quadraticCurveTo(-0.2, hy - 0.02, -0.19 + sway * 1.3, hy + 0.26); g.quadraticCurveTo(-0.14 + sway, hy + 0.12, -0.05, hy + 0.0); g.closePath(); g.fillStyle = P.hair2; g.fill(); }
+  if (P.style === 'braid') for (let i = 0; i < 5; i++) ell(g, -0.09 + sway * (i / 5), hy + 0.04 + i * 0.07, 0.032, 0.04, i % 2 ? P.hair : P.hair2);
+  // the far arm (it holds nothing or draws the bow later)
+  if (robe) arm(g, -0.04, -0.66 + by, -0.06, -0.47 + by, P.robe2, P.skin);
+  // legs and boots, or the long robe
+  if (!robe) {
+    limb(g, -0.02, -0.42, -0.05, -0.08, 0.065, P.legs); limb(g, 0.04, -0.42, 0.08, -0.08, 0.07, P.legs);
+    for (const [bx, c] of [[-0.06, P.boots], [0.08, P.boots]]) { poly(g, [bx - 0.04, -0.17, bx + 0.035, -0.17, bx + 0.04, -0.03, bx + 0.1, -0.02, bx + 0.1, 0.005, bx - 0.045, 0.005], c); line(g, bx - 0.04, -0.16, bx + 0.035, -0.16, 0.02, P.trim); }
+  } else {
+    poly(g, [-0.03, -0.02, 0.06, -0.02, 0.12, 0.005, -0.04, 0.005], P.boots);
+    const fl = Math.sin(t * 1.6 + 1) * 0.012;
+    g.beginPath(); g.moveTo(-0.095, -0.47 + by); g.lineTo(0.1, -0.47 + by); g.quadraticCurveTo(0.14, -0.22, 0.18 + fl, -0.02); g.lineTo(-0.17 + fl, -0.02); g.quadraticCurveTo(-0.13, -0.22, -0.095, -0.47 + by); g.closePath();
+    const rg = g.createLinearGradient(-0.17, 0, 0.18, 0); rg.addColorStop(0, P.robe2); rg.addColorStop(0.45, P.robe); rg.addColorStop(1, P.robe2);
+    g.fillStyle = rg; g.fill();
+    line(g, -0.17 + fl, -0.035, 0.18 + fl, -0.035, 0.03, P.trim);
+    poly(g, [0.03, -0.47 + by, 0.07, -0.47 + by, 0.1 + fl, -0.05, 0.05 + fl, -0.05], 'rgba(255,255,255,.12)');
+    line(g, 0.05, -0.46 + by, 0.075 + fl, -0.05, 0.012, P.trim);
+    if (k === 'mage') for (const [sx2, sy2] of [[-0.08, -0.15], [0.08, -0.25], [-0.02, -0.33], [0.12, -0.1]]) { const r2 = 0.018; poly(g, [sx2, sy2 - r2, sx2 + r2 * 0.3, sy2, sx2, sy2 + r2, sx2 - r2 * 0.3, sy2], '#f4e6a8'); poly(g, [sx2 - r2, sy2, sx2, sy2 - r2 * 0.3, sx2 + r2, sy2, sx2, sy2 + r2 * 0.3], '#f4e6a8'); }
+    if (k === 'storm') { g.lineWidth = 0.014; g.strokeStyle = P.trim; g.beginPath(); g.moveTo(-0.12, -0.1); g.lineTo(-0.06, -0.16); g.lineTo(-0.03, -0.09); g.lineTo(0.03, -0.15); g.lineTo(0.06, -0.08); g.lineTo(0.12, -0.14); g.stroke(); }
+    if (k === 'priest') for (let i = 0; i < 4; i++) { const lx = -0.11 + i * 0.075; ell(g, lx, -0.07, 0.022, 0.012, P.sash); }
+  }
+  // the body: tunic or robe top, belt, collar
+  const tb = new Path2D();
+  tb.moveTo(-0.095, -0.7 + by); tb.lineTo(0.095, -0.7 + by); tb.quadraticCurveTo(0.11, -0.58 + by, 0.085, -0.46 + by);
+  if (!robe) { tb.lineTo(0.13, -0.27); tb.lineTo(0.02, -0.31); tb.lineTo(-0.12, -0.27); } else tb.lineTo(-0.085, -0.46 + by);
+  tb.lineTo(-0.085, -0.46 + by); tb.quadraticCurveTo(-0.11, -0.58 + by, -0.095, -0.7 + by); tb.closePath();
+  const bg = g.createLinearGradient(-0.1, 0, 0.12, 0); bg.addColorStop(0, robe ? P.robe2 : P.tunic2); bg.addColorStop(0.5, robe ? P.robe : P.tunic); bg.addColorStop(1, robe ? P.robe2 : P.tunic2);
+  g.fillStyle = bg; g.fill(tb);
+  if (!robe) line(g, 0.13, -0.27, -0.12, -0.27, 0.018, P.trim);
+  g.lineWidth = 0.016; g.strokeStyle = P.trim; g.beginPath(); g.moveTo(-0.03, -0.7 + by); g.lineTo(0.02, -0.6 + by); g.lineTo(0.07, -0.7 + by); g.stroke();
+  poly(g, [-0.09, -0.49 + by, 0.09, -0.49 + by, 0.088, -0.445 + by, -0.088, -0.445 + by], k === 'priest' || k === 'chakram' ? P.sash : '#4a3020');
+  circ(g, 0.035, -0.468 + by, 0.02, P.trim);
+  if (k === 'chakram') poly(g, [-0.06, -0.46 + by, -0.02, -0.46 + by, -0.06, -0.3, -0.1, -0.31], P.sash);
+  if (P.armor) { // a steel breastplate and pauldron for the crossbow maiden
+    poly(g, [-0.08, -0.69 + by, 0.09, -0.69 + by, 0.085, -0.52 + by, 0, -0.5 + by, -0.075, -0.52 + by], P.armor);
+    poly(g, [-0.08, -0.69 + by, 0.0, -0.69 + by, 0, -0.5 + by, -0.075, -0.52 + by], 'rgba(255,255,255,.18)');
+    line(g, -0.07, -0.6 + by, 0.08, -0.6 + by, 0.012, P.armor2);
+  }
+  if (P.fur) { ell(g, 0, -0.69 + by, 0.12, 0.045, P.fur); for (let i = 0; i < 5; i++) circ(g, -0.1 + i * 0.05, -0.665 + by, 0.025, P.fur); }
+  if (k === 'archer') { // the quiver on the back, arrows showing over the shoulder
+    poly(g, [-0.14, -0.78 + by, -0.08, -0.8 + by, -0.02, -0.46 + by, -0.08, -0.44 + by], '#6a4426'); line(g, -0.12, -0.74 + by, -0.05, -0.76 + by, 0.02, P.trim);
+    for (let i = 0; i < 3; i++) { const ax = -0.13 + i * 0.025, ay = -0.8 + by - i * 0.01; poly(g, [ax, ay, ax - 0.03, ay - 0.07, ax + 0.015, ay - 0.05], i === 1 ? '#f4f4f0' : '#7ad09a'); }
+  }
+  // the head: neck, face turned to the right, the long ear, eyes and hair
+  g.fillStyle = P.skin; g.fillRect(-0.02, -0.765 + by, 0.05, 0.07); g.fillStyle = 'rgba(120,70,40,.18)'; g.fillRect(-0.02, -0.765 + by, 0.05, 0.025);
+  orb(g, hx, hy, 0.1, 0.105, P.skin);
+  poly(g, [-0.03, hy + 0.03, 0.095, hy + 0.025, 0.08, hy + 0.08, 0.025, hy + 0.1], P.skin);
+  poly(g, [-0.035, hy - 0.005, -0.19, hy - 0.115 + sway * 0.3, -0.05, hy + 0.045], P.skin); line(g, -0.05, hy + 0.01, -0.15, hy - 0.08 + sway * 0.3, 0.012, 'rgba(200,120,100,.5)');
+  ell(g, 0.055, hy + 0.045, 0.022, 0.012, 'rgba(255,140,140,.3)');
+  const blink = (t * 0.37 + x) % 4 < 0.08, cast = k === 'priest' && (pose.act > 0.4 || pose.heal > 0);
+  if (blink || cast) { line(g, 0.04, hy - 0.002, 0.08, hy - 0.002, 0.012, '#3a2a2a'); line(g, 0.093, hy, 0.112, hy, 0.01, '#3a2a2a'); }
+  else {
+    ell(g, 0.06, hy - 0.005, 0.02, 0.026, '#ffffff'); ell(g, 0.063, hy - 0.002, 0.014, 0.022, P.eye); circ(g, 0.065, hy, 0.007, '#141418'); circ(g, 0.058, hy - 0.012, 0.006, '#ffffff');
+    ell(g, 0.103, hy - 0.004, 0.009, 0.019, P.eye); circ(g, 0.104, hy - 0.002, 0.005, '#141418');
+  }
+  line(g, 0.04, hy - 0.04, 0.08, hy - 0.045, 0.011, P.hair2); line(g, 0.095, hy - 0.044, 0.112, hy - 0.04, 0.009, P.hair2);
+  line(g, 0.06, hy + 0.058, 0.085, hy + 0.055, 0.009, '#a8605a');
+  // hair over the head
+  g.beginPath(); g.moveTo(-0.095, hy + 0.04); g.quadraticCurveTo(-0.11, hy - 0.11, 0.0, hy - 0.115); g.quadraticCurveTo(0.1, hy - 0.115, 0.115, hy - 0.03);
+  g.quadraticCurveTo(0.08, hy - 0.06, 0.06, hy - 0.04); g.lineTo(0.045, hy - 0.07); g.quadraticCurveTo(0.0, hy - 0.04, -0.03, hy - 0.06); g.quadraticCurveTo(-0.04, hy, -0.06, hy + 0.06); g.closePath();
+  g.fillStyle = P.hair; g.fill();
+  line(g, -0.04, hy - 0.09, 0.05, hy - 0.1, 0.01, 'rgba(255,255,255,.4)');
+  if (P.style === 'wild') { for (const [ax, ay, bx2, by2] of [[-0.08, hy - 0.06, -0.17, hy - 0.16], [-0.02, hy - 0.11, -0.05, hy - 0.2], [0.05, hy - 0.11, 0.1, hy - 0.19], [-0.09, hy + 0.0, -0.18, hy - 0.04]]) poly(g, [ax - 0.025, ay, bx2, by2, ax + 0.025, ay + 0.01], P.hair); if (Math.sin(t * 9) > 0.6) line(g, -0.12, hy - 0.1, -0.08, hy - 0.16, 0.01, '#e8d8ff'); }
+  if (P.style === 'short') poly(g, [-0.095, hy + 0.04, -0.1, hy + 0.1, -0.05, hy + 0.06], P.hair);
+  // headgear
+  if (P.head === 'hood') {
+    g.beginPath(); g.moveTo(-0.11, hy + 0.08); g.quadraticCurveTo(-0.14, hy - 0.14, 0.02, hy - 0.14); g.quadraticCurveTo(0.12, hy - 0.13, 0.125, hy - 0.04); g.quadraticCurveTo(0.08, hy - 0.1, 0.0, hy - 0.08); g.quadraticCurveTo(-0.07, hy - 0.06, -0.06, hy + 0.08); g.closePath();
+    g.fillStyle = P.cloak; g.fill(); line(g, 0.0, hy - 0.08, 0.12, hy - 0.04, 0.012, P.trim);
+  } else if (P.head === 'band') { line(g, -0.09, hy - 0.06, 0.11, hy - 0.07, 0.022, P.sash); poly(g, [-0.09, hy - 0.06, -0.16 + sway, hy + 0.06, -0.12 + sway, hy + 0.07], P.sash); }
+  else if (P.head === 'moonhood') {
+    g.beginPath(); g.moveTo(-0.115, hy + 0.1); g.quadraticCurveTo(-0.15, hy - 0.1, -0.02, hy - 0.15); g.quadraticCurveTo(0.08, hy - 0.2, 0.06, hy - 0.26); g.quadraticCurveTo(0.14, hy - 0.16, 0.125, hy - 0.03); g.quadraticCurveTo(0.07, hy - 0.11, -0.01, hy - 0.085); g.quadraticCurveTo(-0.07, hy - 0.06, -0.065, hy + 0.1); g.closePath();
+    g.fillStyle = P.robe2; g.fill(); line(g, -0.01, hy - 0.085, 0.12, hy - 0.035, 0.014, P.trim);
+    g.beginPath(); g.arc(0.055, hy - 0.115, 0.028, 0.6, 5.2); g.lineWidth = 0.012; g.strokeStyle = P.trim; g.stroke();
+  } else if (P.head === 'helm') {
+    g.beginPath(); g.moveTo(-0.11, hy + 0.0); g.quadraticCurveTo(-0.1, hy - 0.14, 0.02, hy - 0.14); g.quadraticCurveTo(0.12, hy - 0.13, 0.12, hy - 0.04); g.lineTo(-0.11, hy - 0.02); g.closePath();
+    g.fillStyle = P.armor; g.fill(); line(g, -0.11, hy - 0.025, 0.12, hy - 0.045, 0.02, P.trim);
+    poly(g, [-0.02, hy - 0.13, -0.18 + sway, hy - 0.2, -0.24 + sway * 1.5, hy - 0.08, -0.1, hy - 0.1], '#c84a3a');
+    poly(g, [-0.11, hy - 0.02, -0.1, hy + 0.08, -0.06, hy + 0.06, -0.06, hy - 0.02], P.armor2);
+  } else if (P.head === 'icecrown') {
+    for (const [cx, h] of [[-0.06, 0.07], [-0.02, 0.1], [0.02, 0.13], [0.06, 0.1], [0.095, 0.07]]) poly(g, [cx - 0.02, hy - 0.08, cx, hy - 0.08 - h, cx + 0.02, hy - 0.08], '#bff0ff');
+    line(g, -0.08, hy - 0.08, 0.11, hy - 0.085, 0.018, '#8fdcff');
+    glow(g, 0.02, hy - 0.16, 0.12, 'rgba(170,240,255,.5)');
+  } else if (P.head === 'gem') { line(g, -0.09, hy - 0.06, 0.11, hy - 0.075, 0.016, P.trim); glow(g, 0.06, hy - 0.075, 0.07, 'rgba(200,160,255,.8)'); circ(g, 0.06, hy - 0.075, 0.02, '#d8b8ff'); }
+  else if (P.head === 'leaves') {
+    line(g, -0.09, hy - 0.06, 0.11, hy - 0.075, 0.016, '#3a7a3a');
+    for (let i = 0; i < 6; i++) { const lx = -0.08 + i * 0.037; g.save(); g.translate(lx, hy - 0.07); g.rotate(-0.8 + i * 0.25); ell(g, 0, -0.025, 0.014, 0.03, i % 2 ? '#5ab060' : '#7ad080'); g.restore(); }
+    circ(g, 0.02, hy - 0.09, 0.015, '#ffe8a0');
+  }
+  if (!P.head || P.head === 'band' || P.head === 'gem') { /* no circlet */ } else if (P.head === 'hood' && lv >= 10) circ(g, 0.08, hy - 0.06, 0.012, P.trim);
+  // the weapon, and the near arm that holds it
+  const shx = 0.03, shy = -0.665 + by;
+  if (k === 'archer' || k === 'xbow') {
+    const a = aim == null ? (k === 'archer' ? 0.5 : 0.25) : aim, ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca;
+    if (k === 'archer') {
+      const drawK = aim == null ? 0 : shot ? 0 : clamp(pose.ready, 0, 1), hX = shx + ca * 0.3, hY = shy + sa * 0.3;
+      const pull = 0.06 + drawK * 0.16, dX = hX - ca * pull - ca * 0.06, dY = hY - sa * pull - sa * 0.06;
+      arm(g, -0.04, shy, dX, dY, P.tunic2, P.skin); // the drawing hand
+      const tipU = [hX - nx * 0.4 - ca * (0.1 + drawK * 0.05), hY - ny * 0.4 - sa * (0.1 + drawK * 0.05)], tipD = [hX + nx * 0.4 - ca * (0.1 + drawK * 0.05), hY + ny * 0.4 - sa * (0.1 + drawK * 0.05)];
+      const ctlU = [hX - nx * 0.22 + ca * 0.1, hY - ny * 0.22 + sa * 0.1], ctlD = [hX + nx * 0.22 + ca * 0.1, hY + ny * 0.22 + sa * 0.1];
+      g.lineWidth = 0.012; g.strokeStyle = 'rgba(240,240,230,.9)'; g.beginPath(); g.moveTo(tipU[0], tipU[1]);
+      if (drawK > 0.05) g.lineTo(dX, dY); g.lineTo(tipD[0], tipD[1]); g.stroke();
+      g.lineCap = 'round';
+      for (const [w, c] of [[0.04, '#5a3a1e'], [0.018, '#a8784a']]) { g.beginPath(); g.moveTo(tipU[0], tipU[1]); g.quadraticCurveTo(ctlU[0], ctlU[1], hX, hY); g.quadraticCurveTo(ctlD[0], ctlD[1], tipD[0], tipD[1]); g.lineWidth = w; g.strokeStyle = c; g.stroke(); }
+      g.lineCap = 'butt';
+      circ(g, tipU[0], tipU[1], 0.014, P.trim); circ(g, tipD[0], tipD[1], 0.014, P.trim);
+      if (drawK > 0.15) { line(g, dX, dY, hX + ca * 0.12, hY + sa * 0.12, 0.014, '#d8c49a'); poly(g, [hX + ca * 0.19, hY + sa * 0.19, hX + ca * 0.12 - nx * 0.025, hY + sa * 0.12 - ny * 0.025, hX + ca * 0.12 + nx * 0.025, hY + sa * 0.12 + ny * 0.025], '#eef3f5'); }
+      arm(g, shx, shy, hX, hY, P.tunic, P.skin);
+      if (lv >= 10) line(g, shx + ca * 0.16, shy + sa * 0.16, shx + ca * 0.24, shy + sa * 0.24, 0.035, P.trim);
+    } else {
+      const kick = shot ? 0.04 : 0, loaded = !shot && pose.ready > 0.35, bx = shx - ca * kick, byy = shy + 0.04 - sa * kick;
+      const at = (d2, n2) => [bx + ca * d2 + nx * n2, byy + sa * d2 + ny * n2];
+      arm(g, -0.04, shy, ...at(0.12, 0.02), P.tunic2, P.skin);
+      const s0 = at(-0.12, 0), s1 = at(0.44, 0);
+      line(g, s0[0], s0[1], s1[0], s1[1], 0.06, '#5a3a20'); line(g, s0[0], s0[1], s1[0], s1[1], 0.02, '#8a6238');
+      const pu = at(0.38, -0.2), pd = at(0.38, 0.2), pc = at(0.46, 0), latch = at(loaded ? 0.1 : 0.3, 0);
+      g.lineCap = 'round'; for (const [w, c] of [[0.038, '#3a3a44'], [0.014, '#9aa4ae']]) { g.beginPath(); g.moveTo(pu[0], pu[1]); g.quadraticCurveTo(pc[0], pc[1], pd[0], pd[1]); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } g.lineCap = 'butt';
+      g.lineWidth = 0.01; g.strokeStyle = '#e8e4da'; g.beginPath(); g.moveTo(pu[0], pu[1]); g.lineTo(latch[0], latch[1]); g.lineTo(pd[0], pd[1]); g.stroke();
+      if (loaded) { const bt = at(0.5, 0); line(g, latch[0], latch[1], bt[0], bt[1], 0.02, '#6a4a2a'); const bh = at(0.56, 0); poly(g, [bh[0], bh[1], ...at(0.49, -0.025), ...at(0.49, 0.025)], '#dfe6ec'); }
+      const tr = at(0.02, 0.06); line(g, tr[0], tr[1], tr[0] + nx * 0.04, tr[1] + ny * 0.04, 0.02, '#3a3a44');
+      arm(g, shx, shy, ...at(0.02, 0.05), P.tunic, P.skin);
+      const pa = at(-0.02, -0.03); circ(g, shx, shy, 0.045, P.armor); circ(g, shx - 0.01, shy - 0.012, 0.02, 'rgba(255,255,255,.35)'); void pa;
+    }
+  } else if (k === 'chakram') {
+    const up = pose.out ? 0.6 : 0, hX = pose.out ? 0.3 : 0.17, hY = pose.out ? -0.7 + by : -0.86 + by;
+    arm(g, -0.04, shy, -0.08, -0.47 + by, P.tunic2, P.skin);
+    chakramRing(g, -0.1, -0.46 + by, 0.06, t * 0.5, 0);
+    arm(g, shx, shy, hX, hY, P.tunic, P.skin);
+    if (!pose.out) chakramRing(g, hX + 0.02, hY - 0.02, 0.085, t * 3, 0.35);
+    else glow(g, hX, hY, 0.15, `rgba(150,240,255,${0.3 * up})`);
+  } else {
+    // staffs: the moon mage, the frost and the storm mages, the priestess
+    const tilt = (shot ? 0.28 : 0.08) + (k === 'priest' && pose.act > 0.4 ? -0.08 : 0) + Math.sin(t * 1.2) * 0.02;
+    const gx = 0.19, gy = -0.52 + by, ux = Math.sin(tilt), uy = -Math.cos(tilt);
+    const top = [gx + ux * 0.62, gy + uy * 0.62], foot = [gx - ux * 0.5, gy - uy * 0.5];
+    const wood = k === 'priest' ? '#c8a050' : k === 'frost' ? '#a8c8e0' : k === 'storm' ? '#3a2a4a' : '#6a4a2a';
+    limb(g, foot[0], foot[1], top[0], top[1], 0.03, wood); limb(g, foot[0], foot[1], top[0], top[1], 0.01, 'rgba(255,255,255,.25)');
+    arm(g, shx, shy, gx - 0.005, gy + 0.02, robe ? P.robe : P.tunic, P.skin);
+    circ(g, gx, gy + 0.08, 0.02, P.skin);
+    const [tx, ty] = top, pulse = 0.75 + 0.25 * Math.sin(t * 3), flare = shot ? 1 : 0;
+    if (k === 'mage') {
+      g.beginPath(); g.arc(tx, ty - 0.06, 0.085, 0.35 + tilt, Math.PI * 1.1 + tilt); g.lineWidth = 0.028; g.strokeStyle = P.trim; g.stroke();
+      glow(g, tx, ty - 0.07, 0.2 + flare * 0.15, `rgba(170,200,255,${0.55 * pulse + flare * 0.3})`); circ(g, tx, ty - 0.07, 0.042, '#eef4ff'); circ(g, tx - 0.012, ty - 0.082, 0.014, '#ffffff');
+    } else if (k === 'frost') {
+      glow(g, tx, ty - 0.1, 0.22 + flare * 0.15, `rgba(160,230,255,${0.5 * pulse + flare * 0.3})`);
+      poly(g, [tx, ty - 0.27, tx + 0.06, ty - 0.1, tx, ty + 0.01, tx - 0.06, ty - 0.1], '#bff0ff'); poly(g, [tx, ty - 0.27, tx, ty + 0.01, tx - 0.06, ty - 0.1], '#7ad0f0');
+      poly(g, [tx - 0.05, ty - 0.05, tx - 0.11, ty - 0.16, tx - 0.03, ty - 0.09], '#dff8ff'); poly(g, [tx + 0.05, ty - 0.05, tx + 0.11, ty - 0.15, tx + 0.03, ty - 0.09], '#dff8ff');
+    } else if (k === 'storm') {
+      g.lineCap = 'round'; g.lineWidth = 0.024; g.strokeStyle = '#5a4a6a';
+      g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx - 0.08, ty - 0.08, tx - 0.05, ty - 0.18); g.moveTo(tx, ty); g.quadraticCurveTo(tx + 0.08, ty - 0.08, tx + 0.05, ty - 0.18); g.stroke(); g.lineCap = 'butt';
+      glow(g, tx, ty - 0.12, 0.2 + flare * 0.2, `rgba(190,170,255,${0.5 * pulse + flare * 0.4})`);
+      const j = Math.floor(t * 14);
+      g.lineWidth = 0.012; g.strokeStyle = '#f0e8ff'; g.beginPath(); g.moveTo(tx - 0.05, ty - 0.18); for (let i = 1; i < 4; i++) g.lineTo(tx - 0.05 + i * 0.025, ty - 0.18 + Math.sin(j * 3.7 + i * 2.1) * 0.03); g.lineTo(tx + 0.05, ty - 0.18); g.stroke();
+      if (Math.sin(t * 5) > 0.3) { const a2 = t * 7; line(g, Math.cos(a2) * 0.18, -0.6 + Math.sin(a2) * 0.18, Math.cos(a2) * 0.18 + 0.03, -0.63 + Math.sin(a2) * 0.18, 0.012, 'rgba(230,220,255,.9)'); }
+    } else {
+      const lit = pose.act > 0.4 || pose.heal > 0 ? 1 : 0;
+      glow(g, tx, ty - 0.08, 0.22 + lit * 0.25, `rgba(160,255,170,${0.45 * pulse + lit * 0.35})`);
+      for (const [a2, l] of [[-1.1, 0.12], [-0.5, 0.14], [0.1, 0.13], [0.7, 0.11]]) { g.save(); g.translate(tx, ty - 0.02); g.rotate(a2 + tilt); ell(g, 0, -l * 0.6, 0.03, l * 0.6, '#5ab060'); line(g, 0, 0, 0, -l, 0.006, '#2a6a2a'); g.restore(); }
+      circ(g, tx, ty - 0.07, 0.035, '#fff4c8');
+    }
+  }
+  if (k !== 'archer' && k !== 'xbow' && k !== 'chakram' && lv >= 40) for (let i = 0; i < 3; i++) { const a2 = t * 2 + i * TAU / 3; circ(g, 0.2 + Math.cos(a2) * 0.2, -1.1 + Math.sin(a2) * 0.08, 0.016, '#fff6d0'); }
+  g.restore();
+}
+
 /* ---------- the screen ---------- */
 const wallEl = $('wall'), wallCv = $('wallCv');
 function openWall() {
   WS = loadWall();
-  WV.pick = null; WV.sel = -1; WV.last = 0; WV.bgKey = '';
+  WV.pick = null; WV.sel = -1; WV.last = 0; WV.bgKey = ''; WV.twKey = '';
   $('wSpeed').textContent = '×' + WV.speed;
   $('wEnd').hidden = true; $('wSheet').hidden = true; $('wToast').hidden = true; $('wBanner').hidden = true;
   wallLevel(WS.lvl);
-  if (WS.best === 0 && WS.elves.filter(Boolean).length === 1) setTimeout(() => { if (UI.screen === 'wall' && WL && WL.phase === 'ready') wallToast('Демоны идут из разлома к стене. Лучник встретит их стрелами, а за каждого демона дадут монеты', 5000); }, 700);
+  if (WS.best === 0 && WS.elves.filter(Boolean).length === 1) setTimeout(() => { if (UI.screen === 'wall' && WL && WL.phase === 'ready') wallToast('Демоны выйдут из разлома и пойдут к башне. Лучница на верхнем балконе встретит их стрелами, а за каждого демона дадут монеты', 5000); }, 700);
 }
 function leaveWall() { saveWall(); WL = null; closeElf(); }
-// the back button on the Wall closes what is open first, then leaves for the town
+// the back button on the Tower closes what is open first, then leaves for the town
 function wallBack() {
   if (!$('wEnd').hidden) { $('weGo').click(); return true; }
   if (WV.sel >= 0) { closeElf(); return true; }
   if (WV.pick) { WV.pick = null; refreshWallUI(); return true; }
   return false;
 }
+// the stage is 12.6 units wide, from just left of the tower to just right of the rift; wider screens see more land
 function layoutWall() {
   const w = wallEl.clientWidth, h = wallEl.clientHeight, d = Math.min(window.devicePixelRatio || 1, DPR_CAP[QL]);
   if (!w || !h) return false;
@@ -8997,19 +10073,17 @@ function layoutWall() {
   if (key !== WV.key) {
     WV.key = key;
     wallCv.width = Math.round(w * d); wallCv.height = Math.round(h * d);
-    // the wall sits just above the panel; extra height shows more of the field beyond the rift
-    const ts = Math.min(w / COLS, (h - top * 0.6 - bot) / 15);
-    Object.assign(WV, { w, h, d, ts, ox: (w - ts * COLS) / 2, oy: h - bot - 15 * ts });
-    WV.rift = jagged(-6, 0.25, COLS + 6, 0.25, 40, 0.16, 7);
-  }
-  const bgKey = key + '/' + WL.k + '/' + QL;
-  if (WV.bgKey !== bgKey) {
-    WV.bgKey = bgKey;
-    if (!WV.bg) WV.bg = document.createElement('canvas');
+    const sb = h - bot, s = Math.min((sb - Math.max(0, top - 12)) / 17.95, w / 12.6), ox = (w - 12.6 * s) / 2 + 0.45 * s, oy = sb - 17 * s;
+    Object.assign(WV, { w, h, d, s, ox, oy, x0: -ox / s, x1: (w - ox) / s, y0: -oy / s, fy: 15.9, bgKey: '', twKey: '', riftL: null });
+    for (const n of ['bg', 'fg', 'tw', 'tf']) if (!WV[n]) WV[n] = document.createElement('canvas');
     WV.bg.width = wallCv.width; WV.bg.height = wallCv.height;
-    paintField(WV.bg, { dpr: d, ts: WV.ts, offX: WV.ox, offY: WV.oy, W: w, H: h }, LEVELS[WL.k], WALL_P, 4243 + WL.k * 31, new Set(), null);
-    CITY.walk = null; // the elves keep the wall now: no guards strolling along it
+    WV.fg.width = wallCv.width; WV.fg.height = Math.max(1, Math.ceil((h - oy - WV.fy * s) * d));
+    WV.parts.length = 0;
   }
+  const bgKey = WL.k + '/' + QL;
+  if (WV.bgKey !== bgKey) { WV.bgKey = bgKey; paintLand(WV.bg, WL.k); paintFront(WV.fg, WL.k); CITY.walk = null; }
+  const twKey = WL.k + '/' + towerTier(WS.wall);
+  if (WV.twKey !== twKey) { WV.twKey = twKey; paintTowerCv(WV.tw, WV.tf, towerTier(WS.wall), WL.k); }
   return true;
 }
 function wallFrame(now) {
@@ -9019,94 +10093,8 @@ function wallFrame(now) {
   WV.last = now;
   let rem = dt * (WL.phase === 'fight' ? WV.speed : 1);
   while (rem > 1e-6) { const st = Math.min(rem, 1 / 60); wallUpdate(st); rem -= st; }
-  drawWallScene(t);
+  drawTowerScene(t, dt);
   wallHud();
-}
-function drawWallScene(t) {
-  const g = wallCv.getContext('2d'), d = WV.d, k = d * WV.ts, L = WL;
-  const sh = L.shake * 5, sx = sh ? rand(-sh, sh) : 0, sy = sh ? rand(-sh, sh) : 0;
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  g.fillStyle = '#08100d'; g.fillRect(0, 0, wallCv.width, wallCv.height);
-  g.drawImage(WV.bg, sx * d, sy * d);
-  if (Math.abs(WT.k - k) > k * 0.01) clearDemonSprites(); // demon sprites are drawn at the scale of the screen
-  WT.k = k; dsprBudget = 2;
-  g.setTransform(k, 0, 0, k, d * (WV.ox + sx), d * (WV.oy + sy));
-  // the rift along the top, flickering; brighter while demons still come out of it
-  glow(g, COLS / 2, -0.4, 7, `rgba(255,90,30,${L.phase === 'fight' && L.queue.length ? 0.28 : 0.16})`);
-  riftCrack(g, WV.rift, 0.05, t);
-  drawKingdomLive(g, t);
-  // demons: walkers by depth, then fliers above them
-  const walk = [], fly = [];
-  for (const e of L.demons) (e.flying ? fly : walk).push(e);
-  walk.sort((a, b) => a.y - b.y); fly.sort((a, b) => a.y - b.y);
-  for (const e of walk) breathe(g, e, DEMON_SC * (e.D.scale || 1), t, () => drawDemon(g, e, t, true));
-  for (const e of fly) breathe(g, e, DEMON_SC * (e.D.scale || 1), t, () => drawDemon(g, e, t, true));
-  warmDemonSprites();
-  // the elves on the wall; free places glow softly between levels
-  WS.elves.forEach((s, i) => {
-    const x = slotX(i);
-    if (!s) {
-      if (L.phase === 'ready') { const a = 0.18 + 0.1 * Math.sin(t * 3 + i); g.beginPath(); g.ellipse(x, ELF_Y, 0.3, 0.12, 0, 0, TAU); g.lineWidth = 0.03; g.strokeStyle = `rgba(255,224,150,${a})`; g.stroke(); }
-      return;
-    }
-    const u = L.units[i];
-    if (WV.sel === i) { g.beginPath(); g.ellipse(x, ELF_Y + 0.02, 0.36, 0.14, 0, 0, TAU); g.lineWidth = 0.05; g.strokeStyle = '#f3d685'; g.stroke(); }
-    drawWallElf(g, s.k, x, ELF_Y, u.face, t + i * 0.7, { aim: u.aim, shot: u.shot });
-  });
-  if (WV.sel >= 0 && WS.elves[WV.sel] && ELF_KINDS[WS.elves[WV.sel].k].range) {
-    const s = WS.elves[WV.sel], x = slotX(WV.sel), r = elfStats(s.k, s.l, L.tb).range;
-    g.beginPath(); g.arc(x, ELF_Y - 0.4 * ELF_SC, r, Math.PI, TAU); g.setLineDash([0.14, 0.09]); g.lineWidth = 0.035; g.strokeStyle = 'rgba(233,196,106,.65)'; g.stroke(); g.setLineDash([]);
-  }
-  for (const p of L.shots) drawWallShot(g, p);
-  for (const f of L.fx) drawFx(g, f);
-  for (const e of L.demons) if (e.hp < e.maxHp) hpBar(g, e.x, e.y - e.D.bar * DEMON_SC * (e.D.scale || 1) / (e.D.base ? 1 : 1), e.D.barW || 0.4, e.hp / e.maxHp, e.D.boss ? '#ff7a2f' : '#e0475e');
-  if (L.hurt > 0) { g.fillStyle = `rgba(200,20,30,${L.hurt * 0.5})`; g.fillRect(-1, 13.9, COLS + 2, 1.2); }
-  // screen space: the elves' levels and the coins that pop out of slain demons
-  g.setTransform(d, 0, 0, d, d * sx, d * sy);
-  const fs = Math.max(10, WV.ts * 0.3);
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  WS.elves.forEach((s, i) => {
-    if (!s) return;
-    const x = WV.ox + slotX(i) * WV.ts, y = WV.oy + (ELF_Y + 0.22) * WV.ts, w = fs * (s.l > 9 ? 1.7 : 1.25);
-    g.fillStyle = 'rgba(12,20,16,.82)'; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - fs * 0.62, w, fs * 1.24, fs * 0.6) : g.rect(x - w / 2, y - fs * 0.62, w, fs * 1.24); g.fill();
-    g.font = `800 ${fs}px system-ui,sans-serif`; g.fillStyle = '#ffe48a'; g.fillText(String(s.l), x, y + 0.5);
-  });
-  for (const tx of L.texts) {
-    const a = Math.min(1, 2.2 * (1 - tx.t / tx.life));
-    g.globalAlpha = a; g.font = `800 ${fs * 1.15}px system-ui,sans-serif`;
-    const x = WV.ox + tx.x * WV.ts, y = WV.oy + tx.y * WV.ts;
-    g.lineWidth = 3; g.strokeStyle = 'rgba(30,16,4,.8)'; g.strokeText(tx.text, x, y);
-    g.fillStyle = tx.col || '#ffd35a'; g.fillText(tx.text, x, y);
-  }
-  g.globalAlpha = 1;
-}
-function drawWallElf(g, k, x, y, f, t, pose) {
-  const [kind, look] = ELF_LOOK[k];
-  g.save(); g.translate(x, y); g.scale(ELF_SC, ELF_SC);
-  ELF_DRAW[kind](g, Object.assign({ moving: false, shot: 0, flash: 0, aim: null }, look, pose), 0, 0, f, t);
-  g.restore();
-}
-function drawWallShot(g, p) {
-  if (p.kind === 'orb' || p.kind === 'ice') {
-    const ice = p.kind === 'ice';
-    glow(g, p.x, p.y, 0.26, ice ? 'rgba(190,240,255,.6)' : 'rgba(160,190,255,.6)');
-    if (ice) { g.save(); g.translate(p.x, p.y); g.rotate(p.ang); poly(g, [0.13, 0, 0, -0.045, -0.13, 0, 0, 0.045], '#e6f6ff'); poly(g, [0.13, 0, 0, 0.045, -0.13, 0], '#8cc4ea'); g.restore(); }
-    else { circ(g, p.x, p.y, 0.08, '#eef4ff'); circ(g, p.x - 0.02, p.y - 0.02, 0.035, '#ffffff'); }
-    return;
-  }
-  g.save(); g.translate(p.x, p.y); g.rotate(p.ang);
-  if (p.kind === 'arrow') {
-    line(g, -0.22, 0, 0.06, 0, 0.024, '#d8c49a'); poly(g, [0.12, 0, 0.04, -0.032, 0.04, 0.032], '#eef3f5');
-    poly(g, [-0.22, 0, -0.27, -0.038, -0.16, 0], '#86d7a0'); poly(g, [-0.22, 0, -0.27, 0.038, -0.16, 0], '#86d7a0');
-  } else if (p.kind === 'spear') {
-    line(g, -0.8, 0, -0.1, 0, 0.05, 'rgba(255,240,210,.18)');
-    line(g, -0.42, 0, 0.12, 0, 0.032, '#8a6236'); poly(g, [0.24, 0, 0.1, -0.05, 0.1, 0.05], '#d0d6dc');
-    poly(g, [-0.42, 0, -0.5, -0.05, -0.34, 0], '#c94a3a'); poly(g, [-0.42, 0, -0.5, 0.05, -0.34, 0], '#c94a3a');
-  } else {
-    line(g, -0.6, 0, 0, 0, 0.07, 'rgba(170,215,255,.3)'); line(g, -0.4, 0, 0.06, 0, 0.026, '#e8f4ff');
-    poly(g, [0.14, 0, 0.05, -0.035, 0.05, 0.035], '#cfe8ff');
-  }
-  g.restore();
 }
 
 /* ---------- the panel ---------- */
@@ -9129,15 +10117,15 @@ function refreshWallUI(coins) {
   const L = WL, room = freeSlot() != null;
   $('wCards').querySelectorAll('.card').forEach(b => {
     const k = b.dataset.k;
-    if (k === 'wall') { b.querySelector('.cost').innerHTML = `${COIN}${fmtCoins(wallUpCost(WS.wall))}`; b.querySelector('.nm').textContent = `Стена ${WS.wall}`; cardState(b, WV.pick === 'wall', WS.coins < wallUpCost(WS.wall), false); return; }
-    if (k === 'auto') { b.querySelector('.cost').textContent = WS.auto ? 'вкл' : 'выкл'; b.classList.toggle('on', WS.auto); return; }
+    if (k === 'wall') { b.querySelector('.cost').innerHTML = `${COIN}${fmtCoins(wallUpCost(WS.wall))}`; b.querySelector('.nm').textContent = `Башня ${WS.wall}`; cardState(b, WV.pick === 'wall', WS.coins < wallUpCost(WS.wall), false); return; }
     const E = ELF_KINDS[k], locked = WS.best + 1 < E.from;
     cardState(b, WV.pick === k, WS.coins < E.cost, locked, !room && !locked);
   });
+  const au = $('wAuto'); au.classList.toggle('on', WS.auto); au.setAttribute('aria-pressed', String(WS.auto));
   const go = $('wGo'), pick = WV.pick;
   if (pick === 'wall') {
     const c = wallUpCost(WS.wall);
-    go.disabled = WS.coins < c; go.innerHTML = `Стена · ${COIN}${fmtCoins(c)}`;
+    go.disabled = WS.coins < c; go.innerHTML = `Улучшить · ${COIN}${fmtCoins(c)}`;
   } else if (pick) {
     const E = ELF_KINDS[pick];
     go.disabled = WS.coins < E.cost || !room || WS.best + 1 < E.from; go.innerHTML = `Нанять · ${COIN}${fmtCoins(E.cost)}`;
@@ -9149,17 +10137,17 @@ function refreshWallUI(coins) {
   if (L.phase !== 'fight') wSet('wSub', L.n === WALL_N ? 'последний, сотый' : `из ${WALL_N} · рекорд ${WS.best}`);
   const info = $('wInfo');
   if (pick === 'wall') {
-    const now = wallMax(WS.wall, L.tb), nx = wallMax(WS.wall + 1, L.tb);
-    info.innerHTML = `<span class="w-desc">Стена уровня ${WS.wall}: ${fmtCoins(now)} прочности. Улучшение даст <b>${fmtCoins(nx)}</b>. Между уровнями стена чинится сама.</span>`;
+    const now = wallMax(WS.wall, L.tb), nx = wallMax(WS.wall + 1, L.tb), tier = towerTier(WS.wall), nt = towerTier(WS.wall + 1);
+    const looks = ['золотые пояса', 'знамёна под балконами', 'фонари и витражи', 'золотая кровля и сияющий кристалл', 'светящиеся руны и золотые перила'];
+    info.innerHTML = `<span class="w-desc">Башня ${WS.wall} уровня: ${fmtCoins(now)} прочности, улучшение даст <b>${fmtCoins(nx)}</b>.${nt > tier ? ` С ним у башни появятся ${looks[nt - 1]}.` : ''} Между уровнями башня чинится сама.</span>`;
   } else if (pick) {
     const E = ELF_KINDS[pick];
-    info.innerHTML = `<span class="w-desc">${WS.best + 1 < E.from ? `Откроется с ${E.from} уровня. ` : ''}<b>${E.name}.</b> ${E.desc}${room ? '' : ' На стене нет места.'}</span>`;
+    info.innerHTML = `<span class="w-desc">${WS.best + 1 < E.from ? `Откроется с ${E.from} уровня. ` : ''}<b>${E.name}.</b> ${E.desc}${room ? '' : ' На балконах нет места.'}</span>`;
   } else {
     info.innerHTML = wallFoes(L.wave).slice(0, 5).map(([key, n]) => { const [type, v] = key.split(':'); return `<span class="foe${DEMONS[type].boss ? ' boss' : ''}${v ? ' v-' + v : ''}"><img src="${demonIcon(key)}" alt="${demonName(type, v)}"><span class="n">×${n}</span></span>`; }).join('');
   }
 }
 function wallCard(k) {
-  if (k === 'auto') { WS.auto = !WS.auto; saveWall(); Snd.play('tap'); wallToast(WS.auto ? 'Авто-бой: после победы следующий уровень начнётся сам' : 'Авто-бой выключен', 2200); refreshWallUI(); return; }
   if (WV.pick === k) { wallGo(); return; }
   WV.pick = k; closeElf(); Snd.play('tap'); refreshWallUI();
 }
@@ -9168,32 +10156,32 @@ function wallGo() {
   if (!k) { wallStart(); return; }
   if (k === 'wall' ? wallUpWall() : wallBuy(k)) { WV.pick = null; refreshWallUI(); }
 }
+// the cards' pictures: the tower, or the elf of that kind with her weapon
 function elfCardIcon(cv, k) {
   const px = 40, r = Math.min(window.devicePixelRatio || 1, 3);
   cv.width = cv.height = px * r;
-  const g = cv.getContext('2d'), sc = px * r / 1.25;
-  g.setTransform(sc, 0, 0, sc, 0.6 * sc, 1.12 * sc);
+  const g = cv.getContext('2d'), sc = px * r / 1.3;
   if (k === 'wall') {
-    g.fillStyle = '#d9dfd3'; g.fillRect(-0.5, -0.42, 1, 0.42);
-    for (let i = 0; i < 4; i++) g.fillRect(-0.5 + i * 0.28, -0.58, 0.16, 0.18);
-    for (let r2 = 0; r2 < 3; r2++) for (let i = 0; i < 4; i++) { g.fillStyle = (i + r2) % 2 ? 'rgba(80,90,80,.25)' : 'rgba(255,255,255,.25)'; g.fillRect(-0.5 + i * 0.25 + (r2 % 2) * 0.12, -0.4 + r2 * 0.13, 0.22, 0.11); }
-    g.fillStyle = '#2f8a5a'; g.fillRect(-0.08, -0.36, 0.16, 0.3); line(g, -0.1, -0.36, 0.1, -0.36, 0.03, '#e9c46a');
+    g.setTransform(sc, 0, 0, sc, 0.55 * sc, 1.24 * sc);
+    poly(g, [-0.24, 0, -0.19, -0.78, 0.19, -0.78, 0.24, 0], '#efe6d4'); poly(g, [0.08, 0, 0.06, -0.78, 0.19, -0.78, 0.24, 0], '#c4b494');
+    poly(g, [-0.3, -0.76, 0, -1.22, 0.3, -0.76], '#5aa894'); poly(g, [0, -1.22, 0.3, -0.76, 0.05, -0.76], '#2e6e62'); line(g, -0.3, -0.76, 0.3, -0.76, 0.04, '#e9c46a');
+    circ(g, 0, -1.24, 0.04, '#e9c46a');
+    for (const y of [-0.2, -0.5]) { g.fillStyle = '#e6dcc4'; g.fillRect(0.18, y, 0.24, 0.05); line(g, 0.2, y - 0.1, 0.4, y - 0.1, 0.025, '#e6dcc4'); for (let x = 0.24; x < 0.42; x += 0.07) line(g, x, y - 0.1, x, y, 0.015, '#e6dcc4'); }
+    for (const y of [-0.3, -0.6]) { g.fillStyle = '#ffd27a'; g.beginPath(); g.moveTo(-0.07, y + 0.12); g.lineTo(-0.07, y); g.quadraticCurveTo(0, y - 0.1, 0.07, y); g.lineTo(0.07, y + 0.12); g.fill(); }
+    poly(g, [0.3, -1.0, 0.52, -0.95, 0.3, -0.88], '#2f8a5a'); line(g, 0.3, -0.76, 0.3, -1.02, 0.02, '#6a4a2a');
     return;
   }
-  if (k === 'auto') {
-    g.beginPath(); g.arc(-0.1, -0.3, 0.24, -2.6, 1.9); g.lineWidth = 0.08; g.strokeStyle = '#e2ccff'; g.stroke();
-    poly(g, [-0.1 + Math.cos(1.9) * 0.24 + 0.12, -0.3 + Math.sin(1.9) * 0.24 - 0.02, -0.1 + Math.cos(1.9) * 0.24 - 0.12, -0.3 + Math.sin(1.9) * 0.24 + 0.06, -0.1 + Math.cos(1.9) * 0.24 - 0.02, -0.3 + Math.sin(1.9) * 0.24 - 0.14], '#e2ccff');
-    return;
-  }
-  drawWallElf(g, k, -0.1, 0, 1, 0.4, { aim: -0.5 });
+  g.setTransform(sc / ELF_SC, 0, 0, sc / ELF_SC, 0.5 * sc, 1.24 * sc);
+  drawTowerElf(g, k, 0, 0, { aim: k === 'archer' ? -0.15 : k === 'xbow' ? 0.05 : null, ready: 1, shot: 0, act: 0, lvl: 1 }, 0.4);
 }
-$('wCards').innerHTML = ['wall', ...ELF_ORDER, 'auto'].map(k => {
-  const E = ELF_KINDS[k], [c1, c2] = k === 'wall' ? ['#8c7a58', '#33291a'] : k === 'auto' ? ['#6a3fb0', '#1e0f3e'] : ELF_COLORS[k];
-  return `<button class="card" data-k="${k}" aria-pressed="false" style="--c1:${c1};--c2:${c2}"><canvas></canvas><span class="nm">${E ? E.short : k === 'auto' ? 'Авто-бой' : 'Стена'}</span><span class="cost">${E ? COIN + E.cost : ''}</span>${E ? `<span class="lock">${LOCK}ур. ${E.from}</span>` : ''}</button>`;
+$('wCards').innerHTML = ['wall', ...ELF_ORDER].map(k => {
+  const E = ELF_KINDS[k], [c1, c2] = k === 'wall' ? ['#8c7a58', '#33291a'] : ELF_COLORS[k];
+  return `<button class="card" data-k="${k}" aria-pressed="false" style="--c1:${c1};--c2:${c2}"><canvas></canvas><span class="nm">${E ? E.short : 'Башня'}</span><span class="cost">${E ? COIN + E.cost : ''}</span>${E ? `<span class="lock">${LOCK}ур. ${E.from}</span>` : ''}</button>`;
 }).join('');
 $('wCards').querySelectorAll('.card').forEach(b => { elfCardIcon(b.querySelector('canvas'), b.dataset.k); b.addEventListener('click', () => wallCard(b.dataset.k)); });
 $('wGo').addEventListener('click', wallGo);
 $('wSpeed').addEventListener('click', () => { WV.speed = WV.speed >= 3 ? 1 : WV.speed + 1; $('wSpeed').textContent = '×' + WV.speed; Snd.play('tap'); });
+$('wAuto').addEventListener('click', () => { WS.auto = !WS.auto; saveWall(); Snd.play('tap'); wallToast(WS.auto ? 'Авто-бой: после победы следующий уровень начнётся сам' : 'Авто-бой выключен', 2200); refreshWallUI(); });
 $('weGo').addEventListener('click', () => { $('wEnd').hidden = true; Snd.play('tap'); refreshWallUI(); });
 
 /* ---------- an elf's panel ---------- */
@@ -9209,11 +10197,11 @@ function refreshElf() {
   const E = ELF_KINDS[s.k], st = elfStats(s.k, s.l, WL.tb), nx = s.l < ELF_MAX ? elfStats(s.k, s.l + 1, WL.tb) : null;
   elfCardIcon($('wsIcon'), s.k);
   $('wsName').textContent = E.name;
-  $('wsLvl').textContent = `Уровень ${s.l} из ${ELF_MAX}`;
+  $('wsLvl').textContent = `Уровень ${s.l} из ${ELF_MAX} · ${['нижний', 'второй', 'третий', 'четвёртый', 'верхний'][WV.sel >> 1]} балкон`;
   const rows = E.heal
-    ? [['Чинит стену', fmt(+(st.heal * 100).toFixed(1)) + '%', nx && fmt(+(nx.heal * 100).toFixed(1)) + '%'], ['Раз в', fmt(+st.cd.toFixed(2)) + ' с', null]]
-    : [['Урон', fmtCoins(Math.round(st.dmg)), nx && fmtCoins(Math.round(nx.dmg))], ['Выстрел раз в', fmt(+st.cd.toFixed(2)) + ' с', null], ['Дальность', fmt(+st.range.toFixed(1)), null]];
-  $('wsStats').innerHTML = rows.map(([k, v, n]) => `<span class="k">${k}</span><b>${v}</b><span class="nx">${n && n !== v ? '→ ' + n : ''}</span>`).join('');
+    ? [['Чинит башню', fmt(+(st.heal * 100).toFixed(1)) + '%', nx && fmt(+(nx.heal * 100).toFixed(1)) + '%'], ['Раз в', fmt(+st.cd.toFixed(2)) + ' с', null]]
+    : [['Урон', fmtCoins(Math.round(st.dmg)), nx && fmtCoins(Math.round(nx.dmg))], ['Раз в', fmt(+st.cd.toFixed(2)) + ' с', null], ['Дальность', fmt(+st.range.toFixed(1)), null]];
+  $('wsStats').innerHTML = rows.map(([k, v, n]) => `<span class="k">${k}</span><b>${v}</b><span class="nx">${n && n !== v ? '→ ' + n : ''}</span>`).join('') + `<span class="ws-d">${E.desc}</span>`;
   const up = $('wsUp'), sell = $('wsSell');
   if (s.l >= ELF_MAX) { up.disabled = true; up.textContent = 'Наивысший уровень'; }
   else { const c = elfUpCost(s.k, s.l); up.disabled = WS.coins < c; up.innerHTML = `Улучшить · ${COIN}${fmtCoins(c)}`; }
@@ -9226,19 +10214,20 @@ $('wsSell').addEventListener('click', () => {
   elfLetGo(WV.sel); closeElf(); refreshWallUI();
 });
 $('wsClose').addEventListener('click', () => { closeElf(); Snd.play('tap'); });
+// taps on the scene: an elf opens her panel, an empty place says how to fill it, the tower picks its upgrade
 let wDown = null;
 wallCv.addEventListener('pointerdown', e => { wDown = { x: e.clientX, y: e.clientY }; });
 wallCv.addEventListener('pointerup', e => {
   if (!wDown || !WL) return;
   const moved = Math.hypot(e.clientX - wDown.x, e.clientY - wDown.y); wDown = null;
   if (moved > 16) return;
-  const r = wallCv.getBoundingClientRect(), wx = (e.clientX - r.left - WV.ox) / WV.ts, wy = (e.clientY - r.top - WV.oy) / WV.ts;
-  const i = wy > ELF_Y - 1.1 && wy < ELF_Y + 0.5 ? Math.round((wx - 0.45) / 0.9) : -1;
-  if (i >= 0 && i < WALL_SLOTS && Math.abs(wx - slotX(i)) < 0.46) {
+  const r = wallCv.getBoundingClientRect(), wx = (e.clientX - r.left - WV.ox) / WV.s, wy = (e.clientY - r.top - WV.oy) / WV.s;
+  for (let i = 0; i < WALL_SLOTS; i++) if (Math.abs(wx - slotX(i)) < 0.38 && wy > slotY(i) - 1.6 && wy < slotY(i) + 0.45) {
     if (WS.elves[i]) { if (WV.sel === i) closeElf(); else openElf(i); return; }
-    closeElf(); wallToast('Свободное место на стене: наймите эльфа внизу', 2000); return;
+    closeElf(); wallToast('Свободное место на балконе: наймите эльфа внизу', 2000); return;
   }
-  if (WV.sel >= 0) closeElf();
+  if (WV.sel >= 0) { closeElf(); return; }
+  if (wx > TX0 + 0.6 && wx < 3.9 && wy > -1.8 && wy < 15.2) { if (WV.pick !== 'wall') { WV.pick = 'wall'; Snd.play('tap'); refreshWallUI(); } return; }
   if (WV.pick) { WV.pick = null; refreshWallUI(); }
 });
 
@@ -9278,7 +10267,7 @@ window.__silvenor = {
   get S() { return S; }, get QL() { return QL; }, set QL(q) { QL = q; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, mapFrame, selectCity, openMap, finish, mapPick, Mus, TRACKS, MIX, musicRender, pianoBuf, bellBuf, get M() { return M; }, get MV() { return MV; }, MAP_NODES, ROAD, roadAtD, drawWagon, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen, DEMON_ART, demonBody, get DSPR() { return DSPR; },
   build(c, r, type) { const n = S.towers.length; UI.sel = { si: -1, c, r }; UI.buildType = type; doBuild(); UI.sel = null; return S.towers.length > n; },
   freeCells, cellBlock, towerCap,
-  wall: { WB, get WS() { return WS; }, set WS(w) { WS = w; saveWall(); }, get WL() { return WL; }, WV, loadWall, wallLevel, wallStart, wallUpdate, wallBuy, elfUp, wallUpWall, wallWave, elfStats, wallMax, elfUpCost, wallUpCost, demonBlow, lvHp, lvHit, lvCoin, ELF_KINDS, openElf, closeElf, wallFrame, refreshWallUI, wallAfter },
+  wall: { WB, get WS() { return WS; }, set WS(w) { WS = w; saveWall(); }, get WL() { return WL; }, WV, loadWall, wallLevel, wallStart, wallUpdate, wallBuy, elfUp, wallUpWall, wallWave, elfStats, wallMax, elfUpCost, wallUpCost, demonBlow, lvHp, lvHit, lvCoin, ELF_KINDS, ELF_ORDER, openElf, closeElf, wallFrame, refreshWallUI, wallAfter, drawTowerElf, drawTowerScene, drawWeather, drawTowerLive, drawRift, slotX, slotY, towerTier, T_FLOORS, T_RIFT, LANDS, paintLand, paintTowerCv },
   upgrade(si) { UI.sel = { si }; upgrade(); closeSheets(); },
   upCost(t) { const nx = TOWERS[t.type].levels[t.lvl + 1]; return nx ? nx.up : 0; },
   // Android back button: returns false only on the title screen and the main menu, so the app can close
