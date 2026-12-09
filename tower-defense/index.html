@@ -431,7 +431,7 @@ details.howto li::marker{color:var(--gold)}
 
     <section id="buildSheet" class="sheet" hidden aria-label="Постройка">
       <div class="sheet-head">
-        <div><div class="sheet-title gold-text">Новый защитник</div><div class="sheet-sub">Кого поставить на площадку?</div></div>
+        <div><div class="sheet-title gold-text">Новый защитник</div><div class="sheet-sub" id="buildSub"></div></div>
         <button class="x" data-close aria-label="Закрыть">✕</button>
       </div>
       <div class="cards" id="cards"></div>
@@ -515,7 +515,8 @@ details.howto li::marker{color:var(--gold)}
         <div class="mh-head"><b id="mhTitle">Как играть</b><button class="x" id="mhClose" aria-label="Закрыть">✕</button></div>
         <p class="mh-lead">Повозка защитников едет по дороге от города к городу. Нажмите на город, чтобы поехать туда, и спасите его от демонов. После победы открывается дорога к следующему.</p>
         <ul>
-          <li>Нажмите на каменную площадку и выберите защитника. Второе нажатие на ту же карточку сразу строит.</li>
+          <li>Нажмите на любую клетку травы и выберите защитника. Второе нажатие на ту же карточку сразу строит. Ставить защитников вплотную нельзя: между ними нужна хотя бы одна свободная клетка.</li>
+          <li>Сколько защитников можно поставить, зависит от города: в первых городах шесть, дальше больше, в последних и в бесконечном режиме — десять.</li>
           <li>Охотники выходят на дорогу и держат демонов, пока их не убьют. Через несколько секунд из дома выходят новые. Точку сбора можно перенести.</li>
           <li>За каждую отбитую волну город платит монеты. Тратьте их на новых защитников или улучшения до 3 уровня.</li>
           <li>В новых городах появляются новые защитники — всего их 14: от золотого древа, которое само приносит монеты, до звездочёта, который роняет на демонов падающие звёзды. Арфистка сама не бьёт, но усиливает соседей.</li>
@@ -818,6 +819,8 @@ const TINTS = { fire: [255, 120, 30, 0.42], ice: [160, 215, 255, 0.55], shadow: 
 const demonName = (type, v) => { const D = DEMONS[type]; return v ? `${VARIANTS[v].adj[D.fem ? 1 : 0]} ${D.name[0].toLowerCase()}${D.name.slice(1)}` : D.name; };
 
 // Wave group: [demon, count, seconds between, start delay, path (-1 = alternate)]
+// slots: the stone pads of 3.3 and older. Defenders now stand on any free cell; the pads only place
+// the defenders of a battle saved by an older version.
 const LEVELS = [
   {
     name: 'Ивовый Брод', sub: 'Пограничная застава у реки', theme: 'forest', gold: 240, lives: 1500, hpMul: 0.9, variants: ['fire'], vChance: 0.15,
@@ -1086,12 +1089,11 @@ function nearestOnPath(path, x, y) {
 }
 function prepLevel(L, li) {
   const paths = L.paths.map(buildPath);
-  const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0)); // 0 free, 1 road, 2 slot
+  const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0)); // 0 grass, 1 road
   for (const wps of L.paths) for (let i = 0; i < wps.length - 1; i++) {
     let [c, r] = wps[i]; const [c2, r2] = wps[i + 1], sc = Math.sign(c2 - c), sr = Math.sign(r2 - r);
     for (;;) { if (r >= 0 && r < ROWS && c >= 0 && c < COLS) grid[r][c] = 1; if (c === c2 && r === r2) break; c += sc; r += sr; }
   }
-  for (const [c, r] of L.slots) { if (grid[r][c] === 1) console.warn('slot on road', c, r); grid[r][c] = 2; }
   // each wave group may come as one variant; fixed per city so replays look the same
   const rng = mulberry32(li * 1013 + 7);
   L.gv = L.waves.map((w, wi) => w.map(([type]) => {
@@ -4477,17 +4479,12 @@ function drawDeco(g, it) {
     line(g, x - 0.04, y - 0.26, x - 0.03, y - 0.12, 0.012, 'rgba(255,110,50,.7)');
   }
 }
-function drawSlotBase(g, x, y) {
-  shadow(g, x + 0.03, y + 0.14, 0.45, 0.21, 0.42);
-  ell(g, x, y + 0.08, 0.42, 0.22, '#465049');
-  const sg = g.createRadialGradient(x - 0.12, y - 0.05, 0.02, x, y + 0.02, 0.42);
-  sg.addColorStop(0, '#b5beb1'); sg.addColorStop(1, '#68736a');
-  ell(g, x, y + 0.02, 0.4, 0.2, sg);
-  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + 0.3; line(g, x + Math.cos(a) * 0.27, y + 0.02 + Math.sin(a) * 0.135, x + Math.cos(a) * 0.4, y + 0.02 + Math.sin(a) * 0.2, 0.012, 'rgba(40,48,42,.55)'); }
-  g.beginPath(); g.ellipse(x, y + 0.02, 0.27, 0.135, 0, 0, TAU); g.lineWidth = 0.014; g.strokeStyle = 'rgba(40,48,42,.5)'; g.stroke();
-  g.beginPath(); g.ellipse(x, y + 0.02, 0.19, 0.095, 0, 0, TAU); g.lineWidth = 0.022; g.strokeStyle = 'rgba(255,214,120,.6)'; g.stroke();
-  for (let i = 0; i < 6; i++) { const a = i * TAU / 6; circ(g, x + Math.cos(a) * 0.19, y + 0.02 + Math.sin(a) * 0.095, 0.017, 'rgba(170,255,205,.85)'); }
-  ell(g, x - 0.28, y + 0.1, 0.07, 0.034, 'rgba(90,150,80,.8)'); ell(g, x + 0.22, y - 0.06, 0.05, 0.024, 'rgba(90,150,80,.7)');
+// trampled ground under a defender: drawn into the background where one stands
+function drawFooting(g, x, y) {
+  shadow(g, x + 0.03, y + 0.12, 0.44, 0.2, 0.3);
+  ell(g, x, y + 0.06, 0.4, 0.19, 'rgba(70,52,34,.42)');
+  ell(g, x - 0.04, y + 0.03, 0.3, 0.13, 'rgba(120,96,64,.3)');
+  for (let i = 0; i < 7; i++) { const a = i * TAU / 7 + 0.4, rr = 0.33 + (i % 3) * 0.03; ell(g, x + Math.cos(a) * rr, y + 0.06 + Math.sin(a) * rr * 0.48, 0.045, 0.026, i % 2 ? '#8d887a' : '#b3ad9c'); }
 }
 // where a rift opens on the map edge, and which way is "into the map"
 function portalSpot(p) {
@@ -4506,7 +4503,7 @@ function crack(g, rng, x, y, a, n, step, rgb) {
     g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const q of pts) g.lineTo(q[0], q[1]); g.lineWidth = w; g.strokeStyle = col; g.stroke();
   }
 }
-function drawKingdom(g, L, P, rng, ex0, ex1, ey1) {
+function drawKingdom(g, L, P, rng, ex0, ex1, ey1, built) {
   const TH = THEMES[L.theme], wy = 14.42, gates = [...new Set(P.paths.map(p => p.pts[p.pts.length - 1].x))];
   CITY = { flags: [], torches: [], windows: [], gates, walk: [Math.max(0.3, ex0 + 0.3), Math.min(COLS - 0.3, ex1 - 0.3), wy - 0.1] };
   for (const gx of gates) glow(g, gx, 14.6, 3.2, 'rgba(255,205,130,.24)');
@@ -4524,6 +4521,7 @@ function drawKingdom(g, L, P, rng, ex0, ex1, ey1) {
   for (let c = 0; c < COLS; c++) {
     if (P.grid[13][c] !== 0 || P.grid[14][c] !== 0 || gates.some(gx => Math.abs(gx - (c + 0.5)) < 1.05)) continue;
     const x = c + 0.5 + (rng() - 0.5) * 0.2, top = 13.35 + rng() * 0.3, roof = TH.roofs[Math.floor(rng() * TH.roofs.length)];
+    if (built.has(13 * COLS + c)) continue; // a defender stands in front of this spire
     const sg = g.createLinearGradient(x - 0.11, 0, x + 0.11, 0); sg.addColorStop(0, '#f6f8ee'); sg.addColorStop(1, '#b6bead');
     g.fillStyle = sg; g.fillRect(x - 0.1, top + 0.2, 0.2, 14.6 - top);
     line(g, x - 0.1, top + 0.36, x + 0.1, top + 0.36, 0.022, '#d8b45a');
@@ -4580,11 +4578,20 @@ function drawKingdom(g, L, P, rng, ex0, ex1, ey1) {
     }
   }
 }
-function renderBg(li) {
-  bg.width = cv.width; bg.height = cv.height; bgFor = li;
-  const g = bgx, L = LEVELS[li], P = PREP[li], TH = THEMES[L.theme], rng = mulberry32(li * 7919 + 17);
+// cells where the current battle's defenders stand: the background clears them
+const bgBuilt = li => new Set(S && S.li === li ? S.towers.filter(Boolean).map(t => t.r * COLS + t.c) : []);
+let bgTrees = new Set(); // cells with a tree on the current background (the build hints skip them)
+// Draws the whole background, or with clip = [x, y, w, h] in cells only that part of it: the same random
+// sequence runs either way, so the patch matches what is around it.
+function renderBg(li, clip) {
+  if (!clip) { bg.width = cv.width; bg.height = cv.height; bgFor = li; }
+  const g = bgx, L = LEVELS[li], P = PREP[li], TH = THEMES[L.theme], rng = mulberry32(li * 7919 + 17), built = bgBuilt(li);
   TREE_HUE = TH.treeHue || [122, 30, 46, 0];
   g.setTransform(1, 0, 0, 1, 0, 0);
+  if (clip) {
+    const x0 = Math.floor(dpr * (offX + clip[0] * ts)), y0 = Math.floor(dpr * (offY + clip[1] * ts));
+    g.save(); g.beginPath(); g.rect(x0, y0, Math.ceil(dpr * (offX + (clip[0] + clip[2]) * ts)) - x0, Math.ceil(dpr * (offY + (clip[1] + clip[3]) * ts)) - y0); g.clip();
+  }
   g.fillStyle = '#08100d'; g.fillRect(0, 0, bg.width, bg.height);
   g.setTransform(dpr * ts, 0, 0, dpr * ts, dpr * offX, dpr * offY);
   const ex0 = -offX / ts - 0.5, ey0 = -offY / ts - 0.5, ex1 = (W - offX) / ts + 0.5, ey1 = (H - offY) / ts + 0.5, area = (ex1 - ex0) * (ey1 - ey0);
@@ -4664,22 +4671,33 @@ function renderBg(li) {
   const treeKind = (x, y) => (TH.tree !== 'dead' && corrupt(x, y) < 1 && rng() > corrupt(x, y) * 0.75) ? 'dead' : TH.tree;
   for (let r = 0; r < 13; r++) for (let c = 0; c < COLS; c++) {
     if (P.grid[r][c] !== 0) continue;
-    const x = c + 0.5 + (rng() - 0.5) * 0.3, y = r + 0.62 + (rng() - 0.5) * 0.22, cr = corrupt(x, y);
-    if (!nearRoad(c, r) && rng() < TH.treeChance) items.push({ k: 'tree', x, y, s: 0.34 + rng() * 0.14, kind: treeKind(x, y), hue: rng() });
-    else if (rng() < 0.55) items.push({ k: TH.deco[Math.floor(rng() * TH.deco.length)], x: c + 0.5 + (rng() - 0.5) * 0.5, y: r + 0.5 + (rng() - 0.5) * 0.5, dead: cr < 0.8, theme: L.theme });
+    const x = c + 0.5 + (rng() - 0.5) * 0.3, y = r + 0.62 + (rng() - 0.5) * 0.22, cr = corrupt(x, y), cell = r * COLS + c;
+    if (!nearRoad(c, r) && rng() < TH.treeChance) items.push({ k: 'tree', x, y, s: 0.34 + rng() * 0.14, kind: treeKind(x, y), hue: rng(), cell });
+    else if (rng() < 0.55) items.push({ k: TH.deco[Math.floor(rng() * TH.deco.length)], x: c + 0.5 + (rng() - 0.5) * 0.5, y: r + 0.5 + (rng() - 0.5) * 0.5, dead: cr < 0.8, theme: L.theme, cell });
   }
   const edgeTrees = (xa, xb) => { for (let x = xa; x < xb; x += 0.75) for (let y = ey0 + 0.6; y < Math.min(ey1, 14.3); y += 0.8) { const tx = x + rng() * 0.3, ty = y + rng() * 0.3; items.push({ k: 'tree', x: tx, y: ty, s: 0.36 + rng() * 0.14, kind: treeKind(tx, ty), hue: rng() }); } };
   if (ex0 < -0.4) edgeTrees(ex0 + 0.3, -0.2);
   if (ex1 > COLS + 0.4) edgeTrees(COLS + 0.4, ex1);
   items.sort((a, b) => a.y - b.y);
-  for (const it of items) { if (it.k === 'tree') drawTree(g, it.x, it.y, it.s, it.kind, it.hue); else drawDeco(g, it); }
-  for (const [c, r] of L.slots) drawSlotBase(g, c + 0.5, r + 0.5);
-  drawKingdom(g, L, P, rng, ex0, ex1, ey1);
+  if (!clip) bgTrees = new Set(items.filter(it => it.k === 'tree' && it.cell != null).map(it => it.cell));
+  // a defender's cell is cleared, and so is a tree just in front of it, which would cover its foot
+  for (const it of items) {
+    if (it.cell != null && (built.has(it.cell) || (it.k === 'tree' && built.has(it.cell - COLS)))) continue;
+    if (it.k === 'tree') drawTree(g, it.x, it.y, it.s, it.kind, it.hue); else drawDeco(g, it);
+  }
+  for (const k of built) drawFooting(g, k % COLS + 0.5, Math.floor(k / COLS) + 0.5);
+  drawKingdom(g, L, P, rng, ex0, ex1, ey1, built);
   g.setTransform(1, 0, 0, 1, 0, 0);
   const vg = g.createRadialGradient(bg.width / 2, bg.height / 2, Math.min(bg.width, bg.height) * 0.38, bg.width / 2, bg.height / 2, Math.max(bg.width, bg.height) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, L.theme === 'snow' ? 'rgba(20,30,45,.3)' : 'rgba(0,0,0,.38)');
   g.fillStyle = vg; g.fillRect(0, 0, bg.width, bg.height);
   softenLayer(bg, Math.max(0.8, dpr * ts * 0.012), 0.16);
+  if (clip) g.restore();
+}
+// after a defender is built or sold: redraw only the cells around it (a full redraw takes a noticeable moment on phones)
+function patchBg(c, r) {
+  if (bgFor !== S.li) return; // a full redraw is coming anyway
+  renderBg(S.li, [c - 0.8, r - 1.4, 2.6, 3.9]);
 }
 // living parts of the city: waving banners, torches, glowing windows, guards on the wall
 function drawKingdomLive(g, time) {
@@ -5540,13 +5558,39 @@ function newState(li, mode = 'story') {
   return {
     li, mode, L, strikes: [], paths: PREP[li].paths, gold: L.gold, lives: L.lives, maxLives: L.lives,
     wave: 0, waveActive: false, spawners: [], spawnCount: 0,
-    enemies: [], towers: L.slots.map(() => null), projectiles: [], fx: [], texts: [],
+    enemies: [], towers: [], projectiles: [], fx: [], texts: [],
     time: 0, kills: 0, over: false, shake: 0, hurt: 0, portalPulse: PREP[li].paths.map(() => 0),
   };
 }
 const stats = t => TOWERS[t.type].levels[t.lvl];
 const sellValue = t => Math.floor(t.spent * 0.6);
 const available = (type, li) => !!(S && S.L.endless) || TOWERS[type].from <= li;
+
+/* ---------- where defenders may stand ---------- */
+// Any grass cell of the field takes a defender: not the road, the top edge, a rift or the city wall,
+// and two defenders need at least one free cell between them. How many may stand grows with the city.
+const TOWER_CAP = [6, 6, 7, 7, 8, 8, 9, 9, 10, 10];
+const towerCap = () => S.L.endless ? 10 : TOWER_CAP[clamp(S.li, 0, TOWER_CAP.length - 1)];
+const towerCount = () => S.towers.reduce((n, t) => n + (t ? 1 : 0), 0);
+// why a cell cannot take a new defender, or null when it can
+function cellBlock(c, r) {
+  if (c < 0 || c >= COLS || r < 1 || r > 13) return 'edge';
+  if (PREP[S.li].grid[r][c] === 1) return 'road';
+  if (S.paths.some(p => { const s = portalSpot(p); return dist(c + 0.5, r + 0.5, s.x, s.y) < 1.25; })) return 'rift';
+  for (const t of S.towers) if (t && Math.abs(t.c - c) <= 1 && Math.abs(t.r - r) <= 1) return t.c === c && t.r === r ? 'taken' : 'near';
+  return null;
+}
+// free cells, best first: the more road within reach, the better (used by the hints and the tests)
+function freeCells() {
+  const out = [];
+  for (let r = 1; r <= 13; r++) for (let c = 0; c < COLS; c++) {
+    if (cellBlock(c, r)) continue;
+    let road = 0;
+    for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && PREP[S.li].grid[rr][cc] === 1) road += Math.abs(dr) <= 1 && Math.abs(dc) <= 1 ? 2 : 1; }
+    out.push({ c, r, road });
+  }
+  return out.sort((a, b) => b.road - a.road || a.r - b.r);
+}
 
 /* ---------- towers ---------- */
 function defaultRally(t) {
@@ -5570,9 +5614,9 @@ function syncGriffins(t) {
   const st = stats(t);
   while (t.griffins.length < st.count) t.griffins.push({ x: t.x, y: t.y - 0.95, ang: t.griffins.length * Math.PI, state: 'home', target: null, cd: 0.4 + t.griffins.length * 0.7, face: 1, moving: false });
 }
-function makeTower(type, si) {
-  const [c, r] = S.L.slots[si];
-  const t = { type, si, lvl: 0, x: c + 0.5, y: r + 0.5, cd: 0.3, spent: TOWERS[type].cost, aim: -Math.PI / 4, pop: 0, fire: 0, buff: 1, haste: 1, curse: 0 };
+// the caller pushes the new defender onto S.towers right away: its index there is t.si
+function makeTower(type, c, r) {
+  const t = { type, si: S.towers.length, c, r, lvl: 0, x: c + 0.5, y: r + 0.5, cd: 0.3, spent: TOWERS[type].cost, aim: -Math.PI / 4, pop: 0, fire: 0, buff: 1, haste: 1, curse: 0 };
   if (TOWERS[type].barracks) { t.units = []; t.rally = defaultRally(t); syncUnits(t); }
   if (type === 'griffin') { t.griffins = []; syncGriffins(t); }
   return t;
@@ -6216,23 +6260,25 @@ function drawFlag(g, x, y, a) {
 }
 function drawWorld(g, time) {
   const sel = UI.sel;
-  // slots
-  S.L.slots.forEach(([c, r], i) => {
-    if (S.towers[i]) return;
-    const x = c + 0.5, y = r + 0.52;
-    if (sel && sel.si === i) {
-      g.beginPath(); g.ellipse(x, y, 0.42, 0.22, 0, 0, TAU); g.lineWidth = 0.05; g.strokeStyle = '#f3d685'; g.stroke();
-    } else if (!S.waveActive && S.gold >= (S.cheap || CHEAPEST)) {
-      const a = 0.25 + 0.2 * Math.sin(time * 3 + i);
-      g.beginPath(); g.ellipse(x, y, 0.4, 0.21, 0, 0, TAU); g.lineWidth = 0.03; g.strokeStyle = `rgba(243,214,133,${a})`; g.stroke();
+  // the chosen free cell; before the first defender, soft marks on the best cells show where they go
+  if (sel && sel.si < 0) {
+    g.beginPath(); g.ellipse(sel.c + 0.5, sel.r + 0.52, 0.42, 0.22, 0, 0, TAU); g.lineWidth = 0.05; g.strokeStyle = '#f3d685'; g.stroke();
+  } else if (!sel && !S.waveActive && UI.rally == null && !towerCount() && S.gold >= (S.cheap || CHEAPEST)) {
+    if (!S.hintCells) { // the best cells, spaced as defenders must be
+      S.hintCells = [];
+      for (const f of freeCells()) if (S.hintCells.length < 6 && f.road >= 4 && !bgTrees.has(f.r * COLS + f.c) && !S.hintCells.some(h => Math.abs(h.c - f.c) <= 1 && Math.abs(h.r - f.r) <= 1)) S.hintCells.push(f);
     }
-  });
+    S.hintCells.forEach((f, i) => {
+      const a = 0.22 + 0.18 * Math.sin(time * 3 + i);
+      g.beginPath(); g.ellipse(f.c + 0.5, f.r + 0.52, 0.4, 0.21, 0, 0, TAU); g.lineWidth = 0.03; g.strokeStyle = `rgba(243,214,133,${a})`; g.stroke();
+    });
+  }
   // ranges
   const ringColor = type => TOWERS[type].barracks ? '134,215,160' : type === 'bard' ? '200,170,255' : '233,196,106';
   if (sel) {
-    const t = S.towers[sel.si], [c, r] = S.L.slots[sel.si];
+    const t = S.towers[sel.si];
     if (t) { if (stats(t).range) rangeCircle(g, t.x, t.y, stats(t).range, ringColor(t.type)); }
-    else if (UI.buildType && available(UI.buildType, S.li) && TOWERS[UI.buildType].levels[0].range) rangeCircle(g, c + 0.5, r + 0.5, TOWERS[UI.buildType].levels[0].range, ringColor(UI.buildType));
+    else if (UI.buildType && available(UI.buildType, S.li) && TOWERS[UI.buildType].levels[0].range) rangeCircle(g, sel.c + 0.5, sel.r + 0.5, TOWERS[UI.buildType].levels[0].range, ringColor(UI.buildType));
   }
   if (UI.rally != null) { const t = S.towers[UI.rally]; if (t) rangeCircle(g, t.x, t.y, stats(t).range, '134,215,160'); }
   // rally flags
@@ -6487,7 +6533,7 @@ function demonIcon(key) {
 const el = {
   lives: $('lives'), gold: $('gold'), goldStat: $('goldStat'), waveNum: $('waveNum'),
   speedBtn: $('speedBtn'), pauseBtn: $('pauseBtn'), toast: $('toast'), banner: $('banner'),
-  buildSheet: $('buildSheet'), towerSheet: $('towerSheet'), cards: $('cards'), buildDesc: $('buildDesc'), buildBtn: $('buildBtn'),
+  buildSheet: $('buildSheet'), towerSheet: $('towerSheet'), cards: $('cards'), buildSub: $('buildSub'), buildDesc: $('buildDesc'), buildBtn: $('buildBtn'),
   tIcon: $('tIcon'), tName: $('tName'), tLvl: $('tLvl'), tStats: $('tStats'), upBtn: $('upBtn'), rallyBtn: $('rallyBtn'), sellBtn: $('sellBtn'),
   nextLbl: $('nextLbl'), foes: $('foes'), waveBtn: $('waveBtn'), rallyCancel: $('rallyCancel'),
   menu: $('menu'), pause: $('pause'), end: $('end'), soundBtn: $('soundBtn'), gfxBtn: $('gfxBtn'),
@@ -6515,8 +6561,7 @@ el.cards.querySelectorAll('.card').forEach(b => {
   b.addEventListener('click', () => selectBuild(b.dataset.type));
 });
 
-function placeSheet(sheet, si) {
-  const [, r] = S.L.slots[si];
+function placeSheet(sheet, r) {
   const sy = offY + (r + 0.5) * ts;
   const top = sy > H * 0.52;
   sheet.classList.toggle('at-top', top); sheet.classList.toggle('at-bottom', !top);
@@ -6525,12 +6570,12 @@ function closeSheets() {
   el.buildSheet.hidden = true; el.towerSheet.hidden = true;
   UI.sel = null; UI.buildType = null; UI.sellArm = 0;
 }
-function openBuild(si) {
-  UI.sel = { si }; UI.buildType = null; UI.sellArm = 0;
+function openBuild(c, r) {
+  UI.sel = { si: -1, c, r }; UI.buildType = null; UI.sellArm = 0;
   el.towerSheet.hidden = true;
   refreshBuild();
   el.toast.hidden = true; // the hint would cover the panel header on short screens
-  placeSheet(el.buildSheet, si); el.buildSheet.hidden = false;
+  placeSheet(el.buildSheet, r); el.buildSheet.hidden = false;
   Snd.play('tap');
 }
 function selectBuild(type) {
@@ -6544,6 +6589,7 @@ function layoutCards() {
   el.cards.style.gridTemplateColumns = `repeat(${n === 4 || n > 6 ? 4 : 3},minmax(0,1fr))`;
 }
 function refreshBuild() {
+  el.buildSub.textContent = `Защитников ${towerCount()} из ${towerCap()}`;
   el.cards.querySelectorAll('.card').forEach(b => {
     const T = TOWERS[b.dataset.type];
     b.setAttribute('aria-pressed', String(UI.buildType === b.dataset.type));
@@ -6563,12 +6609,12 @@ function refreshBuild() {
 }
 function doBuild() {
   if (!UI.sel || !UI.buildType) return;
-  const si = UI.sel.si, T = TOWERS[UI.buildType];
-  if (S.towers[si] || S.gold < T.cost || !available(UI.buildType, S.li) || !S.loadout.includes(UI.buildType)) return;
+  const { si, c, r } = UI.sel, T = TOWERS[UI.buildType];
+  if (si >= 0 || cellBlock(c, r) || towerCount() >= towerCap() || S.gold < T.cost || !available(UI.buildType, S.li) || !S.loadout.includes(UI.buildType)) return;
   S.gold -= T.cost;
-  const t = makeTower(UI.buildType, si);
-  t.pop = 0.35; S.towers[si] = t;
-  if (S.towers.filter(Boolean).length === 1) el.toast.hidden = true;
+  const t = makeTower(UI.buildType, c, r);
+  t.pop = 0.35; S.towers.push(t); patchBg(c, r);
+  if (towerCount() === 1) el.toast.hidden = true;
   burst(t.x, t.y + 0.2, 14, 'rgba(200,190,160,.8)', 1.2, 0.5, 0.06, 0.3);
   Snd.play('build');
   closeSheets();
@@ -6591,11 +6637,12 @@ function statRows(type, st) {
   return [['Усиление урона', '+' + pc(st.boost)], ['Ускорение', st.haste ? '+' + pc(st.haste) : 'нет'], ['Лечение', st.heal + ' в секунду'], ['Радиус песни', fmt(st.range)]];
 }
 function openTower(si) {
-  UI.sel = { si }; UI.buildType = null; UI.sellArm = 0;
+  const t = S.towers[si];
+  UI.sel = { si, c: t.c, r: t.r }; UI.buildType = null; UI.sellArm = 0;
   el.buildSheet.hidden = true;
   refreshTower();
   el.toast.hidden = true;
-  placeSheet(el.towerSheet, si); el.towerSheet.hidden = false;
+  placeSheet(el.towerSheet, t.r); el.towerSheet.hidden = false;
   Snd.play('tap');
 }
 function refreshTower() {
@@ -6628,7 +6675,7 @@ function sell() {
   if (!UI.sellArm) { UI.sellArm = 1; refreshTower(); setTimeout(() => { if (UI.sellArm && !el.towerSheet.hidden) { UI.sellArm = 0; refreshTower(); } }, 2600); return; }
   S.gold += sellValue(t);
   if (t.units) for (const u of t.units) dropHold(u);
-  S.towers[t.si] = null;
+  S.towers[t.si] = null; patchBg(t.c, t.r);
   burst(t.x, t.y, 14, '#f3d685', 1.2, 0.6, 0.05, 0.5);
   Snd.play('coin');
   closeSheets();
@@ -6732,6 +6779,7 @@ function showMenu(screen = 'menu') {
 }
 function startLevel(li, mode = 'story', loadout = null) {
   S = newState(li, mode); amb.length = 0; UI.lo = null;
+  bgFor = -1; // the background shows where defenders stand, so a new battle starts from a clean one
   if (mode === 'story') store.set('silvenor.mapAt', li);
   S.town = townBonus();
   S.maxLives = S.lives = Math.round(S.maxLives * S.town.lives);
@@ -6749,9 +6797,9 @@ function startLevel(li, mode = 'story', loadout = null) {
   const fresh = mode === 'story' && li > 0 ? S.loadout.filter(k => TOWERS[k].from === li) : [];
   if (fresh.length) setTimeout(() => {
     if (!S || S.li !== li || S.waveActive) return;
-    toast(fresh.length > 1 ? `Новые защитники — ${fresh.map(k => TOWERS[k].name).join(' и ')}. Найдите их на каменных площадках.` : `Новый защитник — ${TOWERS[fresh[0]].name}. ${TOWERS[fresh[0]].desc}`, 6500);
+    toast(fresh.length > 1 ? `Новые защитники — ${fresh.map(k => TOWERS[k].name).join(' и ')}. Они уже в списке постройки.` : `Новый защитник — ${TOWERS[fresh[0]].name}. ${TOWERS[fresh[0]].desc}`, 6500);
   }, 1800);
-  setTimeout(() => { if (S && S.li === li && S.wave === 0 && !S.waveActive && S.towers.every(t => !t)) toast('Нажмите на каменную площадку у дороги, чтобы поставить защитника', 5000); }, 1500);
+  setTimeout(() => { if (S && S.li === li && S.wave === 0 && !S.waveActive && S.towers.every(t => !t)) toast('Нажмите на траву у дороги, чтобы поставить защитника. Между защитниками нужна свободная клетка', 5500); }, 1500);
 }
 function finish(win) {
   S.over = true; S.waveActive = false; clearResume();
@@ -7625,16 +7673,25 @@ cv.addEventListener('pointerup', e => {
 cv.addEventListener('pointercancel', () => { down = null; });
 function tap(px, py) {
   if (!S || S.over || UI.paused) return;
-  const r = cv.getBoundingClientRect();
-  const wx = (px - r.left - offX) / ts, wy = (py - r.top - offY) / ts;
+  const box = cv.getBoundingClientRect();
+  const wx = (px - box.left - offX) / ts, wy = (py - box.top - offY) / ts;
   if (UI.rally != null) { setRally(wx, wy); return; }
-  let best = -1, bd = 0.62;
-  S.L.slots.forEach(([c, rr], i) => { const d = dist(wx, wy, c + 0.5, rr + 0.45); if (d < bd) { bd = d; best = i; } });
+  // a defender is picked by its own cell first, then by its body, which reaches up into the cell above
+  const c = Math.floor(wx), r = Math.floor(wy);
+  let best = S.towers.findIndex(t => t && t.c === c && t.r === r);
   if (best < 0) S.towers.forEach((t, i) => { if (t && Math.abs(wx - t.x) < 0.36 && wy > t.y - 0.95 && wy < t.y + 0.35) best = i; });
   if (best >= 0) {
-    if (UI.sel && UI.sel.si === best) { closeSheets(); return; }
-    if (S.towers[best]) openTower(best); else openBuild(best);
-  } else closeSheets();
+    if (UI.sel && UI.sel.si === best) closeSheets(); else openTower(best);
+    return;
+  }
+  const why = cellBlock(c, r), was = UI.sel;
+  if (was && was.si < 0 && was.c === c && was.r === r) { closeSheets(); return; }
+  if (!why && towerCount() < towerCap()) { openBuild(c, r); return; }
+  closeSheets();
+  if (was) return; // a tap beside an open panel only closes it
+  if (!why) toast(`Больше защитников не поставить: в этом городе их может быть ${towerCap()}. Улучшайте тех, что есть, или продайте одного`, 3400, true);
+  else if (why === 'near') toast('Слишком близко: между защитниками нужна хотя бы одна свободная клетка', 2400, true);
+  else if (why === 'rift') toast('У разлома строить нельзя', 1800, true);
 }
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
 el.buildBtn.addEventListener('click', doBuild);
@@ -8420,7 +8477,7 @@ function frame(now) {
 function snapshot() {
   if (!S || S.over) return { screen: 'menu' };
   if (S.waveActive && S.wSnap) return S.wSnap;
-  return { li: S.li, mode: S.mode, wave: S.wave, gold: S.gold, lives: S.lives, speed: UI.speed, loadout: S.loadout, towers: S.towers.map(t => t && { type: t.type, lvl: t.lvl, spent: t.spent, rally: t.rally || null }) };
+  return { li: S.li, mode: S.mode, wave: S.wave, gold: S.gold, lives: S.lives, speed: UI.speed, loadout: S.loadout, towers: S.towers.filter(Boolean).map(t => ({ type: t.type, c: t.c, r: t.r, lvl: t.lvl, spent: t.spent, rally: t.rally || null })) };
 }
 function start(data) {
   applyGfx();
@@ -8431,12 +8488,17 @@ function start(data) {
     S.wave = clamp(data.wave | 0, 0, S.L.waves.length - 1);
       S.gold = data.gold | 0; S.lives = data.lives | 0 || S.maxLives;
     data.towers.forEach((d, i) => {
-      if (!d || !TOWERS[d.type] || i >= S.towers.length || !available(d.type, S.li)) return;
-      const t = makeTower(d.type, i);
+      if (!d || !TOWERS[d.type] || !available(d.type, S.li)) return;
+      // 3.3 and older kept defenders by pad number: they come back on their pads as they stood
+      const old = d.c == null, cell = old ? S.L.slots[i] : [d.c | 0, d.r | 0];
+      if (!cell) return;
+      const why = cellBlock(cell[0], cell[1]);
+      if (old ? why === 'road' || why === 'taken' || why === 'edge' : why || towerCount() >= towerCap()) return;
+      const t = makeTower(d.type, cell[0], cell[1]);
       t.lvl = clamp(d.lvl | 0, 0, 2); t.spent = d.spent | 0;
       if (t.units) { syncUnits(t); if (d.rally) t.rally = d.rally; }
       if (t.griffins) syncGriffins(t);
-      S.towers[i] = t;
+      S.towers.push(t);
     });
     UI.speed = clamp(data.speed | 0, 1, 3) || 1; el.speedBtn.textContent = '×' + UI.speed;
     setFooter();
@@ -8445,7 +8507,8 @@ function start(data) {
 }
 window.__silvenor = {
   get S() { return S; }, get QL() { return QL; }, set QL(q) { QL = q; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, mapFrame, selectCity, openMap, finish, mapPick, Mus, TRACKS, MIX, musicRender, pianoBuf, bellBuf, get M() { return M; }, get MV() { return MV; }, MAP_NODES, ROAD, roadAtD, drawWagon, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen, DEMON_ART, demonBody, get DSPR() { return DSPR; },
-  build(si, type) { UI.sel = { si }; UI.buildType = type; doBuild(); return !!S.towers[si]; },
+  build(c, r, type) { const n = S.towers.length; UI.sel = { si: -1, c, r }; UI.buildType = type; doBuild(); UI.sel = null; return S.towers.length > n; },
+  freeCells, cellBlock, towerCap,
   upgrade(si) { UI.sel = { si }; upgrade(); closeSheets(); },
   upCost(t) { const nx = TOWERS[t.type].levels[t.lvl + 1]; return nx ? nx.up : 0; },
   // Android back button: returns false only on the title screen and the main menu, so the app can close
