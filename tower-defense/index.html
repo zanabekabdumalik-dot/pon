@@ -289,13 +289,16 @@ details.howto li::marker{color:var(--gold)}
 .town .gear{top:12px}
 .town-toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:3;max-width:90%;padding:8px 16px;border-radius:999px;font-weight:800;font-size:15px;color:#2a1500;
   background:linear-gradient(180deg,#ffe68f,#f2a83c);box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.town-bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
-.town-bottom .mode{padding:10px 10px;gap:8px;border-radius:16px;min-width:0}
-.town-bottom .mode-ic{width:36px;height:36px;border-radius:11px}
-.town-bottom .mode-ic svg{width:26px;height:26px}
-.town-bottom .mode-txt b{font-size:19px;white-space:nowrap}
-.town-bottom .mode-txt span{font-size:12.5px}
-@media (max-width:360px){ .town-bottom .mode-ic{display:none} .town-bottom .mode-txt b{font-size:17px} .res{font-size:14.5px;padding:3px 9px 3px 5px} .res svg{width:19px;height:19px} }
+.town-bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 8px}
+.town-bottom .mode{flex-direction:column;justify-content:center;text-align:center;padding:8px 5px 9px;gap:4px;border-radius:16px;min-width:0}
+.town-bottom .mode-ic{width:34px;height:34px;border-radius:11px}
+.town-bottom .mode-ic svg{width:25px;height:25px}
+.town-bottom .mode-txt{align-items:center;gap:2px;width:100%}
+.town-bottom .mode-txt b{font-size:19px;font-size:clamp(15px,4.5vw,21px);white-space:nowrap}
+.town-bottom .mode-txt span{font-size:12px;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:600px){ .town-bottom{gap:10px;padding:10px} .town-bottom .mode{flex-direction:row;text-align:left;gap:10px;padding:10px 12px} .town-bottom .mode-txt{align-items:flex-start} }
+@media (max-width:360px){ .town-bottom .mode-ic{display:none} .res{font-size:14.5px;padding:3px 9px 3px 5px} .res svg{width:19px;height:19px} }
+@media (max-height:600px){ .town-bottom .mode-ic{display:none} }
 .bsheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;max-height:72%;overflow-y:auto;padding:12px 14px 12px;border-radius:18px;
   background:linear-gradient(180deg,rgba(36,92,70,.97),rgba(14,40,30,.97));border:1.5px solid var(--line-gold);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .bs-head{display:flex;align-items:center;gap:10px}
@@ -339,6 +342,9 @@ details.howto li::marker{color:var(--gold)}
 .mode-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
 .mode-ic svg{width:32px;height:32px;fill:#ffe08a;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .mode.endless .mode-ic svg{fill:#e2ccff}
+.mode.wallb{border-color:#ffab7a;background:linear-gradient(115deg,#b04a2a 0%,#3c120a 100%)}
+.mode.wallb::after{background:radial-gradient(circle,rgba(255,170,110,.35),transparent 70%)}
+.mode.wallb .mode-ic svg{fill:#ffe0c4}
 .mode-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .mode-txt b{font-family:var(--font-display);font-size:27px;line-height:1;font-weight:700;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .mode-txt span{font-size:14px;color:#e6f3ec;font-weight:700}
@@ -368,6 +374,64 @@ details.howto li::marker{color:var(--gold)}
 .lvl .rec{grid-column:1;font-size:13px;font-weight:800;color:#e2ccff}
 .lvl .best{position:relative;z-index:1;grid-row:1/4;grid-column:2;text-align:center;font-weight:800;font-size:12px;color:#e2ccff;line-height:1.1}
 .lvl .best b{display:block;font-family:var(--font-display);font-size:30px;color:#fff;text-shadow:0 0 12px rgba(200,150,255,.8)}
+
+
+/* The Wall: the field above, the elves on the wall, the shop below */
+.screen.wallm{padding:0;overflow:hidden;background:#08100d}
+#wallCv{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:manipulation}
+.w-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 10px 12px;
+  background:linear-gradient(180deg,rgba(6,10,8,.85),rgba(6,10,8,.45) 70%,rgba(6,10,8,0));pointer-events:none}
+.w-top>*{pointer-events:auto}
+.w-hp{flex:1;min-width:0;max-width:300px;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 7px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(20,14,6,.85),rgba(10,8,4,.85));border:1px solid rgba(255,209,102,.55);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.w-hp svg{width:22px;height:22px;flex:none}
+.w-bar{flex:1;min-width:24px;height:10px;border-radius:6px;background:#3a0c12;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.w-bar i{display:block;height:100%;width:100%;background:linear-gradient(180deg,#a8ec76,#3aa067);transition:width .15s linear}
+.w-hp.low .w-bar i{background:linear-gradient(180deg,#ff8a7a,#d02a3a)}
+.w-hp b{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.w-coins{flex:none;margin-left:auto}
+.w-coins .coin{width:22px;height:22px}
+.w-coins.bump{animation:wBump .3s ease-out}
+@keyframes wBump{40%{transform:scale(1.12)}}
+.w-speed{flex:none;width:46px;height:40px;border-radius:13px;padding:0;font-size:17px;font-weight:800;color:#fff;
+  border:1px solid #7fd6ff;background:linear-gradient(180deg,#3a8cc4,#1d5682);box-shadow:0 3px 0 #0b2a44,inset 0 1px 0 rgba(255,255,255,.25)}
+.w-toast{top:64px}
+.wallm .banner{top:24%}
+.w-panel{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:7px;padding:9px 10px 10px;
+  background:linear-gradient(180deg,#143f2f 0%,#0b271d 100%);box-shadow:0 -4px 16px rgba(0,0,0,.45);border-top:1.5px solid var(--line-gold)}
+.w-panel>*{width:100%;max-width:520px;margin:0 auto}
+.w-head{display:flex;align-items:center;gap:10px}
+.w-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.w-t b{font-family:var(--font-display);font-size:25px;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
+.w-t span{font-size:12.5px;font-weight:800;color:#bfe0cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wGo{min-width:136px;padding:10px 14px;font-size:19px}
+#wGo:not(:disabled){animation:callGlow 1.8s ease-in-out infinite}
+.w-info{height:46px;display:flex;align-items:center;gap:9px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 2px}
+.w-info::-webkit-scrollbar{display:none}
+.w-info .foe{width:42px;height:42px;border-radius:12px}
+.w-info .foe img{width:38px;height:38px;left:1px;top:1px}
+.w-info .foe .n{font-size:12px;min-width:22px;padding:0 5px;right:-5px;bottom:-4px}
+.w-info .foe.boss{width:46px}
+.w-desc{font-size:13.5px;line-height:1.25;color:#eef7f1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.w-desc b{color:#ffe1a8}
+.wallm .cards{gap:6px}
+.wallm .card{padding:4px 2px 5px;gap:0}
+.wallm .card canvas{width:34px;height:34px}
+.wallm .card .nm{font-size:12px}
+.wallm .card .cost{font-size:13.5px}
+.wallm .card[data-k="auto"] .cost{color:#e2ccff}
+.wallm .card.on{border-color:#c4a0ff;box-shadow:0 0 0 2px rgba(196,160,255,.35),0 0 16px rgba(170,120,255,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.wallm .card.on .cost{color:#fff}
+.wallm .card.full canvas,.wallm .card.full .cost{opacity:.45}
+.wallm .sheet{z-index:5}
+.w-end{position:absolute;top:0;right:0;bottom:0;left:0;z-index:7;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,10,7,.55)}
+.we-box{width:min(400px,100%);padding:16px 18px 16px;border-radius:20px;text-align:center;display:flex;flex-direction:column;gap:10px;animation:fromBottom .25s ease-out;
+  background:linear-gradient(180deg,rgba(36,92,70,.97),rgba(14,40,30,.97));border:1.5px solid var(--line-gold);box-shadow:0 12px 34px rgba(0,0,0,.6)}
+.w-end.lost .we-box{background:linear-gradient(180deg,rgba(110,28,30,.97),rgba(40,8,10,.97));border-color:#ff9a7a}
+.we-box b{font-family:var(--font-display);font-size:32px;line-height:1.05;color:#ffe1a8;text-shadow:0 2px 0 rgba(0,0,0,.5);text-wrap:balance}
+.we-box p{margin:0;font-size:15px;line-height:1.4;color:#f2f8f4;text-wrap:pretty}
+.we-box p .coin{width:1.2em;height:1.2em;vertical-align:-0.25em}
+@media (max-height:660px){ .w-info{height:40px} .w-info .foe{width:36px;height:36px} .w-info .foe img{width:33px;height:33px} .wallm .card canvas{width:28px;height:28px} .w-t b{font-size:22px} }
 
 @media (max-height:640px){
   .mode{padding:12px 14px}
@@ -479,6 +543,10 @@ details.howto li::marker{color:var(--gold)}
         <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 8.2c-2.1 0-3.8 1.7-3.8 3.8s1.7 3.8 3.8 3.8c3 0 4.8-3.8 5.4-3.8s2.4 3.8 5.4 3.8c2.1 0 3.8-1.7 3.8-3.8s-1.7-3.8-3.8-3.8c-3 0-4.8 3.8-5.4 3.8S9.6 8.2 6.6 8.2zm0 2.2c1.5 0 2.8 1.6 3.7 1.6-.9 0-2.2 1.6-3.7 1.6a1.6 1.6 0 0 1 0-3.2zm10.8 0a1.6 1.6 0 0 1 0 3.2c-1.5 0-2.8-1.6-3.7-1.6.9 0 2.2-1.6 3.7-1.6z"/></svg></span>
         <span class="mode-txt"><b>Бесконечный</b><span id="endlessSub">Волны без конца</span></span>
       </button>
+      <button class="mode wallb" id="wallBtn">
+        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 22V10h3.2v2.4h2.6V10H11v2.4h2V10h3.2v2.4h2.6V10H22v12h-6.5v-3.5a3.5 3.5 0 0 0-7 0V22z"/><path d="M6 2.6l9.6 4.2-.6 1.4-2.9-1.2.2 1.6-1.6.3-.6-2.5L5.4 4z"/><path d="M16.8 5.2l2.6.2-1.7 2.1z"/></svg></span>
+        <span class="mode-txt"><b>Стена</b><span id="wallSub">Сто волн демонов</span></span>
+      </button>
     </div>
     <div class="raid-card" id="raidCard" hidden role="alertdialog" aria-labelledby="rcTitle">
       <div class="rc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3c1 3 2 5 4.5 6.2C9.6 8.5 10.8 8 12 8s2.4.5 3.5 1.2C18 8 19 6 20 3c.6 3.4-.2 6.6-2.6 8.6.4.8.6 1.6.6 2.4 0 3.9-2.7 7-6 7s-6-3.1-6-7c0-.8.2-1.6.6-2.4C4.2 9.6 3.4 6.4 4 3z" fill="#c8402c"/><path d="M8.5 13.5l2.3 1-2.3.8zm7 0l-2.3 1 2.3.8z" fill="#ffd84a"/><path d="M10 18h4l-2 1.6z" fill="#2a0204"/></svg><b id="rcTitle"></b></div>
@@ -527,6 +595,35 @@ details.howto li::marker{color:var(--gold)}
           <li>В конце каждого города приходит босс, и каждый следующий сильнее предыдущего. Если босс дойдёт до ворот, город падёт сразу.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="wall" class="screen wallm" hidden aria-label="Стена">
+    <canvas id="wallCv"></canvas>
+    <div class="w-top" id="wTop">
+      <button class="back-btn" data-back aria-label="В город">‹</button>
+      <div class="w-hp" title="Прочность стены"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V8h3.4v2.6h2.8V8h3.6v2.6h0.4V8h3.6v2.6h2.8V8H22v13z" fill="#d9dfd3"/><path d="M2 14h20M2 17.5h20M8 14v3.5M16 14v3.5M12 17.5V21M5 10.6v3.4M19 10.6v3.4" stroke="#8a948c" stroke-width="1"/></svg><span class="w-bar"><i id="wHpFill"></i></span><b id="wHp">150</b></div>
+      <span class="res w-coins" id="wCoinStat" title="Монеты — на эльфов и стену"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><use href="#coinSym"/></svg><b id="wCoins">0</b></span>
+      <button class="w-speed" id="wSpeed" aria-label="Скорость боя">×1</button>
+    </div>
+    <div class="banner" id="wBanner" hidden><b></b><span></span></div>
+    <div class="toast w-toast" id="wToast" hidden></div>
+    <div class="w-panel" id="wPanel">
+      <div class="w-head"><div class="w-t"><b id="wLvl">Уровень 1</b><span id="wSub"></span></div><button class="primary" id="wGo">В бой!</button></div>
+      <div class="w-info" id="wInfo"></div>
+      <div class="cards" id="wCards"></div>
+    </div>
+    <section class="sheet at-bottom" id="wSheet" hidden aria-label="Эльф">
+      <div class="sheet-head">
+        <div class="th"><canvas id="wsIcon"></canvas><div><div class="sheet-title gold-text" id="wsName"></div><div class="sheet-sub" id="wsLvl"></div></div></div>
+        <button class="x" id="wsClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="stats" id="wsStats"></div>
+      <button class="primary wide" id="wsUp"></button>
+      <div class="btn-row"><button class="ghost red" id="wsSell"></button></div>
+    </section>
+    <div class="w-end" id="wEnd" hidden role="dialog" aria-labelledby="weTitle">
+      <div class="we-box"><b id="weTitle"></b><p id="weText"></p><button class="primary wide" id="weGo"></button></div>
     </div>
   </section>
 
@@ -3954,12 +4051,31 @@ function drawHeroElf(g, h, x, y, f, t) {
   const aim = h.aim != null ? h.aim : (f > 0 ? -0.15 : Math.PI + 0.15), bx = x + Math.cos(aim) * 0.11, by = hy - 0.12 + Math.sin(aim) * 0.11;
   line(g, x + f * 0.03, hy - 0.16, bx, by, 0.028, c(P.tunic));
   g.save(); g.translate(bx, by); g.rotate(aim);
+  if (h.weapon) { elfWeapon(g, h.weapon, h.shot); g.restore(); return; }
   g.beginPath(); g.arc(-0.02, 0, 0.17, -1.25, 1.25); g.lineWidth = 0.03; g.strokeStyle = '#e9d39a'; g.stroke();
   for (const s of [-1, 1]) circ(g, Math.cos(1.25) * 0.17 - 0.02, s * Math.sin(1.25) * 0.17, 0.016, '#e9c46a');
   const pull = h.shot > 0 ? 0 : 0.07, ex = Math.cos(1.25) * 0.17 - 0.02, ey = Math.sin(1.25) * 0.17;
   g.beginPath(); g.moveTo(ex, -ey); g.lineTo(-pull - 0.02, 0); g.lineTo(ex, ey); g.lineWidth = 0.01; g.strokeStyle = '#f2f6ea'; g.stroke();
   if (h.shot <= 0) { line(g, -pull - 0.02, 0, 0.21, 0, 0.016, '#d8c49a'); poly(g, [0.26, 0, 0.2, -0.026, 0.2, 0.026], '#e8f4ff'); }
   g.restore();
+}
+// the other weapons of the elves on the Wall, drawn in the hand's frame (x along the aim): a javelin and a crossbow
+function elfWeapon(g, kind, shot) {
+  if (kind === 'spear') {
+    if (shot > 0) { circ(g, 0.02, 0, 0.026, '#f2dcbc'); return; } // thrown: the hand is empty for a moment
+    line(g, -0.3, 0, 0.27, 0, 0.026, '#8a6236');
+    poly(g, [0.38, 0, 0.26, -0.038, 0.26, 0.038], '#d6dde2'); line(g, 0.27, 0, 0.36, 0, 0.008, '#f6fbff');
+    poly(g, [-0.2, 0, -0.27, -0.045, -0.24, 0, -0.27, 0.045], '#c94a3a');
+    circ(g, 0.02, 0, 0.026, '#f2dcbc');
+    return;
+  }
+  // crossbow: stock, steel limbs across the front, the string drawn back to the nut with a bolt on it
+  line(g, -0.12, 0, 0.2, 0, 0.05, '#6a4424'); line(g, -0.12, 0.012, 0.18, 0.012, 0.014, '#4a2e16');
+  const sx = shot > 0 ? 0.16 : 0.04;
+  g.beginPath(); g.moveTo(0.15, -0.16); g.quadraticCurveTo(0.22, 0, 0.15, 0.16); g.lineWidth = 0.028; g.strokeStyle = '#b8c2c8'; g.stroke();
+  g.beginPath(); g.moveTo(0.15, -0.16); g.lineTo(sx, 0); g.lineTo(0.15, 0.16); g.lineWidth = 0.009; g.strokeStyle = '#f2f6ea'; g.stroke();
+  if (shot <= 0) { line(g, sx, 0, 0.27, 0, 0.018, '#e8f4ff'); poly(g, [0.31, 0, 0.26, -0.024, 0.26, 0.024], '#cfe8ff'); }
+  circ(g, 0.2, 0, 0.022, '#e9c46a'); circ(g, -0.02, 0.03, 0.026, '#f2dcbc');
 }
 const MAGE_PAL = { robe: '#2b3f9a', robe2: '#4a5fd0', hair: '#e6ecf8', hair2: '#f2f6ff' };
 function drawHeroMage(g, h, x, y, f, t) {
@@ -3983,7 +4099,7 @@ function drawHeroMage(g, h, x, y, f, t) {
   const cast = h.shot > 0 ? h.shot / 0.25 : 0, sxp = x + f * (0.16 + cast * 0.04), syt = y - 0.6 - cast * 0.04;
   line(g, x + f * 0.03, top + 0.12, x + f * 0.15, top + 0.16, 0.03, c(P.robe));
   line(g, sxp - f * 0.01, y - 0.02, sxp, syt, 0.024, '#8a6a44');
-  glow(g, sxp, syt - 0.04, 0.17 + cast * 0.12, `rgba(150,200,255,${0.5 + cast * 0.4})`);
+  glow(g, sxp, syt - 0.04, 0.17 + cast * 0.12, `rgba(${h.glow || '150,200,255'},${0.5 + cast * 0.4})`);
   const st = [];
   for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4 + t * 0.8, r = i % 2 ? 0.022 : 0.055; st.push(sxp + Math.cos(a) * r, syt - 0.04 + Math.sin(a) * r); }
   poly(g, st, '#e8f6ff');
@@ -4585,14 +4701,21 @@ let bgTrees = new Set(); // cells with a tree on the current background (the bui
 // sequence runs either way, so the patch matches what is around it.
 function renderBg(li, clip) {
   if (!clip) { bg.width = cv.width; bg.height = cv.height; bgFor = li; }
-  const g = bgx, L = LEVELS[li], P = PREP[li], TH = THEMES[L.theme], rng = mulberry32(li * 7919 + 17), built = bgBuilt(li);
+  const trees = paintField(bg, { dpr, ts, offX, offY, W, H }, LEVELS[li], PREP[li], li * 7919 + 17, bgBuilt(li), clip);
+  if (!clip) bgTrees = trees;
+}
+// The battlefield of theme L.theme with the roads of P into canvas cv at view V (scale, offsets, size), the city wall at
+// the bottom. Also used by the Wall, where P has no roads (P.open keeps trees to the edges, P.rift scorches the top).
+// Returns the cells that hold a tree.
+function paintField(cv, V, L, P, seed, built, clip) {
+  const { dpr, ts, offX, offY, W, H } = V, g = cv.getContext('2d'), TH = THEMES[L.theme], rng = mulberry32(seed);
   TREE_HUE = TH.treeHue || [122, 30, 46, 0];
   g.setTransform(1, 0, 0, 1, 0, 0);
   if (clip) {
     const x0 = Math.floor(dpr * (offX + clip[0] * ts)), y0 = Math.floor(dpr * (offY + clip[1] * ts));
     g.save(); g.beginPath(); g.rect(x0, y0, Math.ceil(dpr * (offX + (clip[0] + clip[2]) * ts)) - x0, Math.ceil(dpr * (offY + (clip[1] + clip[3]) * ts)) - y0); g.clip();
   }
-  g.fillStyle = '#08100d'; g.fillRect(0, 0, bg.width, bg.height);
+  g.fillStyle = '#08100d'; g.fillRect(0, 0, cv.width, cv.height);
   g.setTransform(dpr * ts, 0, 0, dpr * ts, dpr * offX, dpr * offY);
   const ex0 = -offX / ts - 0.5, ey0 = -offY / ts - 0.5, ex1 = (W - offX) / ts + 0.5, ey1 = (H - offY) / ts + 0.5, area = (ex1 - ex0) * (ey1 - ey0);
   const base = g.createLinearGradient(0, 0, 0, ROWS);
@@ -4663,6 +4786,12 @@ function renderBg(li, clip) {
     }
     g.restore();
   }
+  if (P.rift) { // the Wall: the sky-wide rift along the top scorches the field below it
+    const rg = g.createLinearGradient(0, ey0, 0, 3.6);
+    rg.addColorStop(0, 'rgba(36,6,6,.95)'); rg.addColorStop(0.4, 'rgba(46,8,8,.6)'); rg.addColorStop(1, 'rgba(40,8,8,0)');
+    g.fillStyle = rg; g.fillRect(ex0, ey0, ex1 - ex0, 3.6 - ey0);
+    for (let k = 0; k < 16; k++) crack(g, rng, ex0 + rng() * (ex1 - ex0), 0.2, Math.PI / 2 + (rng() - 0.5) * 1.3, 7, 0.22);
+  }
   if (TH.cracks) for (let k = 0; k < 16; k++) crack(g, rng, rng() * COLS, rng() * 13, rng() * TAU, 5, 0.2, TH.crack);
   // scenery
   const items = [];
@@ -4672,14 +4801,13 @@ function renderBg(li, clip) {
   for (let r = 0; r < 13; r++) for (let c = 0; c < COLS; c++) {
     if (P.grid[r][c] !== 0) continue;
     const x = c + 0.5 + (rng() - 0.5) * 0.3, y = r + 0.62 + (rng() - 0.5) * 0.22, cr = corrupt(x, y), cell = r * COLS + c;
-    if (!nearRoad(c, r) && rng() < TH.treeChance) items.push({ k: 'tree', x, y, s: 0.34 + rng() * 0.14, kind: treeKind(x, y), hue: rng(), cell });
+    if ((!P.open || c === 0 || c === COLS - 1) && !nearRoad(c, r) && rng() < TH.treeChance) items.push({ k: 'tree', x, y, s: 0.34 + rng() * 0.14, kind: treeKind(x, y), hue: rng(), cell });
     else if (rng() < 0.55) items.push({ k: TH.deco[Math.floor(rng() * TH.deco.length)], x: c + 0.5 + (rng() - 0.5) * 0.5, y: r + 0.5 + (rng() - 0.5) * 0.5, dead: cr < 0.8, theme: L.theme, cell });
   }
   const edgeTrees = (xa, xb) => { for (let x = xa; x < xb; x += 0.75) for (let y = ey0 + 0.6; y < Math.min(ey1, 14.3); y += 0.8) { const tx = x + rng() * 0.3, ty = y + rng() * 0.3; items.push({ k: 'tree', x: tx, y: ty, s: 0.36 + rng() * 0.14, kind: treeKind(tx, ty), hue: rng() }); } };
   if (ex0 < -0.4) edgeTrees(ex0 + 0.3, -0.2);
   if (ex1 > COLS + 0.4) edgeTrees(COLS + 0.4, ex1);
   items.sort((a, b) => a.y - b.y);
-  if (!clip) bgTrees = new Set(items.filter(it => it.k === 'tree' && it.cell != null).map(it => it.cell));
   // a defender's cell is cleared, and so is a tree just in front of it, which would cover its foot
   for (const it of items) {
     if (it.cell != null && (built.has(it.cell) || (it.k === 'tree' && built.has(it.cell - COLS)))) continue;
@@ -4688,11 +4816,12 @@ function renderBg(li, clip) {
   for (const k of built) drawFooting(g, k % COLS + 0.5, Math.floor(k / COLS) + 0.5);
   drawKingdom(g, L, P, rng, ex0, ex1, ey1, built);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  const vg = g.createRadialGradient(bg.width / 2, bg.height / 2, Math.min(bg.width, bg.height) * 0.38, bg.width / 2, bg.height / 2, Math.max(bg.width, bg.height) * 0.75);
+  const vg = g.createRadialGradient(cv.width / 2, cv.height / 2, Math.min(cv.width, cv.height) * 0.38, cv.width / 2, cv.height / 2, Math.max(cv.width, cv.height) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, L.theme === 'snow' ? 'rgba(20,30,45,.3)' : 'rgba(0,0,0,.38)');
-  g.fillStyle = vg; g.fillRect(0, 0, bg.width, bg.height);
-  softenLayer(bg, Math.max(0.8, dpr * ts * 0.012), 0.16);
+  g.fillStyle = vg; g.fillRect(0, 0, cv.width, cv.height);
+  softenLayer(cv, Math.max(0.8, dpr * ts * 0.012), 0.16);
   if (clip) g.restore();
+  return new Set(items.filter(it => it.k === 'tree' && it.cell != null).map(it => it.cell));
 }
 // after a defender is built or sold: redraw only the cells around it (a full redraw takes a noticeable moment on phones)
 function patchBg(c, r) {
@@ -4781,7 +4910,7 @@ function applyGfx() {
 }
 const perf = { t: 0, n: 0, slow: 0 };
 function watchPerf(gap) {
-  if (GFX.mode !== 'auto' || GFX.auto === 0 || !S || !S.waveActive || UI.paused || document.hidden || gap > 1500) { perf.t = perf.n = perf.slow = 0; return; }
+  if (GFX.mode !== 'auto' || GFX.auto === 0 || !(S ? S.waveActive : WL && WL.phase === 'fight' && UI.screen === 'wall') || UI.paused || document.hidden || gap > 1500) { perf.t = perf.n = perf.slow = 0; return; }
   perf.t += gap; perf.n++; if (gap > 26) perf.slow++;
   if (perf.t < 4000) return;
   if (perf.slow > perf.n * 0.3) { GFX.auto--; applyGfx(); }
@@ -5459,6 +5588,10 @@ const Mus = {
       return { key: fight ? 'war' : 'prep', mix: boss ? 'boss' : fight ? 'war' : 'prep' };
     }
     if (UI.screen === 'story' && !mapEl.hidden) return { key: 'theme', mix: M.trip ? 'trot' : 'epic' };
+    if (UI.screen === 'wall' && WL) {
+      const fight = WL.phase === 'fight', boss = fight && WL.demons.some(e => e.D.boss);
+      return { key: fight ? 'war' : 'prep', mix: boss ? 'boss' : fight ? 'war' : 'prep' };
+    }
     return { key: 'town', mix: 'town' };
   },
   tick() {
@@ -6858,23 +6991,26 @@ function showEnd(r) {
 }
 
 /* ---------- menu screens ---------- */
-const MENU_SCREENS = ['menu', 'story', 'endless', 'settings', 'loadout'];
+const MENU_SCREENS = ['menu', 'story', 'endless', 'settings', 'loadout', 'wall'];
 function showScreen(id) {
+  if (UI.screen === 'wall' && id !== 'wall') leaveWall();
   for (const s of MENU_SCREENS) $(s).hidden = s !== id;
   UI.screen = id; M.open = false;
   if (id === 'menu') renderHome();
   else if (id === 'story') openMap();
   else if (id === 'endless') renderEndless();
   else if (id === 'loadout') renderLoadout();
+  else if (id === 'wall') openWall();
   else refreshSettings();
   const sc = $(id); if (sc) sc.scrollTop = 0;
 }
-function hideScreens() { for (const s of MENU_SCREENS) $(s).hidden = true; UI.screen = null; M.open = false; }
+function hideScreens() { if (UI.screen === 'wall') leaveWall(); for (const s of MENU_SCREENS) $(s).hidden = true; UI.screen = null; M.open = false; }
 function renderHome() {
   const stars = progress.stars.reduce((a, b) => a + (b || 0), 0);
   $('storySub').textContent = `★ ${stars} из ${LEVELS.length * 3}`;
   const best = Math.max(0, ...LEVELS.map((_, i) => endlessBest(i)));
   $('endlessSub').textContent = best ? `Рекорд: ${best} ${plural(best, 'волна', 'волны', 'волн')}` : 'Волны без конца';
+  $('wallSub').textContent = WS.best ? `Уровень ${WS.lvl} из ${WALL_N}` : 'Сто волн демонов';
   closeBuilding(); tickTown(); updateTownHud();
   if (town.raid && !town.raid.seen) showRaid();
 }
@@ -7723,13 +7859,14 @@ $('musicBtn').addEventListener('click', toggleMusic);
 $('settingsBtn').addEventListener('click', () => { showScreen('settings'); Snd.play('tap'); });
 $('storyBtn').addEventListener('click', () => { showScreen('story'); Snd.play('tap'); });
 $('endlessBtn').addEventListener('click', () => { showScreen('endless'); Snd.play('tap'); });
+$('wallBtn').addEventListener('click', () => { showScreen('wall'); Snd.play('tap'); });
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { showScreen('menu'); Snd.play('tap'); }));
 $('nextBtn').addEventListener('click', () => { if (!S) return; UI.mapGo = Math.min(S.li + 1, LEVELS.length - 1); showMenu('story'); Snd.play('tap'); });
 $('retryBtn').addEventListener('click', () => { if (S) startLevel(S.li, S.mode, S.loadout); });
 $('endMenuBtn').addEventListener('click', () => showMenu(S && S.L.endless ? 'endless' : 'story'));
 // Phones with little memory often close a game in the background (or the WebView renderer is killed):
 // the city in progress is saved as it was when the current wave began and reopens paused.
-function saveResume() { if (S && !S.over) store.set('silvenor.resume', snapshot()); else clearResume(); }
+function saveResume() { if (S && !S.over) store.set('silvenor.resume', snapshot()); else clearResume(); if (WL) saveWall(); }
 function clearResume() { try { localStorage.removeItem('silvenor.resume'); } catch (e) { /* storage unavailable */ } }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
@@ -7740,14 +7877,14 @@ window.addEventListener('pagehide', saveResume);
 // Android app: keep the screen on only while a battle is running
 let awake = null;
 function syncAwake() {
-  const want = !!(S && !S.over && !UI.paused);
+  const want = !!(S && !S.over && !UI.paused) || !!(WL && WL.phase === 'fight' && UI.screen === 'wall');
   if (want === awake || !window.SilvenorAndroid) return;
   awake = want;
   try { window.SilvenorAndroid.keepAwake(want); } catch (e) { /* bridge unavailable */ }
 }
 document.addEventListener('keydown', e => {
   if (UI.intro) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeIntro(); } return; }
-  if (e.key === 'Escape') { if (UI.rally != null) cancelRally(); else if (UI.sel) closeSheets(); else if (S && !S.over) setPaused(!UI.paused); else if (!S && UI.screen === 'loadout') closeLoadout(); else if (!S && UI.screen === 'story' && !$('mapHelp').hidden) closeMapHelp(); else if (!S && TUI.sel) closeBuilding(); else if (!S && UI.screen && UI.screen !== 'menu') showScreen('menu'); }
+  if (e.key === 'Escape') { if (UI.rally != null) cancelRally(); else if (UI.sel) closeSheets(); else if (S && !S.over) setPaused(!UI.paused); else if (!S && UI.screen === 'loadout') closeLoadout(); else if (!S && UI.screen === 'story' && !$('mapHelp').hidden) closeMapHelp(); else if (!S && TUI.sel) closeBuilding(); else if (!S && UI.screen === 'wall' && wallBack()) { /* handled */ } else if (!S && UI.screen && UI.screen !== 'menu') showScreen('menu'); }
   if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body && S && !S.waveActive && !UI.paused) { e.preventDefault(); startWave(); }
 });
 
@@ -8454,7 +8591,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (UI.intro) { lastT = now; return; }
   rafAvg += (Math.min(50, Math.max(1, now - (rafPrev || now - 16.7))) - rafAvg) * 0.05; rafPrev = now;
-  const minGap = !S || S.over ? 30 : UI.paused ? 64 : rafAvg < 10 ? 14 : 0;
+  const wall = !S && UI.screen === 'wall';
+  const minGap = wall ? (rafAvg < 10 ? 14 : 0) : !S || S.over ? 30 : UI.paused ? 64 : rafAvg < 10 ? 14 : 0;
   const gap = now - lastDraw;
   if (gap < minGap) return;
   lastDraw = now;
@@ -8462,6 +8600,7 @@ function frame(now) {
   const time = now / 1000;
   if (!S && UI.screen === 'menu') { townFrame(now); syncAwake(); return; }
   if (!S && UI.screen === 'story') { mapFrame(now); syncAwake(); return; }
+  if (wall) { wallFrame(now); watchPerf(gap); syncAwake(); return; }
   if (S && !S.over && !UI.paused) {
     let rem = dt * UI.speed;
     while (rem > 1e-6 && !S.over) { const st = Math.min(rem, 1 / 60); update(st); rem -= st; }
@@ -8472,6 +8611,636 @@ function frame(now) {
   watchPerf(gap);
   syncAwake();
 }
+
+/* ================= the Wall: elves on the city wall against a hundred levels of demons ================= */
+// Demons pour out of a rift along the top of the field, one wave a level, a hundred levels. Elves stand on the city
+// wall and shoot; every demon slain drops coins, and coins buy more elves, stronger elves and a stronger wall. A lost
+// level is played again with everything bought kept. Every ten levels the field moves on to the next city's land, and
+// that city's boss leads the tenth wave.
+const WALL_N = 100, WALL_SLOTS = 10, ELF_MAX = 50, ELF_Y = 14.62, STOP_Y = 13.5, ELF_SC = 1.45;
+// how fast everything grows from level to level: demons' health, their blows and coins; the elves' damage and the
+// price of their next level; the wall's strength and its price
+const WB = { hp: 1.085, hit: 1.06, coin: 1.066, dmg: 1.25, up: 1.25, upK: 0.5, wall: 1.16, wallUp: 1.3, speed: 1, budget: 46, boss: 0.45 };
+const ELF_KINDS = {
+  archer: { name: 'Лучник', short: 'Лучник', cost: 40, from: 1, dmg: 10, cd: 0.8, range: 9, shot: 'arrow', speed: 15, snd: 'arrow',
+    desc: 'Быстрые стрелы в демона, который ближе всех к стене.' },
+  spear: { name: 'Копейщица', short: 'Копьё', cost: 90, from: 3, dmg: 50, cd: 1.4, range: 5.5, shot: 'spear', speed: 11, snd: 'hit',
+    desc: 'Тяжёлое копьё бьёт впятеро сильнее стрелы, но недалеко: бережёт подножие стены.' },
+  mage: { name: 'Лунный маг', short: 'Маг', cost: 150, from: 6, dmg: 30, cd: 1.6, range: 8, shot: 'orb', speed: 8, splash: 1, magic: true, snd: 'boom',
+    desc: 'Лунный шар взрывается и ранит всех демонов рядом. Магия не замечает брони.' },
+  xbow: { name: 'Арбалетчик', short: 'Арбалет', cost: 260, from: 12, dmg: 110, cd: 2, range: 11, shot: 'bolt', speed: 20, pierce: 3, snd: 'bolt',
+    desc: 'Самый дальний выстрел: болт летит насквозь, пробивает до трёх демонов и половину брони.' },
+  frost: { name: 'Ледяная чародейка', short: 'Лёд', cost: 380, from: 18, dmg: 40, cd: 1.3, range: 8, shot: 'ice', speed: 10, splash: 0.8, slow: 0.45, magic: true, snd: 'shard',
+    desc: 'Ледяной осколок ранит демонов вокруг цели и замедляет их почти вдвое.' },
+  priest: { name: 'Жрица Древа', short: 'Жрица', cost: 550, from: 25, heal: 0.015, cd: 2.5,
+    desc: 'Не стреляет: песнь Древа Жизни чинит стену прямо во время боя.' },
+};
+const ELF_ORDER = ['archer', 'spear', 'mage', 'xbow', 'frost', 'priest'];
+const ELF_COLORS = { archer: ['#2f8a55', '#123a22'], spear: ['#9a6630', '#3a2410'], mage: ['#3570b4', '#122d56'], xbow: ['#2a8484', '#0f3838'], frost: ['#4f9ad0', '#13385a'], priest: ['#b0862a', '#4a340c'] };
+// the title-screen elves, armed and dressed for each kind
+const ELF_LOOK = {
+  archer: ['archer', {}],
+  spear: ['archer', { weapon: 'spear', pal: ELF_COATS[2] }],
+  xbow: ['archer', { weapon: 'xbow', pal: ELF_COATS[1] }],
+  mage: ['mage', {}],
+  frost: ['mage', { pal: { robe: '#8fd0ee', robe2: '#e2f6ff', hair: '#f4fbff', hair2: '#ffffff' }, glow: '170,235,255' }],
+  priest: ['mage', { pal: { robe: '#e4dcc0', robe2: '#c8a050', hair: '#f0d070', hair2: '#f6dc80' }, glow: '150,255,170' }],
+};
+// town buildings strengthen the elves as they do the defenders: the archery range the archers and so on
+const ELF_TOWN = { archer: 'archer', spear: 'hunters', mage: 'mage', xbow: 'ballista', frost: 'frost' };
+// level n: demons' health, their blows on the wall and the coins they drop all grow a little every level
+const lvHp = n => Math.pow(WB.hp, n - 1), lvHit = n => Math.pow(WB.hit, n - 1), lvCoin = n => Math.pow(WB.coin, n - 1);
+function elfStats(k, l, tb) {
+  const E = ELF_KINDS[k], m = Math.pow(WB.dmg, l - 1) * ((tb && tb.dmg[ELF_TOWN[k]]) || 1);
+  return { dmg: (E.dmg || 0) * m, cd: E.cd * Math.pow(0.985, l - 1), range: E.range ? E.range + Math.min(2, (l - 1) * 0.05) : 0, heal: E.heal ? E.heal * (1 + 0.12 * (l - 1)) : 0 };
+}
+const elfUpCost = (k, l) => Math.round(ELF_KINDS[k].cost * WB.upK * Math.pow(WB.up, l - 1)); // from level l to l + 1
+const wallMax = (l, tb) => Math.round(150 * Math.pow(WB.wall, l - 1) * ((tb && tb.lives) || 1));
+const wallUpCost = l => Math.round(50 * Math.pow(WB.wallUp, l - 1));
+const slotX = i => 0.45 + i * 0.9;
+const SLOT_ORDER = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]; // new elves stand from the middle of the wall outwards
+const demonBlow = D => D.dmg || (D.boss ? 70 : Math.max(3, Math.round(D.hp / 12)));
+// 1234 → "1234", 12 345 → "12,3К", 4 560 000 → "4,56М"
+function fmtCoins(n) {
+  n = Math.floor(n);
+  if (n < 10000) return String(n);
+  if (n < 1e6) return fmt(+(n / 1e3).toFixed(n < 1e5 ? 1 : 0)) + 'К';
+  if (n < 1e9) return fmt(+(n / 1e6).toFixed(n < 1e7 ? 2 : 1)) + 'М';
+  return fmt(+(n / 1e9).toFixed(2)) + 'Б';
+}
+
+function loadWall() {
+  const d = store.get('silvenor.wall', null) || {};
+  const w = { lvl: clamp(d.lvl | 0 || 1, 1, WALL_N), best: clamp(d.best | 0, 0, WALL_N), coins: Math.max(0, Math.floor(+d.coins || 0)), wall: clamp(d.wall | 0 || 1, 1, 80), auto: !!d.auto, elves: Array(WALL_SLOTS).fill(null) };
+  if (Array.isArray(d.elves)) d.elves.forEach((e, i) => { if (i < WALL_SLOTS && e && ELF_KINDS[e.k]) w.elves[i] = { k: e.k, l: clamp(e.l | 0 || 1, 1, ELF_MAX), spent: Math.max(0, +e.spent || 0) }; });
+  if (!d.elves) { w.elves[4] = { k: 'archer', l: 1, spent: 0 }; w.coins = 20; } // the first visit: one archer on the wall
+  return w;
+}
+let WS = loadWall();
+const saveWall = () => store.set('silvenor.wall', WS);
+
+// the demons of level n, the same every time it is played: lighter ones of the land first, then all of them
+function wallWave(n) {
+  const k = Math.min(9, Math.floor((n - 1) / 10)), i = (n - 1) % 10, L = LEVELS[k], rng = mulberry32(n * 977 + 13);
+  const pool = [...new Set(L.waves.flat().map(g => g[0]))].filter(t => !DEMONS[t].boss && t !== 'skeleton').sort((a, b) => DEMONS[a].hp - DEMONS[b].hp);
+  const reach = Math.max(1, Math.ceil(pool.length * Math.min(1, 0.45 + i * 0.07)));
+  const list = [];
+  for (let budget = 150 + WB.budget * (n - 1); budget > 0 && list.length < 48;) {
+    const t = pool[Math.floor(rng() * reach)], vr = rng(), vp = rng();
+    list.push([t, k >= 2 && L.variants && vr < 0.08 + k * 0.025 ? L.variants[Math.floor(vp * L.variants.length)] : null]);
+    budget -= DEMONS[t].hp;
+  }
+  const boss = i === 9 ? L.waves[L.waves.length - 1].map(g => g[0]).find(t => DEMONS[t].boss) : null;
+  return { list, boss, k };
+}
+// what the next level brings, for the icons under its title: [key, count]
+function wallFoes(w) {
+  const m = new Map();
+  for (const [t, v] of w.list) { const key = v ? t + ':' + v : t; m.set(key, (m.get(key) || 0) + 1); }
+  const out = [...m].sort((a, b) => b[1] - a[1]);
+  if (w.boss) out.unshift([w.boss, 1]);
+  return out;
+}
+
+/* ---------- the level being played ---------- */
+let WL = null;
+const WV = { key: '', bgKey: '', speed: 1, pick: null, sel: -1, sellArm: 0, last: 0 };
+const WALL_P = { paths: [], grid: Array.from({ length: ROWS }, () => Array(COLS).fill(0)), open: true, rift: true };
+function wallLevel(n) {
+  const tb = townBonus(), mx = wallMax(WS.wall, tb), w = wallWave(n);
+  WL = { n, k: w.k, wave: w, phase: 'ready', demons: [], shots: [], fx: [], texts: [], queue: [], t: 0, hp: mx, maxHp: mx, tb, shake: 0, hurt: 0, kills: 0, earned: 0, endT: 0,
+    units: Array.from({ length: WALL_SLOTS }, (_, i) => ({ cd: 0.4, aim: null, shot: 0, face: i < 5 ? 1 : -1, idle: 0 })) };
+  refreshWallUI();
+}
+function wallStart() {
+  if (!WL || WL.phase !== 'ready') return;
+  const { list, boss } = WL.wave, n = WL.n, gap = Math.max(0.45, 1.9 - 0.025 * (n - 1));
+  WL.queue = list.map(([type, v], i) => ({ t: 0.8 + i * gap * rand(0.75, 1.25), type, v }));
+  if (boss) WL.queue.push({ t: 0.8 + list.length * gap * 0.55, type: boss, v: null, boss: true });
+  WL.queue.sort((a, b) => a.t - b.t);
+  WL.phase = 'fight'; WL.t = 0;
+  closeElf(); WV.pick = null;
+  wallBanner(`Уровень ${n}`, boss ? 'В конце придёт босс' : WL.n === 1 ? 'Демоны идут к стене' : '');
+  Snd.play('horn');
+  refreshWallUI();
+}
+function wallSpawn(type, v, x, y) {
+  const D = DEMONS[type], V = v ? VARIANTS[v] : {}, n = WL.n, hp = Math.round(D.hp * lvHp(n) * (V.hp || 1) * (D.boss ? WB.boss : 1));
+  const e = {
+    type, D, v, tint: v || D.tint || null, x, y, hp, maxHp: hp, alive: true, face: Math.random() < 0.5 ? 1 : -1, phase: rand(0, TAU),
+    flash: 0, atk: 0, slowT: 0, slowF: 1, stunT: 0, phased: 0, skin: 0, flying: !!D.flying, at: false, stop: STOP_Y + rand(-0.15, 0.2), vx: 0, turn: rand(0.5, 2),
+    speed: D.speed * WB.speed * (V.speed || 1) * rand(0.94, 1.06), armor: Math.min(0.8, (D.armor || 0) + (V.armor || 0)), mres: D.mres || 0, magicMul: V.magicMul || 1,
+    regen: V.regen || 0, phaseCd: V.phase ? rand(1.5, 3.5) : 0, hit: Math.round(demonBlow(D) * lvHit(n) * (V.dmgMul || 1)), cd: D.cd || 1, cdT: 0.3,
+    hh: (D.base ? DEMONS[D.base].hit : D.hit) * DEMON_SC * (D.scale || 1), bounty: Math.max(1, Math.round((v ? D.bounty * 1.3 : D.bounty) * lvCoin(n) * WL.tb.bounty)),
+    summonT: D.summonEvery || 7, summoned: 0,
+  };
+  WL.demons.push(e);
+  return e;
+}
+function wallBurst(x, y, n, color, speed, life, size, up = 0) {
+  if (WL.fx.length > (QL ? 600 : 260)) return;
+  if (!QL) n = Math.ceil(n / 2);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * TAU, v = Math.random() * speed;
+    WL.fx.push({ k: 'p', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up, t: 0, life: rand(life * 0.5, life), size: rand(size * 0.6, size), color, grav: up ? -0.3 : 2.2 });
+  }
+}
+function wallUpdate(dt) {
+  const L = WL;
+  L.t += dt;
+  if (L.shake > 0) L.shake = Math.max(0, L.shake - dt * 2.5);
+  if (L.hurt > 0) L.hurt -= dt;
+  if (L.phase === 'fight') while (L.queue.length && L.queue[0].t <= L.t) {
+    const q = L.queue.shift(), e = wallSpawn(q.type, q.v, q.boss ? COLS / 2 : rand(1.1, COLS - 1.1), -0.6);
+    if (q.boss) { wallBanner(e.D.name, 'Босс вышел из разлома'); Snd.play('horn'); }
+  }
+  for (const e of L.demons) if (e.alive) wallDemon(e, dt);
+  wallElves(dt);
+  wallShots(dt);
+  for (const f of L.fx) { f.t += dt; if (f.k === 'p') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.grav * dt; f.vx *= 1 - dt * 2; } }
+  if (L.fx.length) L.fx = L.fx.filter(f => f.t < f.life);
+  for (const t of L.texts) { t.t += dt; t.y -= dt * 0.7; }
+  if (L.texts.length) L.texts = L.texts.filter(t => t.t < t.life);
+  if (L.demons.some(e => !e.alive)) L.demons = L.demons.filter(e => e.alive);
+  if (L.phase === 'fight') { if (L.hp <= 0) wallEnd(false); else if (!L.queue.length && !L.demons.length) wallEnd(true); }
+  else if (L.endT > 0 && (L.endT -= dt) <= 0) wallAfter();
+}
+function wallDemon(e, dt) {
+  const D = e.D;
+  if (e.flash > 0) e.flash -= dt;
+  if (e.atk > 0) e.atk -= dt;
+  if (e.slowT > 0) { e.slowT -= dt; if (e.slowT <= 0) e.slowF = 1; }
+  if (e.regen && e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * e.regen * dt);
+  if (e.phaseCd) { if (e.phased > 0) e.phased -= dt; else if ((e.phaseCd -= dt) <= 0) { e.phased = 1.2; e.phaseCd = 5; } }
+  if (!e.at) {
+    const sp = e.speed * e.slowF;
+    e.y += sp * dt; e.phase += dt * 7 * sp;
+    if ((e.turn -= dt) <= 0) { e.turn = rand(1, 3); e.vx = D.boss ? 0 : rand(-0.3, 0.3); }
+    e.x = clamp(e.x + e.vx * sp * dt, 0.9, COLS - 0.9);
+    if (Math.abs(e.vx) > 0.1) e.face = Math.sign(e.vx);
+    if (e.y >= e.stop) { e.y = e.stop; e.at = true; e.cdT = 0.25; }
+  } else if (WL.phase === 'fight') {
+    e.phase += dt * 2;
+    if ((e.cdT -= dt) <= 0) {
+      e.cdT = e.cd; e.atk = 0.22;
+      WL.hp = Math.max(0, WL.hp - e.hit); WL.hurt = 0.25; WL.shake = Math.min(1, WL.shake + (D.boss ? 0.5 : 0.08));
+      wallBurst(e.x, 14.05, 5, 'rgba(210,200,180,.85)', 1.2, 0.45, 0.05, 0.6);
+      Snd.play(D.boss ? 'slam' : 'hit');
+    }
+  }
+  if (D.summon && WL.phase === 'fight' && e.summoned < 10 && WL.demons.length < 60 && (e.summonT -= dt) <= 0) {
+    e.summonT = D.summonEvery || 7; e.summoned += D.summonN || 2;
+    for (let k = 0; k < (D.summonN || 2); k++) wallSpawn(D.summon, null, clamp(e.x + rand(-0.9, 0.9), 0.9, COLS - 0.9), Math.max(-0.5, e.y - 0.5));
+  }
+}
+// where an elf's shot leaves from: the bow or crossbow, or the top of the staff
+function elfMuzzle(k, i, u) {
+  const x = slotX(i);
+  if (ELF_LOOK[k][0] === 'mage') return [x + u.face * 0.16 * ELF_SC, ELF_Y - 0.62 * ELF_SC];
+  return [x + Math.cos(u.aim) * 0.3, ELF_Y - 0.4 * ELF_SC + Math.sin(u.aim) * 0.3];
+}
+function wallElves(dt) {
+  const L = WL;
+  WS.elves.forEach((s, i) => {
+    if (!s) return;
+    const u = L.units[i], E = ELF_KINDS[s.k], st = elfStats(s.k, s.l, L.tb), x = slotX(i), y = ELF_Y - 0.4 * ELF_SC;
+    if (u.shot > 0) u.shot -= dt;
+    if (u.cd > 0) u.cd -= dt;
+    if (E.heal) {
+      if (u.cd <= 0 && L.phase === 'fight' && L.hp < L.maxHp) {
+        u.cd = st.cd; u.shot = 0.25;
+        const add = Math.min(L.maxHp - L.hp, L.maxHp * st.heal);
+        L.hp += add;
+        L.fx.push({ k: 'ring', x, y: ELF_Y - 0.05, r0: 0.1, r1: 0.9, t: 0, life: 0.5, color: '150,255,170' });
+        for (let j = 0; j < 4; j++) wallBurst(x + rand(-1.4, 1.4), 14.3, 2, 'rgba(160,255,170,.9)', 0.4, 0.9, 0.04, 0.9);
+        L.texts.push({ x, y: ELF_Y - 1.1, text: '+' + fmtCoins(Math.max(1, add)), t: 0, life: 0.9, col: '#9dffb0' });
+      }
+      return;
+    }
+    let best = null;
+    if (L.phase === 'fight') for (const e of L.demons) {
+      if (!e.alive || e.phased > 0) continue;
+      if (dist(x, y, e.x, e.y - e.hh) <= st.range && (!best || e.y > best.y)) best = e;
+    }
+    if (!best) { if ((u.idle += dt) > 1.2) u.aim = null; return; }
+    u.idle = 0;
+    u.aim = Math.atan2(best.y - best.hh - y, best.x - x); u.face = best.x >= x ? 1 : -1;
+    if (u.cd > 0) return;
+    u.cd = st.cd; u.shot = E.shot === 'spear' ? 0.35 : 0.2;
+    const [sx, sy] = elfMuzzle(s.k, i, u);
+    L.shots.push({ kind: E.shot, x: sx, y: sy, ang: Math.atan2(best.y - best.hh - sy, best.x - sx), target: best, tx: best.x, ty: best.y - best.hh, dmg: st.dmg, speed: E.speed,
+      splash: E.splash || 0, slow: E.slow || 0, magic: !!E.magic, pierce: E.pierce || 0, hit: [], left: st.range + 1.5 });
+    Snd.play(E.snd);
+  });
+}
+function wallShots(dt) {
+  const L = WL;
+  for (const p of L.shots) {
+    if (p.kind === 'bolt') { // straight on, through up to `pierce` demons
+      const st = p.speed * dt; p.x += Math.cos(p.ang) * st; p.y += Math.sin(p.ang) * st; p.left -= st;
+      for (const e of L.demons) if (e.alive && e.phased <= 0 && !p.hit.includes(e) && dist(p.x, p.y, e.x, e.y - e.hh) < 0.4) {
+        p.hit.push(e); wallHurt(e, p.dmg, false, true);
+        if (p.hit.length >= p.pierce) { p.done = true; break; }
+      }
+      if (p.left <= 0) p.done = true;
+      continue;
+    }
+    if (p.target && p.target.alive && p.target.phased <= 0) { p.tx = p.target.x; p.ty = p.target.y - p.target.hh; }
+    const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), st = p.speed * dt;
+    if (d > 0.01) p.ang = Math.atan2(dy, dx);
+    if (d <= st) { p.done = true; wallImpact(p); } else { p.x += dx / d * st; p.y += dy / d * st; }
+  }
+  if (L.shots.some(p => p.done)) L.shots = L.shots.filter(p => !p.done);
+}
+function wallImpact(p) {
+  const L = WL;
+  if (p.splash) {
+    for (const e of L.demons) if (e.alive && e.phased <= 0 && dist(p.tx, p.ty, e.x, e.y - e.hh) <= p.splash) {
+      wallHurt(e, p.dmg, p.magic, false);
+      if (p.slow && e.alive) { e.slowF = 1 - p.slow; e.slowT = 2; }
+    }
+    const ice = p.kind === 'ice';
+    L.fx.push({ k: 'ring', x: p.tx, y: p.ty + 0.25, r0: 0.1, r1: p.splash, t: 0, life: 0.35, color: ice ? '190,235,255' : '160,190,255' });
+    wallBurst(p.tx, p.ty, 8, ice ? 'rgba(220,245,255,.95)' : 'rgba(170,200,255,.95)', 1.6, 0.4, 0.05);
+  } else {
+    if (p.target && p.target.alive) wallHurt(p.target, p.dmg, p.magic, false);
+    wallBurst(p.tx, p.ty, 3, 'rgba(255,240,200,.9)', 1, 0.25, 0.035);
+  }
+}
+function wallHurt(e, dmg, magic, half) {
+  if (!e.alive) return;
+  e.hp -= dmg * (magic ? (1 - e.mres) * e.magicMul : 1 - e.armor * (half ? 0.5 : 1));
+  e.flash = 0.08;
+  if (e.hp > 0) return;
+  e.alive = false; WL.kills++;
+  WS.coins += e.bounty; WL.earned += e.bounty;
+  WL.texts.push({ x: e.x, y: e.y - e.hh - 0.35, text: '+' + fmtCoins(e.bounty), t: 0, life: 1.1 });
+  wallBurst(e.x, e.y - e.hh * 0.6, e.D.boss ? 30 : 10, 'rgba(70,20,24,.85)', 1.6, 0.6, 0.07, 0.4);
+  wallBurst(e.x, e.y - e.hh, e.D.boss ? 18 : 5, '#ffd35a', 1.4, 0.7, 0.04, 1.2);
+  Snd.play('coin');
+  if (e.D.boss) { wallBanner(e.D.title || `${e.D.name} повержен${e.D.fem ? 'а' : ''}`, ''); Mus.sting(); }
+}
+// the level is decided: the moment plays out, then the result (or, on auto, the next level)
+function wallEnd(win) {
+  const L = WL, n = L.n;
+  L.phase = win ? 'won' : 'lost'; L.endT = win ? 1.2 : 1.6;
+  L.result = { win, n, coins: L.earned };
+  if (win) {
+    const bonus = Math.round(10 * lvCoin(n) + 2 * n);
+    WS.coins += bonus; L.result.bonus = bonus; L.result.coins += bonus;
+    if (n > WS.best) {
+      WS.best = n;
+      const gold = 10 + 2 * n, gems = n % 10 ? 0 : 3;
+      town.gold += gold; town.gems += gems; saveTown();
+      L.result.gold = gold; L.result.gems = gems;
+    }
+    WS.lvl = Math.min(WALL_N, n + 1);
+  }
+  saveWall();
+  if (!Mus.jingle(win ? 'win' : 'lose')) Snd.play(win ? 'upgrade' : 'horn');
+  refreshWallUI();
+}
+function wallAfter() {
+  const r = WL.result;
+  if (r.win && WS.auto && r.n < WALL_N) {
+    wallLevel(WS.lvl);
+    wallBanner(`Уровень ${r.n} пройден`, `+${fmtCoins(r.coins)} монет`);
+    setTimeout(() => { if (WL && WL.phase === 'ready' && UI.screen === 'wall' && $('wEnd').hidden) wallStart(); }, 1600);
+    return;
+  }
+  const big = r.win && r.n === WALL_N;
+  $('weTitle').textContent = big ? 'Сильвенор выстоял!' : r.win ? `Уровень ${r.n} пройден!` : 'Стена пала';
+  $('weText').innerHTML = r.win
+    ? (big ? 'Все сто волн демонов разбились о стену. ' : '') + `${COIN} +${fmtCoins(r.coins)} монет за этот бой.` + (r.gold ? ` Городу: +${r.gold} золота${r.gems ? ` и +${r.gems} кристалла` : ''}.` : '')
+    : `Демоны прорвались на уровне ${r.n}. ${COIN} ${fmtCoins(r.coins)} монет за убитых демонов остались у вас: наймите эльфов или улучшите их и попробуйте снова.`;
+  $('weGo').textContent = big ? 'Сразиться ещё раз' : r.win ? `Дальше: уровень ${WS.lvl}` : 'Ещё раз';
+  $('wEnd').classList.toggle('lost', !r.win);
+  $('wEnd').hidden = false;
+  wallLevel(WS.lvl);
+}
+function wallBanner(title, sub) {
+  const b = $('wBanner');
+  b.hidden = true; b.querySelector('b').textContent = title; b.querySelector('span').textContent = sub || '';
+  void b.offsetWidth; b.hidden = false;
+  clearTimeout(wallBanner.t); wallBanner.t = setTimeout(() => { b.hidden = true; }, 2350);
+}
+function wallToast(msg, ms = 2400) {
+  const t = $('wToast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(wallToast.t); wallToast.t = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+/* ---------- buying and upgrading ---------- */
+const freeSlot = () => SLOT_ORDER.find(i => !WS.elves[i]);
+function wallBuy(k) {
+  const E = ELF_KINDS[k];
+  if (WS.best + 1 < E.from || WS.coins < E.cost) return false;
+  const i = freeSlot();
+  if (i == null) { wallToast('На стене нет места: отпустите кого-нибудь или улучшайте тех, кто есть'); return false; }
+  WS.coins -= E.cost;
+  WS.elves[i] = { k, l: 1, spent: E.cost };
+  Object.assign(WL.units[i], { cd: 0.5, aim: null, shot: 0, face: i < 5 ? 1 : -1 });
+  wallBurst(slotX(i), ELF_Y - 0.4, 14, 'rgba(255,230,160,.9)', 1.2, 0.6, 0.05, 0.8);
+  Snd.play('build'); saveWall();
+  return true;
+}
+function wallUpWall() {
+  const c = wallUpCost(WS.wall);
+  if (WS.coins < c) return false;
+  WS.coins -= c; WS.wall++;
+  const mx = wallMax(WS.wall, WL.tb);
+  WL.hp += mx - WL.maxHp; WL.maxHp = mx;
+  for (let i = 0; i < 6; i++) wallBurst(rand(0.5, COLS - 0.5), 14.5, 3, 'rgba(255,236,170,.9)', 0.8, 0.7, 0.05, 0.8);
+  Snd.play('upgrade'); saveWall();
+  return true;
+}
+function elfUp(i) {
+  const s = WS.elves[i];
+  if (!s || s.l >= ELF_MAX) return false;
+  const c = elfUpCost(s.k, s.l);
+  if (WS.coins < c) return false;
+  WS.coins -= c; s.l++; s.spent += c;
+  wallBurst(slotX(i), ELF_Y - 0.6, 16, '#f3d685', 1.3, 0.7, 0.05, 0.8);
+  Snd.play('upgrade'); saveWall();
+  return true;
+}
+function elfLetGo(i) {
+  const s = WS.elves[i];
+  if (!s) return;
+  WS.coins += Math.floor(s.spent * 0.5);
+  WS.elves[i] = null;
+  Snd.play('coin'); saveWall();
+}
+
+/* ---------- the screen ---------- */
+const wallEl = $('wall'), wallCv = $('wallCv');
+function openWall() {
+  WS = loadWall();
+  WV.pick = null; WV.sel = -1; WV.last = 0; WV.bgKey = '';
+  $('wSpeed').textContent = '×' + WV.speed;
+  $('wEnd').hidden = true; $('wSheet').hidden = true; $('wToast').hidden = true; $('wBanner').hidden = true;
+  wallLevel(WS.lvl);
+  if (WS.best === 0 && WS.elves.filter(Boolean).length === 1) setTimeout(() => { if (UI.screen === 'wall' && WL && WL.phase === 'ready') wallToast('Демоны идут из разлома к стене. Лучник встретит их стрелами, а за каждого демона дадут монеты', 5000); }, 700);
+}
+function leaveWall() { saveWall(); WL = null; closeElf(); }
+// the back button on the Wall closes what is open first, then leaves for the town
+function wallBack() {
+  if (!$('wEnd').hidden) { $('weGo').click(); return true; }
+  if (WV.sel >= 0) { closeElf(); return true; }
+  if (WV.pick) { WV.pick = null; refreshWallUI(); return true; }
+  return false;
+}
+function layoutWall() {
+  const w = wallEl.clientWidth, h = wallEl.clientHeight, d = Math.min(window.devicePixelRatio || 1, DPR_CAP[QL]);
+  if (!w || !h) return false;
+  const top = $('wTop').offsetHeight, bot = $('wPanel').offsetHeight, key = [w, h, d, top, bot].join('/');
+  if (key !== WV.key) {
+    WV.key = key;
+    wallCv.width = Math.round(w * d); wallCv.height = Math.round(h * d);
+    // the wall sits just above the panel; extra height shows more of the field beyond the rift
+    const ts = Math.min(w / COLS, (h - top * 0.6 - bot) / 15);
+    Object.assign(WV, { w, h, d, ts, ox: (w - ts * COLS) / 2, oy: h - bot - 15 * ts });
+    WV.rift = jagged(-6, 0.25, COLS + 6, 0.25, 40, 0.16, 7);
+  }
+  const bgKey = key + '/' + WL.k + '/' + QL;
+  if (WV.bgKey !== bgKey) {
+    WV.bgKey = bgKey;
+    if (!WV.bg) WV.bg = document.createElement('canvas');
+    WV.bg.width = wallCv.width; WV.bg.height = wallCv.height;
+    paintField(WV.bg, { dpr: d, ts: WV.ts, offX: WV.ox, offY: WV.oy, W: w, H: h }, LEVELS[WL.k], WALL_P, 4243 + WL.k * 31, new Set(), null);
+    CITY.walk = null; // the elves keep the wall now: no guards strolling along it
+  }
+  return true;
+}
+function wallFrame(now) {
+  if (!WL) wallLevel(WS.lvl);
+  if (!layoutWall()) return;
+  const t = now / 1000, dt = Math.min(0.1, Math.max(0, (now - (WV.last || now)) / 1000));
+  WV.last = now;
+  let rem = dt * (WL.phase === 'fight' ? WV.speed : 1);
+  while (rem > 1e-6) { const st = Math.min(rem, 1 / 60); wallUpdate(st); rem -= st; }
+  drawWallScene(t);
+  wallHud();
+}
+function drawWallScene(t) {
+  const g = wallCv.getContext('2d'), d = WV.d, k = d * WV.ts, L = WL;
+  const sh = L.shake * 5, sx = sh ? rand(-sh, sh) : 0, sy = sh ? rand(-sh, sh) : 0;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#08100d'; g.fillRect(0, 0, wallCv.width, wallCv.height);
+  g.drawImage(WV.bg, sx * d, sy * d);
+  if (Math.abs(WT.k - k) > k * 0.01) clearDemonSprites(); // demon sprites are drawn at the scale of the screen
+  WT.k = k; dsprBudget = 2;
+  g.setTransform(k, 0, 0, k, d * (WV.ox + sx), d * (WV.oy + sy));
+  // the rift along the top, flickering; brighter while demons still come out of it
+  glow(g, COLS / 2, -0.4, 7, `rgba(255,90,30,${L.phase === 'fight' && L.queue.length ? 0.28 : 0.16})`);
+  riftCrack(g, WV.rift, 0.05, t);
+  drawKingdomLive(g, t);
+  // demons: walkers by depth, then fliers above them
+  const walk = [], fly = [];
+  for (const e of L.demons) (e.flying ? fly : walk).push(e);
+  walk.sort((a, b) => a.y - b.y); fly.sort((a, b) => a.y - b.y);
+  for (const e of walk) breathe(g, e, DEMON_SC * (e.D.scale || 1), t, () => drawDemon(g, e, t, true));
+  for (const e of fly) breathe(g, e, DEMON_SC * (e.D.scale || 1), t, () => drawDemon(g, e, t, true));
+  warmDemonSprites();
+  // the elves on the wall; free places glow softly between levels
+  WS.elves.forEach((s, i) => {
+    const x = slotX(i);
+    if (!s) {
+      if (L.phase === 'ready') { const a = 0.18 + 0.1 * Math.sin(t * 3 + i); g.beginPath(); g.ellipse(x, ELF_Y, 0.3, 0.12, 0, 0, TAU); g.lineWidth = 0.03; g.strokeStyle = `rgba(255,224,150,${a})`; g.stroke(); }
+      return;
+    }
+    const u = L.units[i];
+    if (WV.sel === i) { g.beginPath(); g.ellipse(x, ELF_Y + 0.02, 0.36, 0.14, 0, 0, TAU); g.lineWidth = 0.05; g.strokeStyle = '#f3d685'; g.stroke(); }
+    drawWallElf(g, s.k, x, ELF_Y, u.face, t + i * 0.7, { aim: u.aim, shot: u.shot });
+  });
+  if (WV.sel >= 0 && WS.elves[WV.sel] && ELF_KINDS[WS.elves[WV.sel].k].range) {
+    const s = WS.elves[WV.sel], x = slotX(WV.sel), r = elfStats(s.k, s.l, L.tb).range;
+    g.beginPath(); g.arc(x, ELF_Y - 0.4 * ELF_SC, r, Math.PI, TAU); g.setLineDash([0.14, 0.09]); g.lineWidth = 0.035; g.strokeStyle = 'rgba(233,196,106,.65)'; g.stroke(); g.setLineDash([]);
+  }
+  for (const p of L.shots) drawWallShot(g, p);
+  for (const f of L.fx) drawFx(g, f);
+  for (const e of L.demons) if (e.hp < e.maxHp) hpBar(g, e.x, e.y - e.D.bar * DEMON_SC * (e.D.scale || 1) / (e.D.base ? 1 : 1), e.D.barW || 0.4, e.hp / e.maxHp, e.D.boss ? '#ff7a2f' : '#e0475e');
+  if (L.hurt > 0) { g.fillStyle = `rgba(200,20,30,${L.hurt * 0.5})`; g.fillRect(-1, 13.9, COLS + 2, 1.2); }
+  // screen space: the elves' levels and the coins that pop out of slain demons
+  g.setTransform(d, 0, 0, d, d * sx, d * sy);
+  const fs = Math.max(10, WV.ts * 0.3);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  WS.elves.forEach((s, i) => {
+    if (!s) return;
+    const x = WV.ox + slotX(i) * WV.ts, y = WV.oy + (ELF_Y + 0.22) * WV.ts, w = fs * (s.l > 9 ? 1.7 : 1.25);
+    g.fillStyle = 'rgba(12,20,16,.82)'; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - fs * 0.62, w, fs * 1.24, fs * 0.6) : g.rect(x - w / 2, y - fs * 0.62, w, fs * 1.24); g.fill();
+    g.font = `800 ${fs}px system-ui,sans-serif`; g.fillStyle = '#ffe48a'; g.fillText(String(s.l), x, y + 0.5);
+  });
+  for (const tx of L.texts) {
+    const a = Math.min(1, 2.2 * (1 - tx.t / tx.life));
+    g.globalAlpha = a; g.font = `800 ${fs * 1.15}px system-ui,sans-serif`;
+    const x = WV.ox + tx.x * WV.ts, y = WV.oy + tx.y * WV.ts;
+    g.lineWidth = 3; g.strokeStyle = 'rgba(30,16,4,.8)'; g.strokeText(tx.text, x, y);
+    g.fillStyle = tx.col || '#ffd35a'; g.fillText(tx.text, x, y);
+  }
+  g.globalAlpha = 1;
+}
+function drawWallElf(g, k, x, y, f, t, pose) {
+  const [kind, look] = ELF_LOOK[k];
+  g.save(); g.translate(x, y); g.scale(ELF_SC, ELF_SC);
+  ELF_DRAW[kind](g, Object.assign({ moving: false, shot: 0, flash: 0, aim: null }, look, pose), 0, 0, f, t);
+  g.restore();
+}
+function drawWallShot(g, p) {
+  if (p.kind === 'orb' || p.kind === 'ice') {
+    const ice = p.kind === 'ice';
+    glow(g, p.x, p.y, 0.26, ice ? 'rgba(190,240,255,.6)' : 'rgba(160,190,255,.6)');
+    if (ice) { g.save(); g.translate(p.x, p.y); g.rotate(p.ang); poly(g, [0.13, 0, 0, -0.045, -0.13, 0, 0, 0.045], '#e6f6ff'); poly(g, [0.13, 0, 0, 0.045, -0.13, 0], '#8cc4ea'); g.restore(); }
+    else { circ(g, p.x, p.y, 0.08, '#eef4ff'); circ(g, p.x - 0.02, p.y - 0.02, 0.035, '#ffffff'); }
+    return;
+  }
+  g.save(); g.translate(p.x, p.y); g.rotate(p.ang);
+  if (p.kind === 'arrow') {
+    line(g, -0.22, 0, 0.06, 0, 0.024, '#d8c49a'); poly(g, [0.12, 0, 0.04, -0.032, 0.04, 0.032], '#eef3f5');
+    poly(g, [-0.22, 0, -0.27, -0.038, -0.16, 0], '#86d7a0'); poly(g, [-0.22, 0, -0.27, 0.038, -0.16, 0], '#86d7a0');
+  } else if (p.kind === 'spear') {
+    line(g, -0.8, 0, -0.1, 0, 0.05, 'rgba(255,240,210,.18)');
+    line(g, -0.42, 0, 0.12, 0, 0.032, '#8a6236'); poly(g, [0.24, 0, 0.1, -0.05, 0.1, 0.05], '#d0d6dc');
+    poly(g, [-0.42, 0, -0.5, -0.05, -0.34, 0], '#c94a3a'); poly(g, [-0.42, 0, -0.5, 0.05, -0.34, 0], '#c94a3a');
+  } else {
+    line(g, -0.6, 0, 0, 0, 0.07, 'rgba(170,215,255,.3)'); line(g, -0.4, 0, 0.06, 0, 0.026, '#e8f4ff');
+    poly(g, [0.14, 0, 0.05, -0.035, 0.05, 0.035], '#cfe8ff');
+  }
+  g.restore();
+}
+
+/* ---------- the panel ---------- */
+const wHud = {};
+function wSet(id, v) { if (wHud[id] !== v) { wHud[id] = v; $(id).textContent = v; } }
+function wallHud() {
+  const L = WL;
+  wSet('wHp', fmtCoins(Math.ceil(L.hp)));
+  const pct = Math.round(L.hp / L.maxHp * 100);
+  if (wHud.pct !== pct) { wHud.pct = pct; $('wHpFill').style.width = pct + '%'; $('wHpFill').parentNode.parentNode.classList.toggle('low', pct < 30); }
+  const c = fmtCoins(WS.coins);
+  if (wHud.c !== c) { const up = wHud.c != null && WS.coins > wHud.cv; wHud.c = c; $('wCoins').textContent = c; if (up) { const s = $('wCoinStat'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); } refreshWallUI(true); if (WV.sel >= 0) refreshElf(); }
+  wHud.cv = WS.coins;
+  if (L.phase === 'fight') wSet('wSub', `Демонов осталось: ${L.queue.length + L.demons.length}`);
+}
+function cardState(b, on, poor, locked, full) { b.classList.toggle('poor', poor); b.classList.toggle('locked', locked); b.classList.toggle('full', !!full); b.setAttribute('aria-pressed', String(on)); }
+// the cards, the info line and the big button; `coins` = only the prices could have changed
+function refreshWallUI(coins) {
+  if (!WL) return;
+  const L = WL, room = freeSlot() != null;
+  $('wCards').querySelectorAll('.card').forEach(b => {
+    const k = b.dataset.k;
+    if (k === 'wall') { b.querySelector('.cost').innerHTML = `${COIN}${fmtCoins(wallUpCost(WS.wall))}`; b.querySelector('.nm').textContent = `Стена ${WS.wall}`; cardState(b, WV.pick === 'wall', WS.coins < wallUpCost(WS.wall), false); return; }
+    if (k === 'auto') { b.querySelector('.cost').textContent = WS.auto ? 'вкл' : 'выкл'; b.classList.toggle('on', WS.auto); return; }
+    const E = ELF_KINDS[k], locked = WS.best + 1 < E.from;
+    cardState(b, WV.pick === k, WS.coins < E.cost, locked, !room && !locked);
+  });
+  const go = $('wGo'), pick = WV.pick;
+  if (pick === 'wall') {
+    const c = wallUpCost(WS.wall);
+    go.disabled = WS.coins < c; go.innerHTML = `Стена · ${COIN}${fmtCoins(c)}`;
+  } else if (pick) {
+    const E = ELF_KINDS[pick];
+    go.disabled = WS.coins < E.cost || !room || WS.best + 1 < E.from; go.innerHTML = `Нанять · ${COIN}${fmtCoins(E.cost)}`;
+  } else {
+    go.disabled = L.phase !== 'ready'; go.textContent = L.phase === 'ready' ? 'В бой!' : L.phase === 'fight' ? 'Идёт бой' : '…';
+  }
+  if (coins) return;
+  wSet('wLvl', `Уровень ${L.n}`);
+  if (L.phase !== 'fight') wSet('wSub', L.n === WALL_N ? 'последний, сотый' : `из ${WALL_N} · рекорд ${WS.best}`);
+  const info = $('wInfo');
+  if (pick === 'wall') {
+    const now = wallMax(WS.wall, L.tb), nx = wallMax(WS.wall + 1, L.tb);
+    info.innerHTML = `<span class="w-desc">Стена уровня ${WS.wall}: ${fmtCoins(now)} прочности. Улучшение даст <b>${fmtCoins(nx)}</b>. Между уровнями стена чинится сама.</span>`;
+  } else if (pick) {
+    const E = ELF_KINDS[pick];
+    info.innerHTML = `<span class="w-desc">${WS.best + 1 < E.from ? `Откроется с ${E.from} уровня. ` : ''}<b>${E.name}.</b> ${E.desc}${room ? '' : ' На стене нет места.'}</span>`;
+  } else {
+    info.innerHTML = wallFoes(L.wave).slice(0, 5).map(([key, n]) => { const [type, v] = key.split(':'); return `<span class="foe${DEMONS[type].boss ? ' boss' : ''}${v ? ' v-' + v : ''}"><img src="${demonIcon(key)}" alt="${demonName(type, v)}"><span class="n">×${n}</span></span>`; }).join('');
+  }
+}
+function wallCard(k) {
+  if (k === 'auto') { WS.auto = !WS.auto; saveWall(); Snd.play('tap'); wallToast(WS.auto ? 'Авто-бой: после победы следующий уровень начнётся сам' : 'Авто-бой выключен', 2200); refreshWallUI(); return; }
+  if (WV.pick === k) { wallGo(); return; }
+  WV.pick = k; closeElf(); Snd.play('tap'); refreshWallUI();
+}
+function wallGo() {
+  const k = WV.pick;
+  if (!k) { wallStart(); return; }
+  if (k === 'wall' ? wallUpWall() : wallBuy(k)) { WV.pick = null; refreshWallUI(); }
+}
+function elfCardIcon(cv, k) {
+  const px = 40, r = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = cv.height = px * r;
+  const g = cv.getContext('2d'), sc = px * r / 1.25;
+  g.setTransform(sc, 0, 0, sc, 0.6 * sc, 1.12 * sc);
+  if (k === 'wall') {
+    g.fillStyle = '#d9dfd3'; g.fillRect(-0.5, -0.42, 1, 0.42);
+    for (let i = 0; i < 4; i++) g.fillRect(-0.5 + i * 0.28, -0.58, 0.16, 0.18);
+    for (let r2 = 0; r2 < 3; r2++) for (let i = 0; i < 4; i++) { g.fillStyle = (i + r2) % 2 ? 'rgba(80,90,80,.25)' : 'rgba(255,255,255,.25)'; g.fillRect(-0.5 + i * 0.25 + (r2 % 2) * 0.12, -0.4 + r2 * 0.13, 0.22, 0.11); }
+    g.fillStyle = '#2f8a5a'; g.fillRect(-0.08, -0.36, 0.16, 0.3); line(g, -0.1, -0.36, 0.1, -0.36, 0.03, '#e9c46a');
+    return;
+  }
+  if (k === 'auto') {
+    g.beginPath(); g.arc(-0.1, -0.3, 0.24, -2.6, 1.9); g.lineWidth = 0.08; g.strokeStyle = '#e2ccff'; g.stroke();
+    poly(g, [-0.1 + Math.cos(1.9) * 0.24 + 0.12, -0.3 + Math.sin(1.9) * 0.24 - 0.02, -0.1 + Math.cos(1.9) * 0.24 - 0.12, -0.3 + Math.sin(1.9) * 0.24 + 0.06, -0.1 + Math.cos(1.9) * 0.24 - 0.02, -0.3 + Math.sin(1.9) * 0.24 - 0.14], '#e2ccff');
+    return;
+  }
+  drawWallElf(g, k, -0.1, 0, 1, 0.4, { aim: -0.5 });
+}
+$('wCards').innerHTML = ['wall', ...ELF_ORDER, 'auto'].map(k => {
+  const E = ELF_KINDS[k], [c1, c2] = k === 'wall' ? ['#8c7a58', '#33291a'] : k === 'auto' ? ['#6a3fb0', '#1e0f3e'] : ELF_COLORS[k];
+  return `<button class="card" data-k="${k}" aria-pressed="false" style="--c1:${c1};--c2:${c2}"><canvas></canvas><span class="nm">${E ? E.short : k === 'auto' ? 'Авто-бой' : 'Стена'}</span><span class="cost">${E ? COIN + E.cost : ''}</span>${E ? `<span class="lock">${LOCK}ур. ${E.from}</span>` : ''}</button>`;
+}).join('');
+$('wCards').querySelectorAll('.card').forEach(b => { elfCardIcon(b.querySelector('canvas'), b.dataset.k); b.addEventListener('click', () => wallCard(b.dataset.k)); });
+$('wGo').addEventListener('click', wallGo);
+$('wSpeed').addEventListener('click', () => { WV.speed = WV.speed >= 3 ? 1 : WV.speed + 1; $('wSpeed').textContent = '×' + WV.speed; Snd.play('tap'); });
+$('weGo').addEventListener('click', () => { $('wEnd').hidden = true; Snd.play('tap'); refreshWallUI(); });
+
+/* ---------- an elf's panel ---------- */
+function openElf(i) {
+  WV.sel = i; WV.sellArm = 0; WV.pick = null;
+  refreshElf(); $('wSheet').hidden = false; refreshWallUI();
+  Snd.play('tap');
+}
+function closeElf() { WV.sel = -1; WV.sellArm = 0; $('wSheet').hidden = true; }
+function refreshElf() {
+  const s = WS.elves[WV.sel];
+  if (!s) { closeElf(); return; }
+  const E = ELF_KINDS[s.k], st = elfStats(s.k, s.l, WL.tb), nx = s.l < ELF_MAX ? elfStats(s.k, s.l + 1, WL.tb) : null;
+  elfCardIcon($('wsIcon'), s.k);
+  $('wsName').textContent = E.name;
+  $('wsLvl').textContent = `Уровень ${s.l} из ${ELF_MAX}`;
+  const rows = E.heal
+    ? [['Чинит стену', fmt(+(st.heal * 100).toFixed(1)) + '%', nx && fmt(+(nx.heal * 100).toFixed(1)) + '%'], ['Раз в', fmt(+st.cd.toFixed(2)) + ' с', null]]
+    : [['Урон', fmtCoins(Math.round(st.dmg)), nx && fmtCoins(Math.round(nx.dmg))], ['Выстрел раз в', fmt(+st.cd.toFixed(2)) + ' с', null], ['Дальность', fmt(+st.range.toFixed(1)), null]];
+  $('wsStats').innerHTML = rows.map(([k, v, n]) => `<span class="k">${k}</span><b>${v}</b><span class="nx">${n && n !== v ? '→ ' + n : ''}</span>`).join('');
+  const up = $('wsUp'), sell = $('wsSell');
+  if (s.l >= ELF_MAX) { up.disabled = true; up.textContent = 'Наивысший уровень'; }
+  else { const c = elfUpCost(s.k, s.l); up.disabled = WS.coins < c; up.innerHTML = `Улучшить · ${COIN}${fmtCoins(c)}`; }
+  sell.classList.toggle('warn', !!WV.sellArm);
+  sell.innerHTML = WV.sellArm ? `Точно? +${fmtCoins(Math.floor(s.spent * 0.5))}` : `Отпустить · +${fmtCoins(Math.floor(s.spent * 0.5))}`;
+}
+$('wsUp').addEventListener('click', () => { if (elfUp(WV.sel)) { WV.sellArm = 0; refreshElf(); refreshWallUI(); } });
+$('wsSell').addEventListener('click', () => {
+  if (!WV.sellArm) { WV.sellArm = 1; refreshElf(); return; }
+  elfLetGo(WV.sel); closeElf(); refreshWallUI();
+});
+$('wsClose').addEventListener('click', () => { closeElf(); Snd.play('tap'); });
+let wDown = null;
+wallCv.addEventListener('pointerdown', e => { wDown = { x: e.clientX, y: e.clientY }; });
+wallCv.addEventListener('pointerup', e => {
+  if (!wDown || !WL) return;
+  const moved = Math.hypot(e.clientX - wDown.x, e.clientY - wDown.y); wDown = null;
+  if (moved > 16) return;
+  const r = wallCv.getBoundingClientRect(), wx = (e.clientX - r.left - WV.ox) / WV.ts, wy = (e.clientY - r.top - WV.oy) / WV.ts;
+  const i = wy > ELF_Y - 1.1 && wy < ELF_Y + 0.5 ? Math.round((wx - 0.45) / 0.9) : -1;
+  if (i >= 0 && i < WALL_SLOTS && Math.abs(wx - slotX(i)) < 0.46) {
+    if (WS.elves[i]) { if (WV.sel === i) closeElf(); else openElf(i); return; }
+    closeElf(); wallToast('Свободное место на стене: наймите эльфа внизу', 2000); return;
+  }
+  if (WV.sel >= 0) closeElf();
+  if (WV.pick) { WV.pick = null; refreshWallUI(); }
+});
 
 /* ---------- live-update snapshot & boot ---------- */
 function snapshot() {
@@ -8509,6 +9278,7 @@ window.__silvenor = {
   get S() { return S; }, get QL() { return QL; }, set QL(q) { QL = q; }, get lo() { return UI.lo; }, get town() { return town; }, set town(t) { town = t; saveTown(); }, townBonus, townFrame, checkRaid, mapFrame, selectCity, openMap, finish, mapPick, Mus, TRACKS, MIX, musicRender, pianoBuf, bellBuf, get M() { return M; }, get MV() { return MV; }, MAP_NODES, ROAD, roadAtD, drawWagon, raidNow() { town.nextRaid = 0; }, startTownUp, speedTownUp, tickTown, collectMine, mineStored, openBuilding, closeBuilding, townPick, TOWERS, openLoadout, loToggle, startLevel, startWave, update, drawTower, drawDemon, drawVersus, render, DEMONS, showScreen, DEMON_ART, demonBody, get DSPR() { return DSPR; },
   build(c, r, type) { const n = S.towers.length; UI.sel = { si: -1, c, r }; UI.buildType = type; doBuild(); UI.sel = null; return S.towers.length > n; },
   freeCells, cellBlock, towerCap,
+  wall: { WB, get WS() { return WS; }, set WS(w) { WS = w; saveWall(); }, get WL() { return WL; }, WV, loadWall, wallLevel, wallStart, wallUpdate, wallBuy, elfUp, wallUpWall, wallWave, elfStats, wallMax, elfUpCost, wallUpCost, demonBlow, lvHp, lvHit, lvCoin, ELF_KINDS, openElf, closeElf, wallFrame, refreshWallUI, wallAfter },
   upgrade(si) { UI.sel = { si }; upgrade(); closeSheets(); },
   upCost(t) { const nx = TOWERS[t.type].levels[t.lvl + 1]; return nx ? nx.up : 0; },
   // Android back button: returns false only on the title screen and the main menu, so the app can close
@@ -8523,6 +9293,7 @@ window.__silvenor = {
     if (UI.screen === 'story' && !$('mapHelp').hidden) { closeMapHelp(); return true; }
     if (!S && !$('raidCard').hidden) { $('rcOk').click(); return true; }
     if (!S && TUI.sel) { closeBuilding(); return true; }
+    if (UI.screen === 'wall' && wallBack()) return true;
     if (UI.screen && UI.screen !== 'menu') { showScreen('menu'); return true; }
     return false;
   },
