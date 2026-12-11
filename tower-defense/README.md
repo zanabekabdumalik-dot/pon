@@ -39,8 +39,8 @@ Huawei, Honor и другие.
 
 ### Google Play
 
-Всё для публикации в Google Play — файл [`Silvenor.aab`](Silvenor.aab), значок, баннер, скриншоты, тексты для
-страницы, политика конфиденциальности и пошаговая инструкция — лежит в папке [`store/`](store/README.md).
+Всё для публикации в Google Play — файл [`Silvenor.aab`](Silvenor.aab), значок, баннер, скриншоты, промо-видео,
+тексты для страницы, политика конфиденциальности и пошаговая инструкция — лежит в папке [`store/`](store/README.md).
 
 Собрать APK заново: `bash tower-defense/android/build.sh`. Скрипту нужны JDK, Python 3 и доступ к Maven Central:
 он скачивает `aapt2` и ресурсы Android (из `apktool-lib`), `dalvik-dx`, `apksig` и классы Android API, затем
